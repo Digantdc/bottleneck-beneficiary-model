@@ -797,7 +797,8 @@ def stage_validate(seed=2026, n_print=20):
               "hits": hit(den),
               "recall_vs_any_8k": round(hit(den) / len(den), 3) if len(den) else None,
               "recall_vs_in_scope_8k": round(hit(den_scope) / len(den_scope), 3) if len(den_scope) else None,
-              "contract_type_with_8k": int(len(den_ct)), "recall_contract_type": round(hit(den_ct) / len(den_ct), 3) if len(den_ct) else None,
+              "contract_type_with_8k": int(len(den_ct)), "hits_contract_type": hit(den_ct), "hits_contract_type_not_earnings_only": hit(den_ct_ne),
+              "recall_contract_type": round(hit(den_ct) / len(den_ct), 3) if len(den_ct) else None,
               "contract_type_not_earnings_only": int(len(den_ct_ne)),
               "recall_contract_type_not_earnings_only": round(hit(den_ct_ne) / len(den_ct_ne), 3) if len(den_ct_ne) else None}
     # item-code financing rule check (random sample of pure-financing 1.01 filings that were fetched anyway)
@@ -846,9 +847,9 @@ def write_validation_md(res, rec, by_year, ef):
          "## Recall against research/R2_deals.csv (verified deals, US supplier, an 8-K by the supplier within -3..+10 days)", "",
          f"- {r['deals_verified_us_supplier']} verified deals map to a US 8-K filer; {r['with_8k']} had an 8-K in the window; {r['hits']} found -> "
          f"recall {r['recall_vs_any_8k']:.0%} of deals with any 8-K, {r['recall_vs_in_scope_8k']:.0%} of deals with an Item 1.01/7.01/8.01 8-K.",
-         f"- Customer-contract deal types only (equity investments, JVs, M&A and investment frameworks removed): {r['hits']}/{r['contract_type_with_8k']} = "
+         f"- Customer-contract deal types only (equity investments, JVs, M&A and investment frameworks removed): {r['hits_contract_type']}/{r['contract_type_with_8k']} = "
          f"{r['recall_contract_type']:.0%}; also removing deals whose only 8-K was an earnings release (Item 2.02): "
-         f"{r['recall_contract_type_not_earnings_only']:.0%} of {r['contract_type_not_earnings_only']}.", "",
+         f"{r['hits_contract_type_not_earnings_only']}/{r['contract_type_not_earnings_only']} = {r['recall_contract_type_not_earnings_only']:.0%}.", "",
          "| date | supplier | buyer | deal type | status | detail |", "|---|---|---|---|---|---|"]
     for x in rec.itertuples():
         L.append(f"| {x.date} | {x.supplier} | {str(x.buyer)[:40]} | {x.deal_type} | {x.status} | {str(x.detail)[:110]} |")

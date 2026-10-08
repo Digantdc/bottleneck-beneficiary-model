@@ -1,11 +1,11 @@
 # Contract events (lane D-N) - validation v0
 
-Built 2026-10-08T06:32:09+00:00 by `code/build_contract_events_us.py validate`. Event set: 228 unique 8-K filings (229 symbol rows); confidence {'low': 97, 'high': 87, 'medium': 44}. Layer-N features count classes customer/supply/capacity/power at confidence high or medium.
+Built 2026-10-08T06:35:55+00:00 by `code/build_contract_events_us.py validate`. Event set: 228 unique 8-K filings (229 symbol rows); confidence {'low': 97, 'high': 87, 'medium': 44}. Layer-N features count classes customer/supply/capacity/power at confidence high or medium.
 
 ## Recall against research/R2_deals.csv (verified deals, US supplier, an 8-K by the supplier within -3..+10 days)
 
 - 54 verified deals map to a US 8-K filer; 42 had an 8-K in the window; 23 found -> recall 55% of deals with any 8-K, 64% of deals with an Item 1.01/7.01/8.01 8-K.
-- Customer-contract deal types only (equity investments, JVs, M&A and investment frameworks removed): 23/31 = 68%; also removing deals whose only 8-K was an earnings release (Item 2.02): 88% of 24.
+- Customer-contract deal types only (equity investments, JVs, M&A and investment frameworks removed): 21/31 = 68%; also removing deals whose only 8-K was an earnings release (Item 2.02): 21/24 = 88%.
 
 | date | supplier | buyer | deal type | status | detail |
 |---|---|---|---|---|---|

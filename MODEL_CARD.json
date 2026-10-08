@@ -351,7 +351,7 @@
   "screen_column": "in_universe_floored",
   "thesis_column": "thesis",
   "top_n": 10,
-  "basket_k": 10,
+  "basket_k": 0,
   "full_url": null,
   "columns": [
    {

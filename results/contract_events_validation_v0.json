@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-10-08T06:32:09+00:00",
+ "built_utc": "2026-10-08T06:35:55+00:00",
  "recall": {
   "deals_verified_us_supplier": 54,
   "with_8k": 42,
@@ -8,6 +8,8 @@
   "recall_vs_any_8k": 0.548,
   "recall_vs_in_scope_8k": 0.639,
   "contract_type_with_8k": 31,
+  "hits_contract_type": 21,
+  "hits_contract_type_not_earnings_only": 21,
   "recall_contract_type": 0.677,
   "contract_type_not_earnings_only": 24,
   "recall_contract_type_not_earnings_only": 0.875
