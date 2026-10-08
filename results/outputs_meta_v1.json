@@ -1,6 +1,6 @@
 {
  "as_of": "2026-10-06",
- "built_utc": "2026-10-08T06:31:18+00:00",
+ "built_utc": "2026-10-08T06:37:41+00:00",
  "model": "M-024 Bottleneck Beneficiaries (AI build-out)",
  "decision": "results/MODEL_DECISION_v1.md s2 (two layers kept apart)",
  "universe": {
@@ -266,7 +266,7 @@
    "name": "8-K contract events (lane D-N layer N)",
    "path": "data/layer_N_us.parquet",
    "data_date": "2026-10-06",
-   "built_utc": "2026-10-08T06:30:14+00:00",
+   "built_utc": "2026-10-08T06:35:14+00:00",
    "events_counted": 98,
    "status": "built",
    "file_date": "2026-10-08"
