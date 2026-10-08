@@ -1,0 +1,11 @@
+bench_mom    pooled   0.97 iid [-5.54, 8.68] block [-12.66, 14.65] n 93 ex25 5.59 common20-25 0.85 ties 0.97
+bench_vol    pooled   0.79 iid [-7.52, 9.09] block [-19.24, 22.79] n 93 ex25 -0.68 common20-25 0.53 ties 0.79
+bench_rand   pooled  -3.36 iid [-8.14, 1.76] block [-7.6, 1.0] n 93 ex25 -3.47 common20-25 -2.84 ties -3.36
+logit_P      pooled   2.82 iid [-6.95, 13.36] block [-17.97, 26.93] n 69 ex25 -5.58 common20-25 2.82 ties 2.82
+logit_T      pooled   8.85 iid [-3.17, 21.32] block [-13.16, 37.43] n 69 ex25 -6.88 common20-25 8.85 ties 6.85
+logit_PT     pooled   3.78 iid [-6.56, 14.14] block [-20.14, 32.57] n 69 ex25 -8.57 common20-25 3.78 ties 3.78
+logit_T_EW   pooled  12.78 iid [2.08, 24.62] block [-7.35, 39.35] n 69 ex25 -1.06 common20-25 12.78 ties 10.7
+logit_PT_EW  pooled  17.73 iid [5.2, 30.9] block [-8.9, 52.61] n 69 ex25 1.4 common20-25 17.73 ties 17.73
+leak {'oos_2019_2025': {'months': 81, 'any_floored': (-5.27, [-6.54, -4.15], [-8.0, -2.93]), 'r1_symbols': (11.03, [6.49, 16.2], [1.35, 24.61]), 'non_r1': (-19.5, [-23.27, -16.15], [-29.76, -11.22]), 'rows_with_old_T': (11.31, [6.81, 16.42], [1.46, 25.0]), 'r1_share_of_rows': 0.477}, 'oos_2018_2025': {'months': 93, 'any_floored': (-5.11, [-6.3, -4.03], [-7.46, -3.07]), 'r1_symbols': (9.53, [5.95, 14.15], [1.4, 21.26]), 'non_r1': (-18.03, [-21.59, -14.86], [-27.15, -10.56]), 'rows_with_old_T': (9.87, [6.26, 14.49], [1.56, 21.73]), 'r1_share_of_rows': 0.481}}
+M-001 {'pooled_pick_mean_pp': 9.49, 'ci_block12_pp': [-10.45, 32.53], 'n_months': 92, 'by_year_pp': {2018: -12.5, 2019: 9.2, 2020: 49.1, 2021: -36.7, 2022: -10.8, 2023: 0.6, 2024: 60.3, 2025: 20.4}, 'ex2025_month_ew_pp': 8.45, 'common_window_2020_2025_08': {'n_months': 68, 'pooled_pp': 13.42, 'ci_block12_pp': [-12.18, 42.16]}, 'score_coverage_floored_rows': 1.0, 'q5_precision': 0.262}
+wrote ~/Trading View/bottleneck-beneficiary-model/validation/v1/out/t2_wf.json

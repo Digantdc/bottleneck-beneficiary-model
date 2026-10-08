@@ -1,0 +1,629 @@
+{
+ "population": "US floored rows, PIT membership by the developer's rule; excess = members EW minus all floored US names EW",
+ "vocab_judgment": {
+  "ai_buildout_core": "2018-writable: 'data center' + GPU / hyperscale / accelerated computing was the 2016-18 NVDA data-centre story",
+  "memory": "2018-writable: DRAM / NAND / HBM (HBM2 shipping 2016; 2017-18 memory super-cycle)",
+  "packaging_optics": "mixed: 'advanced packaging', 'optical transceiver' pre-2020; 'CoWoS' bottleneck, 'ABF substrate' shortage, 'co-packaged optics' are 2020-23 vocabulary",
+  "capacity": "mixed: 'high-performance computing' generic; 'GPU cloud' 2017+; 'AI cloud' as neocloud language is 2023+",
+  "cooling": "words existed; choosing cooling as an AI bottleneck is 2023-24 hindsight (liquid-cooled racks)",
+  "power": "words existed; pairing 'data center' with nuclear / gas turbine / transformer is the 2023-24 power-bottleneck narrative",
+  "pivot": "hindsight: bitcoin-miner -> HPC/AI-cloud pivots began 2021-24 (CIFR decks 2021, CORZ/IREN/WULF 2023-24)"
+ },
+ "full_7": {
+  "themes": [
+   "ai_buildout_core",
+   "power",
+   "memory",
+   "packaging_optics",
+   "cooling",
+   "capacity",
+   "pivot"
+  ],
+  "2016_2022": {
+   "label": "ai_buildout_core+power+memory+packaging_optics+cooling+capacity+pivot 2016-2022",
+   "n_months": 84,
+   "first": "2016-01",
+   "last": "2022-12",
+   "pooled_pp": 4.7,
+   "ci_iid300_pp": [
+    3.08,
+    5.95
+   ],
+   "ci_iid10k_pp": [
+    3.09,
+    6.25
+   ],
+   "ci_block12_pp": [
+    0.6,
+    8.55
+   ],
+   "nw_t_lag12": 2.42,
+   "by_year_pp": {
+    "2016": 8.8,
+    "2017": -1.2,
+    "2018": 2.3,
+    "2019": 11.1,
+    "2020": 9.4,
+    "2021": -3.4,
+    "2022": 6.0
+   },
+   "years_positive": 5,
+   "n_years": 7,
+   "median_year_pp": 6.0
+  },
+  "2016_2025": {
+   "pooled_pp": 11.0,
+   "ci_block12_pp": [
+    3.69,
+    20.91
+   ]
+  },
+  "ex2025_pp": 6.94,
+  "members_floored_median_2016_2022": 59
+ },
+ "pre2020_strict": {
+  "themes": [
+   "ai_buildout_core",
+   "memory"
+  ],
+  "2016_2022": {
+   "label": "ai_buildout_core+memory 2016-2022",
+   "n_months": 84,
+   "first": "2016-01",
+   "last": "2022-12",
+   "pooled_pp": 7.74,
+   "ci_iid300_pp": [
+    4.94,
+    9.85
+   ],
+   "ci_iid10k_pp": [
+    5.27,
+    10.1
+   ],
+   "ci_block12_pp": [
+    1.9,
+    13.68
+   ],
+   "nw_t_lag12": 2.78,
+   "by_year_pp": {
+    "2016": 16.2,
+    "2017": 5.2,
+    "2018": 1.4,
+    "2019": 15.0,
+    "2020": 5.7,
+    "2021": -4.2,
+    "2022": 14.9
+   },
+   "years_positive": 6,
+   "n_years": 7,
+   "median_year_pp": 5.7
+  },
+  "2016_2025": {
+   "pooled_pp": 18.93,
+   "ci_block12_pp": [
+    6.83,
+    35.77
+   ]
+  },
+  "ex2025_pp": 11.82,
+  "members_floored_median_2016_2022": 33
+ },
+ "pre2020_lenient": {
+  "themes": [
+   "ai_buildout_core",
+   "memory",
+   "packaging_optics",
+   "capacity"
+  ],
+  "2016_2022": {
+   "label": "ai_buildout_core+memory+packaging_optics+capacity 2016-2022",
+   "n_months": 84,
+   "first": "2016-01",
+   "last": "2022-12",
+   "pooled_pp": 7.13,
+   "ci_iid300_pp": [
+    4.9,
+    8.9
+   ],
+   "ci_iid10k_pp": [
+    4.93,
+    9.2
+   ],
+   "ci_block12_pp": [
+    1.86,
+    12.09
+   ],
+   "nw_t_lag12": 2.91,
+   "by_year_pp": {
+    "2016": 13.6,
+    "2017": 2.6,
+    "2018": 1.1,
+    "2019": 14.9,
+    "2020": 10.0,
+    "2021": -3.2,
+    "2022": 10.8
+   },
+   "years_positive": 6,
+   "n_years": 7,
+   "median_year_pp": 10.0
+  },
+  "2016_2025": {
+   "pooled_pp": 15.45,
+   "ci_block12_pp": [
+    5.99,
+    28.83
+   ]
+  },
+  "ex2025_pp": 9.74,
+  "members_floored_median_2016_2022": 41
+ },
+ "hindsight_only": {
+  "themes": [
+   "power",
+   "cooling",
+   "pivot"
+  ],
+  "2016_2022": {
+   "label": "power+cooling+pivot 2016-2022",
+   "n_months": 84,
+   "first": "2016-01",
+   "last": "2022-12",
+   "pooled_pp": 2.15,
+   "ci_iid300_pp": [
+    0.32,
+    3.68
+   ],
+   "ci_iid10k_pp": [
+    0.44,
+    3.82
+   ],
+   "ci_block12_pp": [
+    -2.48,
+    6.39
+   ],
+   "nw_t_lag12": 0.92,
+   "by_year_pp": {
+    "2016": -2.6,
+    "2017": -7.7,
+    "2018": 6.2,
+    "2019": 11.3,
+    "2020": 6.2,
+    "2021": -3.0,
+    "2022": 4.6
+   },
+   "years_positive": 4,
+   "n_years": 7,
+   "median_year_pp": 4.6
+  },
+  "2016_2025": {
+   "pooled_pp": 6.81,
+   "ci_block12_pp": [
+    0.3,
+    14.74
+   ]
+  },
+  "ex2025_pp": 4.63,
+  "members_floored_median_2016_2022": 24
+ },
+ "single_theme": {
+  "ai_buildout_core": {
+   "themes": [
+    "ai_buildout_core"
+   ],
+   "2016_2022": {
+    "label": "ai_buildout_core 2016-2022",
+    "n_months": 84,
+    "first": "2016-01",
+    "last": "2022-12",
+    "pooled_pp": 6.57,
+    "ci_iid300_pp": [
+     3.5,
+     9.02
+    ],
+    "ci_iid10k_pp": [
+     3.89,
+     9.18
+    ],
+    "ci_block12_pp": [
+     1.35,
+     11.82
+    ],
+    "nw_t_lag12": 2.45,
+    "by_year_pp": {
+     "2016": 6.9,
+     "2017": 2.8,
+     "2018": 3.3,
+     "2019": 19.3,
+     "2020": 2.6,
+     "2021": -3.9,
+     "2022": 15.1
+    },
+    "years_positive": 6,
+    "n_years": 7,
+    "median_year_pp": 3.3
+   },
+   "2016_2025": {
+    "pooled_pp": 18.95,
+    "ci_block12_pp": [
+     6.88,
+     34.7
+    ]
+   },
+   "ex2025_pp": 12.53,
+   "members_floored_median_2016_2022": 17
+  },
+  "power": {
+   "themes": [
+    "power"
+   ],
+   "2016_2022": {
+    "label": "power 2016-2022",
+    "n_months": 84,
+    "first": "2016-01",
+    "last": "2022-12",
+    "pooled_pp": 0.88,
+    "ci_iid300_pp": [
+     -1.01,
+     2.47
+    ],
+    "ci_iid10k_pp": [
+     -0.87,
+     2.65
+    ],
+    "ci_block12_pp": [
+     -3.66,
+     5.53
+    ],
+    "nw_t_lag12": 0.36,
+    "by_year_pp": {
+     "2016": -2.6,
+     "2017": -7.7,
+     "2018": 7.3,
+     "2019": 10.0,
+     "2020": 7.0,
+     "2021": -3.9,
+     "2022": -4.0
+    },
+    "years_positive": 3,
+    "n_years": 7,
+    "median_year_pp": -2.6
+   },
+   "2016_2025": {
+    "pooled_pp": 5.91,
+    "ci_block12_pp": [
+     -1.25,
+     15.33
+    ]
+   },
+   "ex2025_pp": 3.49,
+   "members_floored_median_2016_2022": 22
+  },
+  "memory": {
+   "themes": [
+    "memory"
+   ],
+   "2016_2022": {
+    "label": "memory 2016-2022",
+    "n_months": 84,
+    "first": "2016-01",
+    "last": "2022-12",
+    "pooled_pp": 8.36,
+    "ci_iid300_pp": [
+     5.28,
+     10.77
+    ],
+    "ci_iid10k_pp": [
+     5.34,
+     11.24
+    ],
+    "ci_block12_pp": [
+     0.62,
+     15.76
+    ],
+    "nw_t_lag12": 2.21,
+    "by_year_pp": {
+     "2016": 23.8,
+     "2017": 3.3,
+     "2018": -2.5,
+     "2019": 18.4,
+     "2020": 9.1,
+     "2021": -4.5,
+     "2022": 11.0
+    },
+    "years_positive": 5,
+    "n_years": 7,
+    "median_year_pp": 9.1
+   },
+   "2016_2025": {
+    "pooled_pp": 19.44,
+    "ci_block12_pp": [
+     2.91,
+     44.02
+    ]
+   },
+   "ex2025_pp": 8.19,
+   "members_floored_median_2016_2022": 19
+  },
+  "packaging_optics": {
+   "themes": [
+    "packaging_optics"
+   ],
+   "2016_2022": {
+    "label": "packaging_optics 2016-2022",
+    "n_months": 84,
+    "first": "2016-01",
+    "last": "2022-12",
+    "pooled_pp": 11.98,
+    "ci_iid300_pp": [
+     7.84,
+     15.6
+    ],
+    "ci_iid10k_pp": [
+     8.02,
+     16.04
+    ],
+    "ci_block12_pp": [
+     2.15,
+     21.91
+    ],
+    "nw_t_lag12": 2.38,
+    "by_year_pp": {
+     "2016": 31.5,
+     "2017": -3.2,
+     "2018": 1.7,
+     "2019": 25.4,
+     "2020": 26.3,
+     "2021": -1.9,
+     "2022": 4.0
+    },
+    "years_positive": 5,
+    "n_years": 7,
+    "median_year_pp": 4.0
+   },
+   "2016_2025": {
+    "pooled_pp": 23.04,
+    "ci_block12_pp": [
+     7.19,
+     46.02
+    ]
+   },
+   "ex2025_pp": 12.8,
+   "members_floored_median_2016_2022": 9
+  },
+  "cooling": {
+   "themes": [
+    "cooling"
+   ],
+   "2016_2022": {
+    "label": "cooling 2016-2022",
+    "n_months": 32,
+    "first": "2019-12",
+    "last": "2022-12",
+    "pooled_pp": 7.42,
+    "ci_iid300_pp": [
+     -10.88,
+     27.64
+    ],
+    "ci_iid10k_pp": [
+     -10.14,
+     27.41
+    ],
+    "ci_block12_pp": [
+     -22.38,
+     45.27
+    ],
+    "nw_t_lag12": 0.38,
+    "by_year_pp": {
+     "2019": 2.9,
+     "2020": -11.2,
+     "2021": -27.3,
+     "2022": 48.0
+    },
+    "years_positive": 2,
+    "n_years": 4,
+    "median_year_pp": -4.2
+   },
+   "2016_2025": {
+    "pooled_pp": 25.5,
+    "ci_block12_pp": [
+     -7.38,
+     62.39
+    ]
+   },
+   "ex2025_pp": 16.7,
+   "members_floored_median_2016_2022": 2
+  },
+  "capacity": {
+   "themes": [
+    "capacity"
+   ],
+   "2016_2022": {
+    "label": "capacity 2016-2022",
+    "n_months": 84,
+    "first": "2016-01",
+    "last": "2022-12",
+    "pooled_pp": 10.52,
+    "ci_iid300_pp": [
+     7.11,
+     13.5
+    ],
+    "ci_iid10k_pp": [
+     7.14,
+     13.86
+    ],
+    "ci_block12_pp": [
+     2.38,
+     18.84
+    ],
+    "nw_t_lag12": 2.37,
+    "by_year_pp": {
+     "2016": -5.1,
+     "2017": 8.1,
+     "2018": 10.2,
+     "2019": 30.4,
+     "2020": 21.1,
+     "2021": -3.9,
+     "2022": 12.7
+    },
+    "years_positive": 5,
+    "n_years": 7,
+    "median_year_pp": 10.2
+   },
+   "2016_2025": {
+    "pooled_pp": 15.09,
+    "ci_block12_pp": [
+     6.51,
+     25.22
+    ]
+   },
+   "ex2025_pp": 10.91,
+   "members_floored_median_2016_2022": 10
+  },
+  "pivot": {
+   "themes": [
+    "pivot"
+   ],
+   "2016_2022": {
+    "label": "pivot 2016-2022",
+    "n_months": 47,
+    "first": "2018-03",
+    "last": "2022-12",
+    "pooled_pp": 24.27,
+    "ci_iid300_pp": [
+     9.27,
+     40.55
+    ],
+    "ci_iid10k_pp": [
+     8.21,
+     41.32
+    ],
+    "ci_block12_pp": [
+     6.09,
+     43.84
+    ],
+    "nw_t_lag12": 1.84,
+    "by_year_pp": {
+     "2018": -31.8,
+     "2019": 129.2,
+     "2020": 14.6,
+     "2021": 5.9,
+     "2022": 63.5
+    },
+    "years_positive": 4,
+    "n_years": 5,
+    "median_year_pp": 14.6
+   },
+   "2016_2025": {
+    "pooled_pp": 41.37,
+    "ci_block12_pp": [
+     16.36,
+     70.15
+    ]
+   },
+   "ex2025_pp": 32.59,
+   "members_floored_median_2016_2022": 3
+  }
+ },
+ "leave_one_theme_out": {
+  "ai_buildout_core": 4.75,
+  "power": 6.98,
+  "memory": 4.42,
+  "packaging_optics": 4.45,
+  "cooling": 4.74,
+  "capacity": 4.95,
+  "pivot": 4.7
+ },
+ "filings_per_year_by_theme": {
+  "ai_buildout_core": {
+   "2015": 105,
+   "2016": 113,
+   "2017": 135,
+   "2018": 182,
+   "2019": 236,
+   "2020": 275,
+   "2021": 345,
+   "2022": 401,
+   "2023": 435,
+   "2024": 691,
+   "2025": 1084
+  },
+  "capacity": {
+   "2015": 158,
+   "2016": 132,
+   "2017": 137,
+   "2018": 183,
+   "2019": 198,
+   "2020": 212,
+   "2021": 356,
+   "2022": 374,
+   "2023": 428,
+   "2024": 739,
+   "2025": 1184
+  },
+  "cooling": {
+   "2015": 11,
+   "2016": 12,
+   "2017": 5,
+   "2018": 10,
+   "2019": 8,
+   "2020": 12,
+   "2021": 53,
+   "2022": 84,
+   "2023": 99,
+   "2024": 161,
+   "2025": 262
+  },
+  "memory": {
+   "2015": 440,
+   "2016": 427,
+   "2017": 423,
+   "2018": 380,
+   "2019": 362,
+   "2020": 298,
+   "2021": 310,
+   "2022": 312,
+   "2023": 293,
+   "2024": 321,
+   "2025": 359
+  },
+  "packaging_optics": {
+   "2015": 185,
+   "2016": 191,
+   "2017": 184,
+   "2018": 196,
+   "2019": 191,
+   "2020": 192,
+   "2021": 234,
+   "2022": 230,
+   "2023": 252,
+   "2024": 266,
+   "2025": 306
+  },
+  "pivot": {
+   "2015": 9,
+   "2016": 9,
+   "2017": 9,
+   "2018": 19,
+   "2019": 27,
+   "2020": 34,
+   "2021": 134,
+   "2022": 141,
+   "2023": 196,
+   "2024": 323,
+   "2025": 539
+  },
+  "power": {
+   "2015": 301,
+   "2016": 337,
+   "2017": 335,
+   "2018": 367,
+   "2019": 354,
+   "2020": 401,
+   "2021": 489,
+   "2022": 651,
+   "2023": 750,
+   "2024": 1035,
+   "2025": 1421
+  }
+ }
+}

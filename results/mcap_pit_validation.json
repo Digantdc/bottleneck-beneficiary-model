@@ -1,0 +1,542 @@
+{
+ "hand": {
+  "n_hand": 20,
+  "recall": 1.0,
+  "exact_date": 0.85,
+  "n_register_on_hand_symbols": 21,
+  "precision": 1.0,
+  "false_positives": [],
+  "rows": [
+   {
+    "symbol": "NVDA",
+    "known_date": "2024-06-10",
+    "factor": 10.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-06-10",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "NVDA",
+    "known_date": "2021-07-20",
+    "factor": 4.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2021-07-20",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "AAPL",
+    "known_date": "2020-08-31",
+    "factor": 4.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2020-08-31",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "AAPL",
+    "known_date": "2014-06-09",
+    "factor": 7.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2014-06-09",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "TSLA",
+    "known_date": "2022-08-25",
+    "factor": 3.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2022-08-25",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "TSLA",
+    "known_date": "2020-08-31",
+    "factor": 5.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2020-08-31",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "AMZN",
+    "known_date": "2022-06-06",
+    "factor": 20.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2022-06-06",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "GOOG",
+    "known_date": "2022-07-18",
+    "factor": 20.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2022-07-18",
+    "days_off": 0,
+    "method": "restate+price",
+    "confidence": "medium"
+   },
+   {
+    "symbol": "SMCI",
+    "known_date": "2024-10-01",
+    "factor": 10.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-10-01",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "AVGO",
+    "known_date": "2024-07-15",
+    "factor": 10.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-07-15",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "CMG",
+    "known_date": "2024-06-26",
+    "factor": 50.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-06-26",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "WMT",
+    "known_date": "2024-02-26",
+    "factor": 3.0,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-02-22",
+    "days_off": -4,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "GE",
+    "known_date": "2021-08-02",
+    "factor": 0.125,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2021-09-30",
+    "days_off": 59,
+    "method": "cover+restate",
+    "confidence": "medium"
+   },
+   {
+    "symbol": "C",
+    "known_date": "2011-05-09",
+    "factor": 0.1,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2011-05-09",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "AMC",
+    "known_date": "2023-08-24",
+    "factor": 0.1,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2023-11-08",
+    "days_off": 76,
+    "method": "restate",
+    "confidence": "low"
+   },
+   {
+    "symbol": "LCID",
+    "known_date": "2025-09-02",
+    "factor": 0.1,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2025-09-02",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "NVAX",
+    "known_date": "2019-05-10",
+    "factor": 0.05,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2019-05-10",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "SPCE",
+    "known_date": "2024-06-17",
+    "factor": 0.05,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-06-17",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "FCEL",
+    "known_date": "2019-05-09",
+    "factor": 0.08333333333333333,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2019-05-09",
+    "days_off": 0,
+    "method": "restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "FCEL",
+    "known_date": "2024-11-11",
+    "factor": 0.03333333333333333,
+    "kind": "hand",
+    "found": true,
+    "register_date": "2024-11-11",
+    "days_off": 0,
+    "method": "cover+restate+price",
+    "confidence": "high"
+   },
+   {
+    "symbol": "FCEL",
+    "known_date": "2015-12-03",
+    "factor": 0.08333333333333333,
+    "kind": "other",
+    "found": true,
+    "register_date": "2015-12-31",
+    "days_off": 28,
+    "method": "cover+restate",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "mismatch": {
+  "cohort": "2026-10-06",
+  "fundamentals_as_of": "2026-10-07",
+  "n_grid": 2937,
+  "n_turnover_nulled": 10,
+  "n_compared": 2755,
+  "quantiles": {
+   "0.01": -0.7959554929277171,
+   "0.05": -0.08183720923600511,
+   "0.25": -0.003279387456204209,
+   "0.50": 0.009999699520500024,
+   "0.75": 0.023751447208140743,
+   "0.95": 0.07112105345870558,
+   "0.99": 1.6311430134440972
+  },
+  "all": {
+   "n": 2755,
+   "median": 0.009999699520500024,
+   "within_5pct": 0.8428312159709619,
+   "within_10pct": 0.9147005444646098,
+   "within_25pct": 0.9390199637023593,
+   "off_2x": 0.037749546279491834
+  },
+  "domestic": {
+   "n": 2421,
+   "median": 0.009237920502447209,
+   "within_5pct": 0.8901280462618752,
+   "within_10pct": 0.9533250722841801,
+   "within_25pct": 0.9694341181330028,
+   "off_2x": 0.014043783560512184
+  },
+  "foreign": {
+   "n": 334,
+   "median": 0.021931583138848604,
+   "within_5pct": 0.5,
+   "within_10pct": 0.6347305389221557,
+   "within_25pct": 0.718562874251497,
+   "off_2x": 0.20958083832335328
+  },
+  "by_confidence": {
+   "low": {
+    "n": 594,
+    "median": 0.008346639458561296,
+    "within_5pct": 0.5740740740740741,
+    "within_10pct": 0.6885521885521886,
+    "within_25pct": 0.7592592592592593,
+    "off_2x": 0.15824915824915825
+   },
+   "medium": {
+    "n": 192,
+    "median": 0.008603083437863502,
+    "within_5pct": 0.859375,
+    "within_10pct": 0.9166666666666666,
+    "within_25pct": 0.9479166666666666,
+    "off_2x": 0.026041666666666668
+   },
+   "high": {
+    "n": 1969,
+    "median": 0.010440095065763539,
+    "within_5pct": 0.9222955815134586,
+    "within_10pct": 0.9827323514474352,
+    "within_25pct": 0.9923819197562215,
+    "off_2x": 0.0025393600812595226
+   }
+  },
+  "by_source": {
+   "cover": {
+    "n": 2422,
+    "median": 0.010783943924555114,
+    "within_5pct": 0.870355078447564,
+    "within_10pct": 0.9405450041288191,
+    "within_25pct": 0.9603633360858794,
+    "off_2x": 0.02559867877786953
+   },
+   "cso": {
+    "n": 76,
+    "median": -0.007930560251196405,
+    "within_5pct": 0.6052631578947368,
+    "within_10pct": 0.6842105263157895,
+    "within_25pct": 0.7368421052631579,
+    "off_2x": 0.18421052631578946
+   },
+   "waso": {
+    "n": 257,
+    "median": 7.397437275504559e-05,
+    "within_5pct": 0.6536964980544747,
+    "within_10pct": 0.7392996108949417,
+    "within_25pct": 0.7976653696498055,
+    "off_2x": 0.10894941634241245
+   }
+  },
+  "worst": [
+   {
+    "symbol": "VEON",
+    "mcap_pit": 141296658865.47,
+    "mcap_today": 4871501754.0,
+    "ratio": 29.00474350634299,
+    "share_src": "cover",
+    "filing_age_days": 204,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~29.00; stale count (204 days since filing)"
+   },
+   {
+    "symbol": "PAM",
+    "mcap_pit": 110780708042.76001,
+    "mcap_today": 4635526680.0,
+    "ratio": 23.898192306976433,
+    "share_src": "cover",
+    "filing_age_days": 180,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~23.90; stale count (180 days since filing)"
+   },
+   {
+    "symbol": "JOYY",
+    "mcap_pit": 84851854031.6,
+    "mcap_today": 3949713096.0,
+    "ratio": 21.48304243098877,
+    "share_src": "waso",
+    "filing_age_days": 161,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~21.48; stale count (161 days since filing); count from waso (no cover-page count)"
+   },
+   {
+    "symbol": "YMM",
+    "mcap_pit": 175882536310.8,
+    "mcap_today": 8756873703.0,
+    "ratio": 20.085083133098596,
+    "share_src": "waso",
+    "filing_age_days": 175,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~20.09; stale count (175 days since filing); count from waso (no cover-page count)"
+   },
+   {
+    "symbol": "EC",
+    "mcap_pit": 697339141942.4,
+    "mcap_today": 34938911841.0,
+    "ratio": 19.958811113404185,
+    "share_src": "cover",
+    "filing_age_days": 159,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~19.96; stale count (159 days since filing)"
+   },
+   {
+    "symbol": "AMX",
+    "mcap_pit": 1347503040000.0,
+    "mcap_today": 68513100884.0,
+    "ratio": 19.667815682163717,
+    "share_src": "cover",
+    "filing_age_days": 161,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~19.67; stale count (161 days since filing)"
+   },
+   {
+    "symbol": "IMOS",
+    "mcap_pit": 54871677247.14,
+    "mcap_today": 2824690388.0,
+    "ratio": 19.4257315705285,
+    "share_src": "cover",
+    "filing_age_days": 175,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~19.43; stale count (175 days since filing)"
+   },
+   {
+    "symbol": "TIGR",
+    "mcap_pit": 11985271866.4,
+    "mcap_today": 812901005.0,
+    "ratio": 14.743827099094307,
+    "share_src": "waso",
+    "filing_age_days": 165,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~14.74; stale count (165 days since filing); count from waso (no cover-page count)"
+   },
+   {
+    "symbol": "KC",
+    "mcap_pit": 41886669186.45,
+    "mcap_today": 2843222857.0,
+    "ratio": 14.732109051291998,
+    "share_src": "cover",
+    "filing_age_days": 166,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~14.73; stale count (166 days since filing)"
+   },
+   {
+    "symbol": "MIR",
+    "mcap_pit": 305062500.0,
+    "mcap_today": 4096669398.0,
+    "ratio": 0.07446597964408158,
+    "share_src": "cso",
+    "filing_age_days": 342,
+    "confidence": "low",
+    "diagnosis": "stale count (342 days since filing); count below TradingView's: one share class only (Up-C / dual class), a pre-IPO count, or issuance since the filing; count from cso (no cover-page count)"
+   },
+   {
+    "symbol": "ONC",
+    "mcap_pit": 536233971645.89996,
+    "mcap_today": 41474268914.0,
+    "ratio": 12.92931703649367,
+    "share_src": "cover",
+    "filing_age_days": 62,
+    "confidence": "high",
+    "diagnosis": "ratio ~13: ADS ratio at a 10-K filer, or a split after the last filing / a missed split"
+   },
+   {
+    "symbol": "EDU",
+    "mcap_pit": 90250282688.43,
+    "mcap_today": 7873117022.0,
+    "ratio": 11.463094278446759,
+    "share_src": "cover",
+    "filing_age_days": 376,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~11.46; stale count (376 days since filing)"
+   },
+   {
+    "symbol": "TM",
+    "mcap_pit": 2418706756415.1797,
+    "mcap_today": 219354467678.0,
+    "ratio": 11.02647592282326,
+    "share_src": "cover",
+    "filing_age_days": 118,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~11.03"
+   },
+   {
+    "symbol": "HTHT",
+    "mcap_pit": 129157655264.49998,
+    "mcap_today": 12616375866.0,
+    "ratio": 10.237302426330551,
+    "share_src": "cover",
+    "filing_age_days": 165,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~10.24; stale count (165 days since filing)"
+   },
+   {
+    "symbol": "TX",
+    "mcap_pit": 114210233890.73999,
+    "mcap_today": 11183648633.0,
+    "ratio": 10.212251621866562,
+    "share_src": "cover",
+    "filing_age_days": 189,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~10.21; stale count (189 days since filing)"
+   },
+   {
+    "symbol": "DRD",
+    "mcap_pit": 21104610435.51,
+    "mcap_today": 2076557951.0,
+    "ratio": 10.163265814636537,
+    "share_src": "cover",
+    "filing_age_days": 341,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~10.16; stale count (341 days since filing)"
+   },
+   {
+    "symbol": "AERO",
+    "mcap_pit": 24409640325.7,
+    "mcap_today": 2440964014.0,
+    "ratio": 10.000000076076503,
+    "share_src": "cover",
+    "filing_age_days": 159,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~10.00; stale count (159 days since filing)"
+   },
+   {
+    "symbol": "MESO",
+    "mcap_pit": 17650302381.36,
+    "mcap_today": 1780520584.0,
+    "ratio": 9.91300102900692,
+    "share_src": "cover",
+    "filing_age_days": 40,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~9.91"
+   },
+   {
+    "symbol": "ZLAB",
+    "mcap_pit": 28712153076.199997,
+    "mcap_today": 3008991100.0,
+    "ratio": 9.542119641430643,
+    "share_src": "cso",
+    "filing_age_days": 61,
+    "confidence": "medium",
+    "diagnosis": "ratio ~10: ADS ratio at a 10-K filer, or a split after the last filing / a missed split; count from cso (no cover-page count)"
+   },
+   {
+    "symbol": "CEPU",
+    "mcap_pit": 19255157223.84,
+    "mcap_today": 2019104299.0,
+    "ratio": 9.536484684509109,
+    "share_src": "cover",
+    "filing_age_days": 167,
+    "confidence": "low",
+    "diagnosis": "foreign filer (20-F/40-F/6-K): ordinary shares vs ADR price, implied ADR ratio ~9.54; stale count (167 days since filing)"
+   }
+  ]
+ },
+ "continuity": {
+  "transitions": 330584,
+  "jumps_gt_1p8_register": 390,
+  "jumps_gt_1p8_naive": 750
+ }
+}

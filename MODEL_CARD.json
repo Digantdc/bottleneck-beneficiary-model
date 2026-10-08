@@ -1,0 +1,595 @@
+{
+ "id": "M-024",
+ "name": "Bottleneck Beneficiaries (AI build-out)",
+ "slug": "bottleneck-beneficiaries",
+ "category": "Equity · rule-based theme universe (filings, point-in-time) ranked by M-001 · 12m · US",
+ "asset_class": "US equities (SHADOW)",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Which US companies are positioned to be paid by the AI build-out's bottlenecks over the next 6-12 months?",
+  "method": "Rule: dated filings-text theme universe (SEC full text, point-in-time), ranked inside by M-001's validated price score; JUDGMENT columns shown apart, never ranked",
+  "method_name": "Filings-rule universe + M-001",
+  "inputs": "SEC full-text theme spells; M-001 score; JUDGMENT: R1 map, deals, RPO",
+  "inputs_short": "Filings theme spells + M-001 score",
+  "output": "Monthly universe list in M-001 order + thesis per name; JUDGMENT apart",
+  "output_short": "Ranked AI-theme universe (SHADOW)",
+  "features": [
+   "Filings: data centre + AI/GPU language",
+   "Filings: power, memory, optics, cooling",
+   "M-001 price score inside the universe",
+   "Constraint status (JUDGMENT)",
+   "Verified deals ÷ mcap (JUDGMENT)"
+  ],
+  "horizon": "12m",
+  "universe": "US filers whose own filings use core AI-theme language (point-in-time)",
+  "used_for": [
+   "Momentum/speculative sleeve: SHADOW candidate list (sizing human)",
+   "Model Hub · Outputs"
+  ],
+  "perf": [
+   [
+    "Universe vs all liquid US names, 12m EW",
+    "+11.0 pp/yr [7.9, 14.4], 8 of 10 yrs"
+   ],
+   [
+    "Q5 precision, top-10 (bar 0.37)",
+    "best 0.30: NOT MET"
+   ],
+   [
+    "Price sorts inside the active universe",
+    "+1 to +3 pp"
+   ]
+  ],
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Outputs"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 252,
+ "benchmark": "All liquid US names (equal-weight)",
+ "target_return": 0.5,
+ "status": "shadow",
+ "owner": "Digant",
+ "created": "2026-10-08",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-10-08",
+   "summary": "Two-layer product (results/MODEL_DECISION_v1.md §2): point-in-time core AI universe ranked by M-001's score; constraint, deals, backlog and contract columns labelled JUDGMENT and kept out of the order.",
+   "metrics": {
+    "universe_excess_pp_per_yr": 11.0,
+    "universe_excess_ci": [
+     7.9,
+     14.4
+    ],
+    "years_positive": "8 of 10 (2016-25)",
+    "q5_precision_best": 0.3,
+    "q5_precision_bar": 0.37,
+    "precision_bar": "NOT MET"
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "complex": true,
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "Rule model: a dated filings-keyword universe whose claim (beats the market) is a backtested screen (policy rule b). The rank inside it is M-001's score, not refitted here; JUDGMENT columns are information, not inputs.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "monthly",
+  "scoring_note": "Manual until a job is scheduled: python3 code/build_outputs_v1.py after M-001's nightly scores; the universe follows the filings at each quarter end (lane D-U), the judgment files as their lanes update them.",
+  "data_refresh": "monthly",
+  "retrain": "n/a (no fitted parameters of its own; the ranking is M-001's and retrains under M-001's card)",
+  "revalidation": "12m",
+  "monitoring": "Hub forward_h at 252 sessions per monthly vintage: screen (liquid universe) vs SPY and the EW US universe, top-10 basket vs the screen; tightness scoreboard monthly (code/update_tightness_indicators.py)."
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Intended as the candidate list for the momentum/speculative sleeve with human review per trade (policy: a dedicated sleeve = Medium). SHADOW until validated: no capital follows it today."
+ },
+ "complexity": {
+  "rating": "High",
+  "rationale": "Point-in-time filings-text membership (SEC full-text search, seven themes, dated entry/exit spells) plus two upstream pipelines (theme universe, M-001 scores) and five judgment inputs; no fitted parameters of its own."
+ },
+ "cadence": {
+  "retrain_months": null,
+  "revalidate_months": 12,
+  "last_retrain": null,
+  "next_retrain": null,
+  "last_validation": null,
+  "next_validation": null,
+  "overdue": false,
+  "note": "No retrain of its own (the order is M-001's). First validation: lane V1, docs/VAL_DECISION_v1.md (in progress)."
+ },
+ "links": {
+  "code": "code/build_outputs_v1.py",
+  "dev_doc_md": "docs/OUTPUTS_v1.md",
+  "decision_doc_md": "results/MODEL_DECISION_v1.md",
+  "validation_doc_md": "docs/VAL_DECISION_v1.md",
+  "github": null,
+  "evidence": [
+   "results/MODEL_DECISION_v1.md",
+   "results/problem_statement_v0.md",
+   "results/T_PIT_REBUILD.md",
+   "results/h1_booked_demand_v0.md",
+   "results/h2_tightness_lead_v0.md",
+   "results/h3_event_study_v0.md",
+   "docs/THEME_UNIVERSE.md",
+   "research/R1_supply_chain_map.md"
+  ]
+ },
+ "components": [
+  "Universe rule: data/theme_universe_core_union_active.parquet (lane D-U, SEC full-text search, point-in-time spells)",
+  "Ranking: M-001 s150_raw, growth-model/results/scores_today_v5.csv US rows (consumed, not refitted)",
+  "Judgment layer: research/R1_*, data/tightness_indicators.csv, research/R2_deals.csv, data/booked_demand_us.parquet, data/layer_N_us.parquet"
+ ],
+ "data_sources": [
+  {
+   "name": "SEC EDGAR full-text search (10-K/10-Q/8-K/20-F/40-F/6-K): theme membership spells",
+   "use": "universe (quantitative layer)",
+   "pit": true
+  },
+  {
+   "name": "M-001 Moonshot Odds score (TradingView price panel)",
+   "use": "order inside the universe (quantitative layer)",
+   "pit": true
+  },
+  {
+   "name": "R1 supply-chain map and beneficiaries (research, hand-built)",
+   "use": "segment and constraint (JUDGMENT)",
+   "pit": false
+  },
+  {
+   "name": "Tightness indicators (public prints, publication-dated)",
+   "use": "constraint status (JUDGMENT)",
+   "pit": true
+  },
+  {
+   "name": "R2 deals database (verified rows)",
+   "use": "deals count and value ÷ market cap (JUDGMENT)",
+   "pit": false
+  },
+  {
+   "name": "SEC XBRL remaining performance obligations",
+   "use": "backlog acceleration flag (JUDGMENT)",
+   "pit": true
+  },
+  {
+   "name": "SEC 8-K customer-contract events (lane D-N)",
+   "use": "days since the last contract 8-K (JUDGMENT)",
+   "pit": true
+  },
+  {
+   "name": "SEC share counts × TradingView close; TradingView market cap fallback",
+   "use": "market cap (context)",
+   "pit": true
+  }
+ ],
+ "development": {
+  "purpose": "Each month, list the US companies whose own filings place them in the AI build-out (AI core, power, memory, packaging/optics, cooling, capacity, mining-to-HPC pivots), order them by the validated price model, and show what the bottleneck evidence says about each, kept apart from the order.",
+  "use": "SHADOW candidate list for the momentum/speculative sleeve: the universe is the thematic edge, the order is M-001's, and the JUDGMENT columns inform a written thesis without changing the order. Sizing stays human.",
+  "business_need": "The owner asked for a model that is not a volatility forecaster (shortages, contracts, backlog, pivots). Every fundamental feature was tested on point-in-time data first; none beat the price sorts out of sample, so the release is two layers (results/MODEL_DECISION_v1.md §1-§2).",
+  "data_inputs": "Universe: data/theme_universe_core_union_active.parquet (merged spells of seven core themes from SEC full-text search; a name is a member while at least 2 filings in the trailing 4 quarters use the theme language; strictly active months). Order: M-001 s150_raw for US rows of growth-model/results/scores_today_v5.csv. Screen: members passing the walk-forward liquidity floor (USD 10M/day and USD 5). Judgment: research/R1_beneficiaries.csv + research/R1_supply_chain_map.md section R, data/tightness_indicators.csv, research/R2_deals.csv (verified rows), data/mcap_pit_us.parquet, data/booked_demand_us.parquet, data/layer_N_us.parquet.",
+  "methodology": "Rule-based universe plus an imported ranking. Membership is decided by each filer's own dated filings; inside the universe names are ordered by M-001's score with no refit. The judgment layer maps the name's R1 segment to a section-R constraint and reports its indicator status, verified deals and their value ÷ market cap, RPO acceleration and the days since the last customer-contract 8-K, then writes a thesis string. No JUDGMENT column changes the order (results/MODEL_DECISION_v1.md §2.2).",
+  "how_built": "code/build_outputs_v1.py → results/outputs_today_v1.csv + results/outputs_meta_v1.json (offline, local files); universe from code/build_theme_universe.py and code/t_pit_rebuild_eval.py prep; constraint status from code/update_tightness_indicators.py; column dictionary docs/OUTPUTS_v1.md; tests tests/test_outputs_v1.py.",
+  "assumptions": [
+   "A company whose own filings repeatedly use the theme language is exposed to the theme from that filing date on.",
+   "M-001's US score keeps its validated meaning inside a sub-universe (its order, not its probability level, is used).",
+   "The universe-selection effect measured on 2016-25 cohorts is not specific to one boom; the 2025 cohort dominates it."
+  ],
+  "limitations": [
+   "Survivor-only history: every absolute figure is an upper bound.",
+   "Keyword sets chosen in hindsight: the universe rule is mechanical and dated, but its design knew the AI theme won.",
+   "US only until a non-US point-in-time universe exists (exchange filings: TDnet, DART, MOPS).",
+   "2025 dominates every fundamental result; ex-2025 they average about 0.",
+   "Precision bar NOT met (best Q5 precision 0.30 vs 0.37); no fundamental or news feature ranks.",
+   "Judgment inputs are thin: the R1 map and the deals database were assembled in 2026 (not point-in-time), and 54 contract events are too few for a ranking signal."
+  ],
+  "testing": "Walk-forward on the strictly active PIT universe, top-10 per month, 2019-25 (results/T_PIT_REBUILD.md); universe selection vs all liquid US names, 12-month cohorts 2016-25 (PROJECT_STATE.md, 2026-10-08); deal announcement event study (results/h3_event_study_v0.md); tests/test_outputs_v1.py checks this build (one row per member, rank order, JUDGMENT labels, numbers traceable to the decision document).",
+  "period": {
+   "train": "not stated",
+   "test": "2016→2025",
+   "oos": "dated filings rule; no fit",
+   "as_of": "2026-10-08"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Universe vs all liquid US names (12m, EW)",
+     "+11.0 pp/yr [7.9, 14.4]"
+    ],
+    [
+     "Years positive (2016-25)",
+     "8 of 10"
+    ],
+    [
+     "Q5 precision, top-10 (bar 0.37)",
+     "best 0.30: NOT MET"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "excess_h",
+     "value": 11.0,
+     "unit": "pp",
+     "ci": [
+      7.9,
+      14.4
+     ],
+     "vs": "all liquid US names, equal-weight",
+     "window": "12m · universe EW · cohorts 2016-25 (8 of 10 years > 0)",
+     "source": "results/MODEL_DECISION_v1.md §1, §3",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "precision_k",
+     "value": 30,
+     "unit": "%",
+     "ci": null,
+     "vs": "bar 37% (2x base)",
+     "window": "Q5-12m · top-10 per month · strictly active PIT universe 2019-25 · best configuration tested",
+     "source": "results/MODEL_DECISION_v1.md §3",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "results/MODEL_DECISION_v1.md §1",
+     "measurable": false,
+     "reason": "not recorded for M-001's order inside the universe; price sorts there earn +1 to +3 pp"
+    }
+   ]
+  },
+  "summary": {
+   "verdict": "Universe selection is the measured edge (+11.0 pp/yr [7.9, 14.4] vs all liquid US names, 8 of 10 years); the order inside it is M-001's price score; constraint, deals and backlog are JUDGMENT, never ranked.",
+   "evidence": [
+    {
+     "label": "Universe vs all liquid US names, 12m EW, 2016-25",
+     "value": "+11.0 pp/yr [7.9, 14.4]",
+     "vs": "market EW",
+     "note": "8 of 10 years > 0; 2025 +60 pp; survivor-only, hindsight keywords"
+    },
+    {
+     "label": "M-001 top-10, broad US (the borrowed order)",
+     "value": "+26.5 pp [13.1, 45.5]",
+     "vs": "US floored EW",
+     "note": "results/problem_statement_v0.md"
+    },
+    {
+     "label": "Price sorts inside the active PIT universe",
+     "value": "+1 to +3 pp",
+     "vs": "universe EW",
+     "note": "the order adds little inside the theme"
+    },
+    {
+     "label": "Q5 precision, top-10, 2019-25",
+     "value": "best 0.30",
+     "vs": "bar 0.37 (2x base)",
+     "note": "NOT MET"
+    },
+    {
+     "label": "Deal announcements, days 0..+5",
+     "value": "+14.9% [+9, +22]",
+     "vs": "theme",
+     "note": "no drift after day 5: judgment only"
+    }
+   ],
+   "caveats": [
+    "Survivor-only history and keyword sets chosen in hindsight: every absolute figure is an upper bound.",
+    "2025 dominates every fundamental result; no fundamental or news feature ranks (bar NOT met)."
+   ]
+  }
+ },
+ "validation": {
+  "rating": "SOUND WITH CONDITIONS (decision review; outputs NOT VALIDATED as a rank — SHADOW)",
+  "validator": "Lane V1: independent review of results/MODEL_DECISION_v1.md and the universe-selection claim (in progress)",
+  "reliance": "Universe list: context only (hindsight-chosen theme, survivor-only). Within-universe order: unvalidated (M-001 top-10 inside the universe +9.5 pp, block interval [−10.4, +32.5]). Judgment columns: information, thresholds set after the prints, 9 of 15 indicators from search summaries, 49 of 119 deals unverified.",
+  "conditions": [
+   "C1-C4 due 2026-10-15: labelling of the order as unvalidated, block intervals in every table, the universe figure as context, judgment wording",
+   "C5 due 2026-11-30: re-measure on 2026 cohorts; no feature enters the rank before it beats price sorts out of sample with block intervals"
+  ],
+  "observations": [],
+  "summary": {
+   "rating": "NOT VALIDATED — pending",
+   "verdict": "Pending the independent review (docs/VAL_DECISION_v1.md); until it reports the list is SHADOW and nothing is sized from it.",
+   "may_use": [
+    "Read the universe and the thesis strings as research input",
+    "Shadow-track the liquid universe and the top-10 by M-001 score on the Hub"
+   ],
+   "must_not": [
+    "Size or trade from the list before the validation reports",
+    "Read any JUDGMENT column as a rank, a score or a validated signal"
+   ],
+   "top_findings": []
+  },
+  "date": "2026-10-08",
+  "report": "docs/VAL_DECISION_v1.md"
+ },
+ "artifacts": {
+  "decision": "results/MODEL_DECISION_v1.md",
+  "outputs_table": "results/outputs_today_v1.csv",
+  "outputs_meta": "results/outputs_meta_v1.json",
+  "outputs_doc": "docs/OUTPUTS_v1.md",
+  "universe": "data/theme_universe_core_union_active.parquet",
+  "theme_spells": "data/theme_universe_pit.parquet",
+  "theme_universe_doc": "docs/THEME_UNIVERSE.md",
+  "problem_statement": "results/problem_statement_v0.md",
+  "t_pit_rebuild": "results/T_PIT_REBUILD.md",
+  "booked_demand_eval": "results/h1_booked_demand_v0.md",
+  "tightness_lead": "results/h2_tightness_lead_v0.md",
+  "event_study": "results/h3_event_study_v0.md",
+  "r1_map": "research/R1_supply_chain_map.md",
+  "deals": "research/R2_deals.csv",
+  "tightness_indicators": "data/tightness_indicators.csv"
+ },
+ "panels": {},
+ "monitoring_series": [],
+ "psi_alerts": [],
+ "outputs": {
+  "source": "results/outputs_today_v1.csv",
+  "ranking_column": "score",
+  "screen_column": "in_universe_floored",
+  "thesis_column": "thesis",
+  "top_n": 10,
+  "basket_k": 10,
+  "full_url": null,
+  "columns": [
+   {
+    "key": "rank",
+    "label": "#"
+   },
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "score",
+    "label": "M-001 score (order) (unvalidated, shadow)",
+    "fmt": "0.000"
+   },
+   {
+    "key": "rank_in_universe",
+    "label": "Rank in universe (unvalidated, shadow)",
+    "fmt": "0"
+   },
+   {
+    "key": "market",
+    "label": "Market"
+   },
+   {
+    "key": "themes",
+    "label": "Themes (PIT)"
+   },
+   {
+    "key": "constraint",
+    "label": "Constraint (JUDGMENT)"
+   },
+   {
+    "key": "constraint_status",
+    "label": "Indicator status (JUDGMENT, post-hoc thresholds)"
+   },
+   {
+    "key": "deals_verified_n",
+    "label": "Deals (JUDGMENT)",
+    "fmt": "0"
+   },
+   {
+    "key": "deals_value_to_mcap",
+    "label": "Deals ÷ mcap (JUDGMENT)",
+    "fmt": "0.00"
+   },
+   {
+    "key": "rpo_accel_flag",
+    "label": "Backlog accel (JUDGMENT)"
+   },
+   {
+    "key": "contract_event_recent",
+    "label": "Contract 8-K, days ago (JUDGMENT)",
+    "fmt": "0"
+   },
+   {
+    "key": "dvol_m",
+    "label": "$ vol/day ($M)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "mcap_b",
+    "label": "Mcap ($B)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "thesis",
+    "label": "Thesis (JUDGMENT; order = M-001)"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "market",
+    "label": "Market",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "in_universe",
+    "label": "In universe (PIT)",
+    "fmt": null
+   },
+   {
+    "key": "member_since",
+    "label": "Member since (PIT)",
+    "fmt": null
+   },
+   {
+    "key": "themes",
+    "label": "Themes (PIT)",
+    "fmt": null
+   },
+   {
+    "key": "score",
+    "label": "M-001 score (order)",
+    "fmt": "0.000"
+   },
+   {
+    "key": "rank_in_universe",
+    "label": "Rank in universe",
+    "fmt": "0"
+   },
+   {
+    "key": "rank_m001_us",
+    "label": "M-001 position, all US (context)",
+    "fmt": "0"
+   },
+   {
+    "key": "floored",
+    "label": "Liquidity floor met",
+    "fmt": null
+   },
+   {
+    "key": "in_universe_floored",
+    "label": "Screen: universe + floor",
+    "fmt": null
+   },
+   {
+    "key": "segment_r1",
+    "label": "R1 segment (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "constraint",
+    "label": "Constraint (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "constraint_id",
+    "label": "Constraint, R1 §R row (JUDGMENT)",
+    "fmt": "0"
+   },
+   {
+    "key": "constraint_ids_all",
+    "label": "All R1 §R rows (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "constraint_basis",
+    "label": "Constraint basis (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "constraint_status",
+    "label": "Status (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "constraint_detail",
+    "label": "Status detail (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "deals_verified_n",
+    "label": "Deals (JUDGMENT)",
+    "fmt": "0"
+   },
+   {
+    "key": "deals_value_usd_m",
+    "label": "Deals value $M (JUDGMENT)",
+    "fmt": "0"
+   },
+   {
+    "key": "deals_value_to_mcap",
+    "label": "Deals ÷ mcap (JUDGMENT)",
+    "fmt": "0.00"
+   },
+   {
+    "key": "deals_last",
+    "label": "Last deal (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "deals_kinds",
+    "label": "Deal value kinds (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "rpo_accel",
+    "label": "RPO acceleration (JUDGMENT)",
+    "fmt": "0.000"
+   },
+   {
+    "key": "rpo_accel_flag",
+    "label": "Backlog accel (JUDGMENT)",
+    "fmt": null
+   },
+   {
+    "key": "contract_event_recent",
+    "label": "Contract 8-K, days ago (JUDGMENT)",
+    "fmt": "0"
+   },
+   {
+    "key": "thesis",
+    "label": "Thesis (JUDGMENT; order = M-001)",
+    "fmt": null
+   },
+   {
+    "key": "dvol_m",
+    "label": "$ vol/day ($M)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "mcap_b",
+    "label": "Mcap ($B)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "mcap_src",
+    "label": "Mcap source",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "results/outputs_meta_v1.json"
+   ],
+   "key": "as_of"
+  }
+ },
+ "outputs_note": "SHADOW. Screen = members of the point-in-time core AI universe that pass the walk-forward liquidity floor (USD 10M/day, USD 5); the universe is the measured object (+11.0 pp/yr vs all liquid US names, cohorts 2016-25; survivor-only, hindsight keyword design). Order = M-001's score inside the universe; the first 10 are the sleeve's candidate list, not a validated basket (precision bar NOT met). Columns marked JUDGMENT are information, never a rank. Every member, including names M-001 does not score: results/outputs_today_v1.csv.",
+ "limitations": [
+  "The order inside the universe is the price model's score and is NOT validated in this population (block interval spans zero): SHADOW.",
+  "The +11 pp/yr universe figure is the realised outcome of a theme chosen in hindsight: about zero before 2023 once each member's sector is removed; block interval [+3.7, +20.9]; survivor-only panel.",
+  "Judgment columns are information: indicator thresholds were set after the prints, 9 of 15 'confirmed' indicators rest on search summaries and 5 are forecasts; 49 of 119 deals are unverified."
+ ]
+}

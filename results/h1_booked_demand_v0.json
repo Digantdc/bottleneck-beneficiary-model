@@ -1,0 +1,6765 @@
+{
+ "sources": {
+  "B": "~/Trading View/bottleneck-beneficiary-model/data/booked_demand_us.parquet",
+  "G": "~/Trading View/growth-model/data/dataset_deep_v4a.parquet",
+  "U": "~/Trading View/sp500-dashboard/data/universe.csv"
+ },
+ "sample": {
+  "cohorts": [
+   "2018-01-01",
+   "2025-09-30"
+  ],
+  "rows": 146737,
+  "months": 93,
+  "symbols": 2427,
+  "floor": "exp(log_dv) >= 1e7 and exp(log_price) >= 5 (split-adjusted price)"
+ },
+ "theme": {
+  "patterns": [
+   "semiconductor",
+   "electronic",
+   "computer hardware",
+   "computer processing hardware",
+   "computer peripherals",
+   "storage",
+   "communication equipment",
+   "communications equipment",
+   "telecommunications equipment",
+   "computer communications",
+   "electrical",
+   "independent power",
+   "alternative power generation",
+   "data center",
+   "software - infrastructure",
+   "systems software",
+   "internet services & infrastructure"
+  ],
+  "strings_used": [
+   "Alternative Power Generation",
+   "Communication Equipment",
+   "Communications Equipment",
+   "Computer Communications",
+   "Computer Hardware",
+   "Computer Peripherals",
+   "Computer Processing Hardware",
+   "Data Center REITs",
+   "Electrical Components & Equipment",
+   "Electrical Equipment & Parts",
+   "Electrical Products",
+   "Electronic Components",
+   "Electronic Equipment & Instruments",
+   "Electronic Equipment/Instruments",
+   "Electronic Manufacturing Services",
+   "Electronic Production Equipment",
+   "Electronics Distributors",
+   "Heavy Electrical Equipment",
+   "Independent Power Producers & Energy Traders",
+   "Internet Services & Infrastructure",
+   "Semiconductor Equipment & Materials",
+   "Semiconductor Materials & Equipment",
+   "Semiconductors",
+   "Software - Infrastructure",
+   "Systems Software",
+   "Technology Hardware, Storage & Peripherals",
+   "Telecommunications Equipment",
+   "Utilities - Independent Power Producers"
+  ],
+  "strings_excluded": [
+   "Computer & Electronics Retail",
+   "Consumer Electronics",
+   "Electronic Gaming & Multimedia",
+   "Electronics/Appliance Stores",
+   "Electronics/Appliances",
+   "Oil & Gas Storage & Transportation",
+   "Self-Storage REITs"
+  ],
+  "us_names_by_string": {
+   "Alternative Power Generation": 6,
+   "Communication Equipment": 3,
+   "Communications Equipment": 6,
+   "Computer Communications": 3,
+   "Computer Hardware": 1,
+   "Computer Peripherals": 8,
+   "Computer Processing Hardware": 10,
+   "Data Center REITs": 2,
+   "Electrical Components & Equipment": 6,
+   "Electrical Equipment & Parts": 3,
+   "Electrical Products": 37,
+   "Electronic Components": 16,
+   "Electronic Equipment & Instruments": 4,
+   "Electronic Equipment/Instruments": 21,
+   "Electronic Manufacturing Services": 3,
+   "Electronic Production Equipment": 18,
+   "Electronics Distributors": 8,
+   "Heavy Electrical Equipment": 1,
+   "Independent Power Producers & Energy Traders": 2,
+   "Internet Services & Infrastructure": 3,
+   "Semiconductor Equipment & Materials": 12,
+   "Semiconductor Materials & Equipment": 5,
+   "Semiconductors": 65,
+   "Software - Infrastructure": 4,
+   "Systems Software": 6,
+   "Technology Hardware, Storage & Peripherals": 9,
+   "Telecommunications Equipment": 14,
+   "Utilities - Independent Power Producers": 0
+  },
+  "rows_by_membership": {
+   "outside": 133720,
+   "inside": 13017
+  }
+ },
+ "base_rates_all_floored": [
+  {
+   "all": "all",
+   "mean_ret": 0.118,
+   "mean_ex": 0.0,
+   "hit50": 0.1383,
+   "hit100": 0.043,
+   "hit150": 0.0187,
+   "months": 93.0,
+   "N": 146737.0,
+   "names_per_month": 1577.8172,
+   "median_ret": 0.0456,
+   "median_ex": -0.0506
+  }
+ ],
+ "coverage_by_year": {
+  "2018": {
+   "floored_names_per_month": 1314.8333,
+   "share_rpo": 0.1088,
+   "share_rpo_g_yoy": 0.002,
+   "share_rpo_accel": 0.001,
+   "share_contract_liab_g_yoy": 0.012,
+   "share_defrev_g_yoy": 0.2995,
+   "share_bookings_proxy_g_yoy": 0.2921,
+   "share_cov_8k": 0.9854,
+   "share_any_i101_365_of_covered": 0.5853,
+   "theme_names_per_month": 113.75,
+   "theme_share_rpo": 0.1326
+  },
+  "2019": {
+   "floored_names_per_month": 1330.75,
+   "share_rpo": 0.2192,
+   "share_rpo_g_yoy": 0.0804,
+   "share_rpo_accel": 0.0479,
+   "share_contract_liab_g_yoy": 0.2668,
+   "share_defrev_g_yoy": 0.2268,
+   "share_bookings_proxy_g_yoy": 0.4434,
+   "share_cov_8k": 0.9868,
+   "share_any_i101_365_of_covered": 0.5731,
+   "theme_names_per_month": 109.5833,
+   "theme_share_rpo": 0.365
+  },
+  "2020": {
+   "floored_names_per_month": 1418.5833,
+   "share_rpo": 0.2071,
+   "share_rpo_g_yoy": 0.1605,
+   "share_rpo_accel": 0.1362,
+   "share_contract_liab_g_yoy": 0.4219,
+   "share_defrev_g_yoy": 0.1251,
+   "share_bookings_proxy_g_yoy": 0.5136,
+   "share_cov_8k": 0.9868,
+   "share_any_i101_365_of_covered": 0.6046,
+   "theme_names_per_month": 125.4167,
+   "theme_share_rpo": 0.3688
+  },
+  "2021": {
+   "floored_names_per_month": 1604.3333,
+   "share_rpo": 0.215,
+   "share_rpo_g_yoy": 0.1799,
+   "share_rpo_accel": 0.1579,
+   "share_contract_liab_g_yoy": 0.449,
+   "share_defrev_g_yoy": 0.1095,
+   "share_bookings_proxy_g_yoy": 0.5234,
+   "share_cov_8k": 0.9859,
+   "share_any_i101_365_of_covered": 0.6088,
+   "theme_names_per_month": 145.3333,
+   "theme_share_rpo": 0.3664
+  },
+  "2022": {
+   "floored_names_per_month": 1671.3333,
+   "share_rpo": 0.2181,
+   "share_rpo_g_yoy": 0.1926,
+   "share_rpo_accel": 0.1732,
+   "share_contract_liab_g_yoy": 0.4588,
+   "share_defrev_g_yoy": 0.108,
+   "share_bookings_proxy_g_yoy": 0.5336,
+   "share_cov_8k": 0.9865,
+   "share_any_i101_365_of_covered": 0.5854,
+   "theme_names_per_month": 152.0833,
+   "theme_share_rpo": 0.3693
+  },
+  "2023": {
+   "floored_names_per_month": 1648.4167,
+   "share_rpo": 0.2254,
+   "share_rpo_g_yoy": 0.2051,
+   "share_rpo_accel": 0.185,
+   "share_contract_liab_g_yoy": 0.4763,
+   "share_defrev_g_yoy": 0.1107,
+   "share_bookings_proxy_g_yoy": 0.5518,
+   "share_cov_8k": 0.9848,
+   "share_any_i101_365_of_covered": 0.521,
+   "theme_names_per_month": 150.6667,
+   "theme_share_rpo": 0.3545
+  },
+  "2024": {
+   "floored_names_per_month": 1778.75,
+   "share_rpo": 0.2297,
+   "share_rpo_g_yoy": 0.205,
+   "share_rpo_accel": 0.1841,
+   "share_contract_liab_g_yoy": 0.4845,
+   "share_defrev_g_yoy": 0.106,
+   "share_bookings_proxy_g_yoy": 0.5546,
+   "share_cov_8k": 0.9849,
+   "share_any_i101_365_of_covered": 0.5154,
+   "theme_names_per_month": 159.4167,
+   "theme_share_rpo": 0.3523
+  },
+  "2025": {
+   "floored_names_per_month": 1948.1111,
+   "share_rpo": 0.2245,
+   "share_rpo_g_yoy": 0.2066,
+   "share_rpo_accel": 0.1853,
+   "share_contract_liab_g_yoy": 0.4868,
+   "share_defrev_g_yoy": 0.102,
+   "share_bookings_proxy_g_yoy": 0.5524,
+   "share_cov_8k": 0.9835,
+   "share_any_i101_365_of_covered": 0.5413,
+   "theme_names_per_month": 171.3333,
+   "theme_share_rpo": 0.3625
+  }
+ },
+ "deciles": {
+  "rpo_g_yoy": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1465,
+    "mean_ex": 0.0087,
+    "hit50": 0.1855,
+    "hit100": 0.0487,
+    "hit150": 0.0207,
+    "months": 77.0,
+    "N": 2297.0,
+    "names_per_month": 29.8312,
+    "median_ret": 0.0462,
+    "median_ex": -0.0762
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1201,
+    "mean_ex": -0.0178,
+    "hit50": 0.1442,
+    "hit100": 0.0529,
+    "hit150": 0.0195,
+    "months": 77.0,
+    "N": 2339.0,
+    "names_per_month": 30.3766,
+    "median_ret": 0.0427,
+    "median_ex": -0.0735
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.1441,
+    "mean_ex": 0.0062,
+    "hit50": 0.1392,
+    "hit100": 0.0441,
+    "hit150": 0.0212,
+    "months": 77.0,
+    "N": 2324.0,
+    "names_per_month": 30.1818,
+    "median_ret": 0.0674,
+    "median_ex": -0.0356
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1542,
+    "mean_ex": 0.0163,
+    "hit50": 0.1372,
+    "hit100": 0.0369,
+    "hit150": 0.0178,
+    "months": 77.0,
+    "N": 2340.0,
+    "names_per_month": 30.3896,
+    "median_ret": 0.0898,
+    "median_ex": -0.0164
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1546,
+    "mean_ex": 0.0167,
+    "hit50": 0.1451,
+    "hit100": 0.0354,
+    "hit150": 0.0124,
+    "months": 77.0,
+    "N": 2342.0,
+    "names_per_month": 30.4156,
+    "median_ret": 0.0875,
+    "median_ex": -0.0135
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.1855,
+    "mean_ex": 0.0476,
+    "hit50": 0.154,
+    "hit100": 0.0454,
+    "hit150": 0.0217,
+    "months": 77.0,
+    "N": 2326.0,
+    "names_per_month": 30.2078,
+    "median_ret": 0.0816,
+    "median_ex": -0.0253
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.1781,
+    "mean_ex": 0.0402,
+    "hit50": 0.1654,
+    "hit100": 0.0488,
+    "hit150": 0.0216,
+    "months": 77.0,
+    "N": 2327.0,
+    "names_per_month": 30.2208,
+    "median_ret": 0.083,
+    "median_ex": -0.0109
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.1629,
+    "mean_ex": 0.025,
+    "hit50": 0.1934,
+    "hit100": 0.048,
+    "hit150": 0.0157,
+    "months": 77.0,
+    "N": 2337.0,
+    "names_per_month": 30.3506,
+    "median_ret": 0.0624,
+    "median_ex": -0.0427
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.2045,
+    "mean_ex": 0.0666,
+    "hit50": 0.2389,
+    "hit100": 0.079,
+    "hit150": 0.0373,
+    "months": 77.0,
+    "N": 2326.0,
+    "names_per_month": 30.2078,
+    "median_ret": 0.0805,
+    "median_ex": -0.041
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.1525,
+    "mean_ex": 0.0147,
+    "hit50": 0.1888,
+    "hit100": 0.0657,
+    "hit150": 0.0315,
+    "months": 77.0,
+    "N": 2367.0,
+    "names_per_month": 30.7403,
+    "median_ret": 0.0604,
+    "median_ex": -0.0536
+   }
+  ],
+  "rpo_accel": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1771,
+    "mean_ex": 0.0327,
+    "hit50": 0.1955,
+    "hit100": 0.0629,
+    "hit150": 0.0321,
+    "months": 74.0,
+    "N": 2000.0,
+    "names_per_month": 27.027,
+    "median_ret": 0.0526,
+    "median_ex": -0.0644
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1616,
+    "mean_ex": 0.0172,
+    "hit50": 0.1823,
+    "hit100": 0.0535,
+    "hit150": 0.0249,
+    "months": 74.0,
+    "N": 2043.0,
+    "names_per_month": 27.6081,
+    "median_ret": 0.0768,
+    "median_ex": -0.0378
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.1699,
+    "mean_ex": 0.0255,
+    "hit50": 0.1714,
+    "hit100": 0.0499,
+    "hit150": 0.0213,
+    "months": 74.0,
+    "N": 2023.0,
+    "names_per_month": 27.3378,
+    "median_ret": 0.0647,
+    "median_ex": -0.0463
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1415,
+    "mean_ex": -0.003,
+    "hit50": 0.1538,
+    "hit100": 0.042,
+    "hit150": 0.0193,
+    "months": 74.0,
+    "N": 2044.0,
+    "names_per_month": 27.6216,
+    "median_ret": 0.0676,
+    "median_ex": -0.0463
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1575,
+    "mean_ex": 0.013,
+    "hit50": 0.1601,
+    "hit100": 0.0428,
+    "hit150": 0.0151,
+    "months": 74.0,
+    "N": 2044.0,
+    "names_per_month": 27.6216,
+    "median_ret": 0.0836,
+    "median_ex": -0.0341
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.1619,
+    "mean_ex": 0.0174,
+    "hit50": 0.1564,
+    "hit100": 0.0466,
+    "hit150": 0.0136,
+    "months": 74.0,
+    "N": 2020.0,
+    "names_per_month": 27.2973,
+    "median_ret": 0.088,
+    "median_ex": -0.0217
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.1743,
+    "mean_ex": 0.0298,
+    "hit50": 0.1902,
+    "hit100": 0.0505,
+    "hit150": 0.0162,
+    "months": 74.0,
+    "N": 2037.0,
+    "names_per_month": 27.527,
+    "median_ret": 0.0886,
+    "median_ex": -0.0227
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.1648,
+    "mean_ex": 0.0204,
+    "hit50": 0.1564,
+    "hit100": 0.0486,
+    "hit150": 0.0231,
+    "months": 74.0,
+    "N": 2030.0,
+    "names_per_month": 27.4324,
+    "median_ret": 0.0629,
+    "median_ex": -0.0382
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.2123,
+    "mean_ex": 0.0678,
+    "hit50": 0.1786,
+    "hit100": 0.0626,
+    "hit150": 0.0311,
+    "months": 74.0,
+    "N": 2036.0,
+    "names_per_month": 27.5135,
+    "median_ret": 0.093,
+    "median_ex": -0.0098
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.2176,
+    "mean_ex": 0.0732,
+    "hit50": 0.2164,
+    "hit100": 0.0769,
+    "hit150": 0.0406,
+    "months": 74.0,
+    "N": 2064.0,
+    "names_per_month": 27.8919,
+    "median_ret": 0.1027,
+    "median_ex": -0.019
+   }
+  ],
+  "contract_liab_g_yoy": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1296,
+    "mean_ex": 0.0013,
+    "hit50": 0.1764,
+    "hit100": 0.0624,
+    "hit150": 0.0286,
+    "months": 80.0,
+    "N": 5715.0,
+    "names_per_month": 71.4375,
+    "median_ret": 0.0217,
+    "median_ex": -0.0895
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1452,
+    "mean_ex": 0.0168,
+    "hit50": 0.1609,
+    "hit100": 0.0637,
+    "hit150": 0.0278,
+    "months": 80.0,
+    "N": 5760.0,
+    "names_per_month": 72.0,
+    "median_ret": 0.0373,
+    "median_ex": -0.0687
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.1275,
+    "mean_ex": -0.0008,
+    "hit50": 0.133,
+    "hit100": 0.046,
+    "hit150": 0.0198,
+    "months": 80.0,
+    "N": 5756.0,
+    "names_per_month": 71.95,
+    "median_ret": 0.046,
+    "median_ex": -0.0665
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1138,
+    "mean_ex": -0.0146,
+    "hit50": 0.1377,
+    "hit100": 0.0385,
+    "hit150": 0.0167,
+    "months": 80.0,
+    "N": 5755.0,
+    "names_per_month": 71.9375,
+    "median_ret": 0.036,
+    "median_ex": -0.064
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1419,
+    "mean_ex": 0.0135,
+    "hit50": 0.1375,
+    "hit100": 0.0414,
+    "hit150": 0.0196,
+    "months": 80.0,
+    "N": 5772.0,
+    "names_per_month": 72.15,
+    "median_ret": 0.0556,
+    "median_ex": -0.0442
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.1441,
+    "mean_ex": 0.0157,
+    "hit50": 0.1369,
+    "hit100": 0.036,
+    "hit150": 0.0187,
+    "months": 80.0,
+    "N": 5741.0,
+    "names_per_month": 71.7625,
+    "median_ret": 0.0649,
+    "median_ex": -0.0391
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.1257,
+    "mean_ex": -0.0027,
+    "hit50": 0.1422,
+    "hit100": 0.0381,
+    "hit150": 0.0165,
+    "months": 80.0,
+    "N": 5749.0,
+    "names_per_month": 71.8625,
+    "median_ret": 0.0447,
+    "median_ex": -0.0591
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.1431,
+    "mean_ex": 0.0147,
+    "hit50": 0.1737,
+    "hit100": 0.0488,
+    "hit150": 0.0198,
+    "months": 80.0,
+    "N": 5762.0,
+    "names_per_month": 72.025,
+    "median_ret": 0.064,
+    "median_ex": -0.0423
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.18,
+    "mean_ex": 0.0516,
+    "hit50": 0.2001,
+    "hit100": 0.0684,
+    "hit150": 0.0317,
+    "months": 80.0,
+    "N": 5754.0,
+    "names_per_month": 71.925,
+    "median_ret": 0.0794,
+    "median_ex": -0.027
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.193,
+    "mean_ex": 0.0646,
+    "hit50": 0.2149,
+    "hit100": 0.0913,
+    "hit150": 0.0437,
+    "months": 80.0,
+    "N": 5787.0,
+    "names_per_month": 72.3375,
+    "median_ret": 0.0701,
+    "median_ex": -0.0483
+   }
+  ],
+  "rpo_to_rev_ttm": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1285,
+    "mean_ex": 0.0065,
+    "hit50": 0.1436,
+    "hit100": 0.0451,
+    "hit150": 0.016,
+    "months": 89.0,
+    "N": 2944.0,
+    "names_per_month": 33.0787,
+    "median_ret": 0.0639,
+    "median_ex": -0.0453
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1309,
+    "mean_ex": 0.0088,
+    "hit50": 0.1511,
+    "hit100": 0.0551,
+    "hit150": 0.0269,
+    "months": 89.0,
+    "N": 2993.0,
+    "names_per_month": 33.6292,
+    "median_ret": 0.0209,
+    "median_ex": -0.0708
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.1438,
+    "mean_ex": 0.0218,
+    "hit50": 0.1551,
+    "hit100": 0.0498,
+    "hit150": 0.0204,
+    "months": 89.0,
+    "N": 2973.0,
+    "names_per_month": 33.4045,
+    "median_ret": 0.046,
+    "median_ex": -0.0428
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1532,
+    "mean_ex": 0.0312,
+    "hit50": 0.1537,
+    "hit100": 0.0352,
+    "hit150": 0.012,
+    "months": 89.0,
+    "N": 2988.0,
+    "names_per_month": 33.573,
+    "median_ret": 0.0921,
+    "median_ex": -0.0063
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1451,
+    "mean_ex": 0.0231,
+    "hit50": 0.1416,
+    "hit100": 0.048,
+    "hit150": 0.026,
+    "months": 89.0,
+    "N": 2999.0,
+    "names_per_month": 33.6966,
+    "median_ret": 0.0536,
+    "median_ex": -0.0431
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.1463,
+    "mean_ex": 0.0243,
+    "hit50": 0.1517,
+    "hit100": 0.0418,
+    "hit150": 0.0195,
+    "months": 89.0,
+    "N": 2976.0,
+    "names_per_month": 33.4382,
+    "median_ret": 0.0745,
+    "median_ex": -0.0212
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.1769,
+    "mean_ex": 0.0549,
+    "hit50": 0.1768,
+    "hit100": 0.0569,
+    "hit150": 0.0226,
+    "months": 89.0,
+    "N": 2975.0,
+    "names_per_month": 33.427,
+    "median_ret": 0.0848,
+    "median_ex": -0.0154
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.1413,
+    "mean_ex": 0.0192,
+    "hit50": 0.1586,
+    "hit100": 0.0481,
+    "hit150": 0.0196,
+    "months": 89.0,
+    "N": 2986.0,
+    "names_per_month": 33.5506,
+    "median_ret": 0.0846,
+    "median_ex": -0.0137
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.1341,
+    "mean_ex": 0.0121,
+    "hit50": 0.1613,
+    "hit100": 0.0366,
+    "hit150": 0.0121,
+    "months": 89.0,
+    "N": 2980.0,
+    "names_per_month": 33.4831,
+    "median_ret": 0.077,
+    "median_ex": -0.0259
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.2002,
+    "mean_ex": 0.0782,
+    "hit50": 0.1721,
+    "hit100": 0.0519,
+    "hit150": 0.0275,
+    "months": 89.0,
+    "N": 3027.0,
+    "names_per_month": 34.0112,
+    "median_ret": 0.0949,
+    "median_ex": -0.0121
+   }
+  ],
+  "rpo_g_qoq": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1237,
+    "mean_ex": -0.0008,
+    "hit50": 0.1563,
+    "hit100": 0.0511,
+    "hit150": 0.0279,
+    "months": 87.0,
+    "N": 2576.0,
+    "names_per_month": 29.6092,
+    "median_ret": 0.0083,
+    "median_ex": -0.0976
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1532,
+    "mean_ex": 0.0286,
+    "hit50": 0.1502,
+    "hit100": 0.0492,
+    "hit150": 0.0191,
+    "months": 87.0,
+    "N": 2625.0,
+    "names_per_month": 30.1724,
+    "median_ret": 0.0579,
+    "median_ex": -0.0481
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.1426,
+    "mean_ex": 0.018,
+    "hit50": 0.1472,
+    "hit100": 0.0468,
+    "hit150": 0.0162,
+    "months": 87.0,
+    "N": 2621.0,
+    "names_per_month": 30.1264,
+    "median_ret": 0.0577,
+    "median_ex": -0.0419
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1623,
+    "mean_ex": 0.0378,
+    "hit50": 0.1465,
+    "hit100": 0.0458,
+    "hit150": 0.0187,
+    "months": 87.0,
+    "N": 2621.0,
+    "names_per_month": 30.1264,
+    "median_ret": 0.0853,
+    "median_ex": -0.0187
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1583,
+    "mean_ex": 0.0337,
+    "hit50": 0.1487,
+    "hit100": 0.044,
+    "hit150": 0.0217,
+    "months": 87.0,
+    "N": 2640.0,
+    "names_per_month": 30.3448,
+    "median_ret": 0.0876,
+    "median_ex": -0.0147
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.1613,
+    "mean_ex": 0.0368,
+    "hit50": 0.148,
+    "hit100": 0.0442,
+    "hit150": 0.0174,
+    "months": 87.0,
+    "N": 2602.0,
+    "names_per_month": 29.908,
+    "median_ret": 0.0944,
+    "median_ex": -0.0034
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.1756,
+    "mean_ex": 0.051,
+    "hit50": 0.1691,
+    "hit100": 0.046,
+    "hit150": 0.019,
+    "months": 87.0,
+    "N": 2614.0,
+    "names_per_month": 30.046,
+    "median_ret": 0.0996,
+    "median_ex": 0.0033
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.1787,
+    "mean_ex": 0.0542,
+    "hit50": 0.1849,
+    "hit100": 0.052,
+    "hit150": 0.0223,
+    "months": 87.0,
+    "N": 2628.0,
+    "names_per_month": 30.2069,
+    "median_ret": 0.0957,
+    "median_ex": -0.0156
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.1723,
+    "mean_ex": 0.0477,
+    "hit50": 0.1887,
+    "hit100": 0.0555,
+    "hit150": 0.0259,
+    "months": 87.0,
+    "N": 2618.0,
+    "names_per_month": 30.092,
+    "median_ret": 0.0695,
+    "median_ex": -0.0149
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.1502,
+    "mean_ex": 0.0257,
+    "hit50": 0.1702,
+    "hit100": 0.0501,
+    "hit150": 0.0274,
+    "months": 87.0,
+    "N": 2656.0,
+    "names_per_month": 30.5287,
+    "median_ret": 0.0744,
+    "median_ex": -0.0326
+   }
+  ],
+  "bookings_proxy_g_yoy": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1255,
+    "mean_ex": 0.0075,
+    "hit50": 0.1629,
+    "hit100": 0.0578,
+    "hit150": 0.0272,
+    "months": 93.0,
+    "N": 7324.0,
+    "names_per_month": 78.7527,
+    "median_ret": 0.0172,
+    "median_ex": -0.0879
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1371,
+    "mean_ex": 0.0191,
+    "hit50": 0.16,
+    "hit100": 0.0582,
+    "hit150": 0.0253,
+    "months": 93.0,
+    "N": 7369.0,
+    "names_per_month": 79.2366,
+    "median_ret": 0.0394,
+    "median_ex": -0.0648
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.114,
+    "mean_ex": -0.004,
+    "hit50": 0.1285,
+    "hit100": 0.0376,
+    "hit150": 0.0164,
+    "months": 93.0,
+    "N": 7362.0,
+    "names_per_month": 79.1613,
+    "median_ret": 0.0433,
+    "median_ex": -0.0587
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1077,
+    "mean_ex": -0.0103,
+    "hit50": 0.1255,
+    "hit100": 0.0325,
+    "hit150": 0.013,
+    "months": 93.0,
+    "N": 7368.0,
+    "names_per_month": 79.2258,
+    "median_ret": 0.0416,
+    "median_ex": -0.0516
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1298,
+    "mean_ex": 0.0118,
+    "hit50": 0.1267,
+    "hit100": 0.0344,
+    "hit150": 0.016,
+    "months": 93.0,
+    "N": 7379.0,
+    "names_per_month": 79.3441,
+    "median_ret": 0.0654,
+    "median_ex": -0.035
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.119,
+    "mean_ex": 0.0011,
+    "hit50": 0.1274,
+    "hit100": 0.0317,
+    "hit150": 0.0124,
+    "months": 93.0,
+    "N": 7351.0,
+    "names_per_month": 79.043,
+    "median_ret": 0.0585,
+    "median_ex": -0.0428
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.1459,
+    "mean_ex": 0.028,
+    "hit50": 0.1442,
+    "hit100": 0.0407,
+    "hit150": 0.0195,
+    "months": 93.0,
+    "N": 7362.0,
+    "names_per_month": 79.1613,
+    "median_ret": 0.0693,
+    "median_ex": -0.0327
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.1542,
+    "mean_ex": 0.0362,
+    "hit50": 0.1695,
+    "hit100": 0.0464,
+    "hit150": 0.0188,
+    "months": 93.0,
+    "N": 7368.0,
+    "names_per_month": 79.2258,
+    "median_ret": 0.0669,
+    "median_ex": -0.0351
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.1763,
+    "mean_ex": 0.0583,
+    "hit50": 0.2014,
+    "hit100": 0.0679,
+    "hit150": 0.0315,
+    "months": 93.0,
+    "N": 7363.0,
+    "names_per_month": 79.172,
+    "median_ret": 0.0778,
+    "median_ex": -0.0266
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.1671,
+    "mean_ex": 0.0491,
+    "hit50": 0.1931,
+    "hit100": 0.079,
+    "hit150": 0.0382,
+    "months": 93.0,
+    "N": 7403.0,
+    "names_per_month": 79.6022,
+    "median_ret": 0.0541,
+    "median_ex": -0.0541
+   }
+  ],
+  "rev_g_yoy": [
+   {
+    "decile": 1,
+    "mean_ret": 0.1639,
+    "mean_ex": 0.0459,
+    "hit50": 0.1744,
+    "hit100": 0.0647,
+    "hit150": 0.0329,
+    "months": 93.0,
+    "N": 11777.0,
+    "names_per_month": 126.6344,
+    "median_ret": 0.0565,
+    "median_ex": -0.0381
+   },
+   {
+    "decile": 2,
+    "mean_ret": 0.1074,
+    "mean_ex": -0.0106,
+    "hit50": 0.1219,
+    "hit100": 0.0362,
+    "hit150": 0.0151,
+    "months": 93.0,
+    "N": 11824.0,
+    "names_per_month": 127.1398,
+    "median_ret": 0.0481,
+    "median_ex": -0.0411
+   },
+   {
+    "decile": 3,
+    "mean_ret": 0.1156,
+    "mean_ex": -0.0024,
+    "hit50": 0.1243,
+    "hit100": 0.0355,
+    "hit150": 0.0137,
+    "months": 93.0,
+    "N": 11814.0,
+    "names_per_month": 127.0323,
+    "median_ret": 0.0511,
+    "median_ex": -0.0405
+   },
+   {
+    "decile": 4,
+    "mean_ret": 0.1065,
+    "mean_ex": -0.0114,
+    "hit50": 0.1032,
+    "hit100": 0.0265,
+    "hit150": 0.0108,
+    "months": 93.0,
+    "N": 11828.0,
+    "names_per_month": 127.1828,
+    "median_ret": 0.0539,
+    "median_ex": -0.0411
+   },
+   {
+    "decile": 5,
+    "mean_ret": 0.1098,
+    "mean_ex": -0.0082,
+    "hit50": 0.1109,
+    "hit100": 0.025,
+    "hit150": 0.0084,
+    "months": 93.0,
+    "N": 11833.0,
+    "names_per_month": 127.2366,
+    "median_ret": 0.0644,
+    "median_ex": -0.0376
+   },
+   {
+    "decile": 6,
+    "mean_ret": 0.1025,
+    "mean_ex": -0.0155,
+    "hit50": 0.1086,
+    "hit100": 0.0261,
+    "hit150": 0.0094,
+    "months": 93.0,
+    "N": 11803.0,
+    "names_per_month": 126.914,
+    "median_ret": 0.0552,
+    "median_ex": -0.0458
+   },
+   {
+    "decile": 7,
+    "mean_ret": 0.0994,
+    "mean_ex": -0.0185,
+    "hit50": 0.1213,
+    "hit100": 0.0259,
+    "hit150": 0.0081,
+    "months": 93.0,
+    "N": 11821.0,
+    "names_per_month": 127.1075,
+    "median_ret": 0.0548,
+    "median_ex": -0.0522
+   },
+   {
+    "decile": 8,
+    "mean_ret": 0.0987,
+    "mean_ex": -0.0193,
+    "hit50": 0.1299,
+    "hit100": 0.0335,
+    "hit150": 0.014,
+    "months": 93.0,
+    "N": 11821.0,
+    "names_per_month": 127.1075,
+    "median_ret": 0.0334,
+    "median_ex": -0.0722
+   },
+   {
+    "decile": 9,
+    "mean_ret": 0.1581,
+    "mean_ex": 0.0401,
+    "hit50": 0.1796,
+    "hit100": 0.0625,
+    "hit150": 0.0276,
+    "months": 93.0,
+    "N": 11817.0,
+    "names_per_month": 127.0645,
+    "median_ret": 0.0604,
+    "median_ex": -0.0409
+   },
+   {
+    "decile": 10,
+    "mean_ret": 0.1906,
+    "mean_ex": 0.0726,
+    "hit50": 0.2095,
+    "hit100": 0.0936,
+    "hit150": 0.0511,
+    "months": 93.0,
+    "N": 11859.0,
+    "names_per_month": 127.5161,
+    "median_ret": 0.0367,
+    "median_ex": -0.0651
+   }
+  ]
+ },
+ "deciles_theme": {
+  "rpo_g_yoy": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.2475,
+    "mean_ex": 0.1096,
+    "hit50": 0.2642,
+    "hit100": 0.0938,
+    "hit150": 0.0479,
+    "months": 77.0,
+    "N": 420.0,
+    "names_per_month": 5.4545,
+    "median_ret": 0.0611,
+    "median_ex": -0.0728
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.2252,
+    "mean_ex": 0.0791,
+    "hit50": 0.1945,
+    "hit100": 0.0995,
+    "hit150": 0.0392,
+    "months": 73.0,
+    "N": 335.0,
+    "names_per_month": 4.589,
+    "median_ret": 0.0791,
+    "median_ex": -0.0278
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.3596,
+    "mean_ex": 0.2031,
+    "hit50": 0.2246,
+    "hit100": 0.1084,
+    "hit150": 0.0718,
+    "months": 71.0,
+    "N": 249.0,
+    "names_per_month": 3.507,
+    "median_ret": 0.1998,
+    "median_ex": 0.041
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.2661,
+    "mean_ex": 0.1239,
+    "hit50": 0.1729,
+    "hit100": 0.0653,
+    "hit150": 0.0451,
+    "months": 76.0,
+    "N": 292.0,
+    "names_per_month": 3.8421,
+    "median_ret": 0.1271,
+    "median_ex": 0.0137
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.2359,
+    "mean_ex": 0.0963,
+    "hit50": 0.1961,
+    "hit100": 0.0492,
+    "hit150": 0.0276,
+    "months": 76.0,
+    "N": 371.0,
+    "names_per_month": 4.8816,
+    "median_ret": 0.1205,
+    "median_ex": 0.0367
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.3976,
+    "mean_ex": 0.2559,
+    "hit50": 0.2542,
+    "hit100": 0.0984,
+    "hit150": 0.0603,
+    "months": 75.0,
+    "N": 318.0,
+    "names_per_month": 4.24,
+    "median_ret": 0.1756,
+    "median_ex": 0.0483
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.296,
+    "mean_ex": 0.1557,
+    "hit50": 0.2462,
+    "hit100": 0.0843,
+    "hit150": 0.0416,
+    "months": 75.0,
+    "N": 351.0,
+    "names_per_month": 4.68,
+    "median_ret": 0.1922,
+    "median_ex": 0.0741
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.296,
+    "mean_ex": 0.1581,
+    "hit50": 0.2852,
+    "hit100": 0.0637,
+    "hit150": 0.0247,
+    "months": 77.0,
+    "N": 492.0,
+    "names_per_month": 6.3896,
+    "median_ret": 0.224,
+    "median_ex": 0.096
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.3462,
+    "mean_ex": 0.2038,
+    "hit50": 0.3302,
+    "hit100": 0.0985,
+    "hit150": 0.045,
+    "months": 75.0,
+    "N": 350.0,
+    "names_per_month": 4.6667,
+    "median_ret": 0.2356,
+    "median_ex": 0.1228
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.3808,
+    "mean_ex": 0.2409,
+    "hit50": 0.3387,
+    "hit100": 0.2048,
+    "hit150": 0.1112,
+    "months": 76.0,
+    "N": 405.0,
+    "names_per_month": 5.3289,
+    "median_ret": 0.0202,
+    "median_ex": -0.0184
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.1317,
+    "mean_ex": -0.0062,
+    "hit50": 0.1733,
+    "hit100": 0.0399,
+    "hit150": 0.0146,
+    "months": 77.0,
+    "N": 1877.0,
+    "names_per_month": 24.3766,
+    "median_ret": 0.0439,
+    "median_ex": -0.0763
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.1096,
+    "mean_ex": -0.0283,
+    "hit50": 0.1387,
+    "hit100": 0.0484,
+    "hit150": 0.018,
+    "months": 77.0,
+    "N": 2004.0,
+    "names_per_month": 26.026,
+    "median_ret": 0.0346,
+    "median_ex": -0.0862
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.1153,
+    "mean_ex": -0.0225,
+    "hit50": 0.1293,
+    "hit100": 0.0356,
+    "hit150": 0.0131,
+    "months": 77.0,
+    "N": 2075.0,
+    "names_per_month": 26.9481,
+    "median_ret": 0.056,
+    "median_ex": -0.0392
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.1361,
+    "mean_ex": -0.0018,
+    "hit50": 0.1294,
+    "hit100": 0.032,
+    "hit150": 0.0138,
+    "months": 77.0,
+    "N": 2048.0,
+    "names_per_month": 26.5974,
+    "median_ret": 0.0861,
+    "median_ex": -0.0182
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.1377,
+    "mean_ex": -0.0001,
+    "hit50": 0.1315,
+    "hit100": 0.0316,
+    "hit150": 0.0098,
+    "months": 77.0,
+    "N": 1971.0,
+    "names_per_month": 25.5974,
+    "median_ret": 0.0805,
+    "median_ex": -0.0214
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.1445,
+    "mean_ex": 0.0066,
+    "hit50": 0.141,
+    "hit100": 0.0367,
+    "hit150": 0.0146,
+    "months": 77.0,
+    "N": 2008.0,
+    "names_per_month": 26.0779,
+    "median_ret": 0.0708,
+    "median_ex": -0.0416
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.156,
+    "mean_ex": 0.0181,
+    "hit50": 0.1496,
+    "hit100": 0.0417,
+    "hit150": 0.0175,
+    "months": 77.0,
+    "N": 1976.0,
+    "names_per_month": 25.6623,
+    "median_ret": 0.0662,
+    "median_ex": -0.0294
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.1274,
+    "mean_ex": -0.0105,
+    "hit50": 0.1708,
+    "hit100": 0.045,
+    "hit150": 0.0138,
+    "months": 77.0,
+    "N": 1845.0,
+    "names_per_month": 23.961,
+    "median_ret": 0.0274,
+    "median_ex": -0.0846
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.1766,
+    "mean_ex": 0.0387,
+    "hit50": 0.2225,
+    "hit100": 0.0731,
+    "hit150": 0.0346,
+    "months": 77.0,
+    "N": 1976.0,
+    "names_per_month": 25.6623,
+    "median_ret": 0.0592,
+    "median_ex": -0.0616
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1249,
+    "mean_ex": -0.013,
+    "hit50": 0.1687,
+    "hit100": 0.0475,
+    "hit150": 0.0212,
+    "months": 77.0,
+    "N": 1962.0,
+    "names_per_month": 25.4805,
+    "median_ret": 0.0643,
+    "median_ex": -0.0597
+   }
+  ],
+  "rpo_accel": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.311,
+    "mean_ex": 0.1665,
+    "hit50": 0.3081,
+    "hit100": 0.1144,
+    "hit150": 0.0785,
+    "months": 70.0,
+    "N": 362.0,
+    "names_per_month": 5.1714,
+    "median_ret": 0.0804,
+    "median_ex": -0.0604
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.1957,
+    "mean_ex": 0.0485,
+    "hit50": 0.2356,
+    "hit100": 0.0607,
+    "hit150": 0.0241,
+    "months": 72.0,
+    "N": 307.0,
+    "names_per_month": 4.2639,
+    "median_ret": 0.1064,
+    "median_ex": -0.0188
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.2493,
+    "mean_ex": 0.1157,
+    "hit50": 0.2129,
+    "hit100": 0.0762,
+    "hit150": 0.0396,
+    "months": 72.0,
+    "N": 294.0,
+    "names_per_month": 4.0833,
+    "median_ret": 0.147,
+    "median_ex": -0.0044
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.2441,
+    "mean_ex": 0.098,
+    "hit50": 0.2001,
+    "hit100": 0.0388,
+    "hit150": 0.0242,
+    "months": 73.0,
+    "N": 277.0,
+    "names_per_month": 3.7945,
+    "median_ret": 0.1729,
+    "median_ex": 0.0545
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.3201,
+    "mean_ex": 0.173,
+    "hit50": 0.3059,
+    "hit100": 0.1028,
+    "hit150": 0.0378,
+    "months": 72.0,
+    "N": 320.0,
+    "names_per_month": 4.4444,
+    "median_ret": 0.1418,
+    "median_ex": 0.0423
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.2288,
+    "mean_ex": 0.0843,
+    "hit50": 0.2269,
+    "hit100": 0.0744,
+    "hit150": 0.0151,
+    "months": 74.0,
+    "N": 397.0,
+    "names_per_month": 5.3649,
+    "median_ret": 0.1466,
+    "median_ex": 0.0273
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.3103,
+    "mean_ex": 0.1662,
+    "hit50": 0.259,
+    "hit100": 0.0619,
+    "hit150": 0.0282,
+    "months": 73.0,
+    "N": 344.0,
+    "names_per_month": 4.7123,
+    "median_ret": 0.2059,
+    "median_ex": 0.0769
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.331,
+    "mean_ex": 0.1865,
+    "hit50": 0.2113,
+    "hit100": 0.1068,
+    "hit150": 0.068,
+    "months": 74.0,
+    "N": 279.0,
+    "names_per_month": 3.7703,
+    "median_ret": 0.0888,
+    "median_ex": 0.0114
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.5162,
+    "mean_ex": 0.3671,
+    "hit50": 0.2823,
+    "hit100": 0.167,
+    "hit150": 0.1138,
+    "months": 73.0,
+    "N": 288.0,
+    "names_per_month": 3.9452,
+    "median_ret": 0.207,
+    "median_ex": 0.069
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.4811,
+    "mean_ex": 0.3366,
+    "hit50": 0.3576,
+    "hit100": 0.2014,
+    "hit150": 0.1177,
+    "months": 74.0,
+    "N": 335.0,
+    "names_per_month": 4.527,
+    "median_ret": 0.1938,
+    "median_ex": 0.1056
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.1569,
+    "mean_ex": 0.0124,
+    "hit50": 0.1784,
+    "hit100": 0.0561,
+    "hit150": 0.0262,
+    "months": 74.0,
+    "N": 1638.0,
+    "names_per_month": 22.1351,
+    "median_ret": 0.0478,
+    "median_ex": -0.0656
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.1551,
+    "mean_ex": 0.0106,
+    "hit50": 0.1709,
+    "hit100": 0.052,
+    "hit150": 0.024,
+    "months": 74.0,
+    "N": 1736.0,
+    "names_per_month": 23.4595,
+    "median_ret": 0.0728,
+    "median_ex": -0.0412
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.1554,
+    "mean_ex": 0.011,
+    "hit50": 0.1616,
+    "hit100": 0.045,
+    "hit150": 0.0182,
+    "months": 74.0,
+    "N": 1729.0,
+    "names_per_month": 23.3649,
+    "median_ret": 0.0587,
+    "median_ex": -0.0537
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.1267,
+    "mean_ex": -0.0178,
+    "hit50": 0.1484,
+    "hit100": 0.0417,
+    "hit150": 0.0181,
+    "months": 74.0,
+    "N": 1767.0,
+    "names_per_month": 23.8784,
+    "median_ret": 0.0523,
+    "median_ex": -0.0659
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.1329,
+    "mean_ex": -0.0116,
+    "hit50": 0.1392,
+    "hit100": 0.0327,
+    "hit150": 0.0113,
+    "months": 74.0,
+    "N": 1724.0,
+    "names_per_month": 23.2973,
+    "median_ret": 0.0734,
+    "median_ex": -0.0465
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.1456,
+    "mean_ex": 0.0011,
+    "hit50": 0.1385,
+    "hit100": 0.0402,
+    "hit150": 0.0126,
+    "months": 74.0,
+    "N": 1623.0,
+    "names_per_month": 21.9324,
+    "median_ret": 0.0807,
+    "median_ex": -0.0313
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.1467,
+    "mean_ex": 0.0022,
+    "hit50": 0.1787,
+    "hit100": 0.0467,
+    "hit150": 0.0134,
+    "months": 74.0,
+    "N": 1693.0,
+    "names_per_month": 22.8784,
+    "median_ret": 0.0646,
+    "median_ex": -0.0432
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.1381,
+    "mean_ex": -0.0063,
+    "hit50": 0.1493,
+    "hit100": 0.0404,
+    "hit150": 0.0168,
+    "months": 74.0,
+    "N": 1751.0,
+    "names_per_month": 23.6622,
+    "median_ret": 0.061,
+    "median_ex": -0.0474
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.1586,
+    "mean_ex": 0.0141,
+    "hit50": 0.1572,
+    "hit100": 0.043,
+    "hit150": 0.0161,
+    "months": 74.0,
+    "N": 1748.0,
+    "names_per_month": 23.6216,
+    "median_ret": 0.0752,
+    "median_ex": -0.0298
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1793,
+    "mean_ex": 0.0348,
+    "hit50": 0.1949,
+    "hit100": 0.0591,
+    "hit150": 0.03,
+    "months": 74.0,
+    "N": 1729.0,
+    "names_per_month": 23.3649,
+    "median_ret": 0.0868,
+    "median_ex": -0.0367
+   }
+  ],
+  "contract_liab_g_yoy": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.42,
+    "mean_ex": 0.2916,
+    "hit50": 0.3254,
+    "hit100": 0.1289,
+    "hit150": 0.0777,
+    "months": 80.0,
+    "N": 743.0,
+    "names_per_month": 9.2875,
+    "median_ret": 0.1395,
+    "median_ex": 0.0308
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.2804,
+    "mean_ex": 0.1521,
+    "hit50": 0.2321,
+    "hit100": 0.1255,
+    "hit150": 0.0573,
+    "months": 80.0,
+    "N": 549.0,
+    "names_per_month": 6.8625,
+    "median_ret": 0.0901,
+    "median_ex": -0.0093
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.3884,
+    "mean_ex": 0.26,
+    "hit50": 0.2302,
+    "hit100": 0.1363,
+    "hit150": 0.0815,
+    "months": 80.0,
+    "N": 528.0,
+    "names_per_month": 6.6,
+    "median_ret": 0.123,
+    "median_ex": -0.0112
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.2931,
+    "mean_ex": 0.1648,
+    "hit50": 0.2229,
+    "hit100": 0.0974,
+    "hit150": 0.044,
+    "months": 80.0,
+    "N": 599.0,
+    "names_per_month": 7.4875,
+    "median_ret": 0.1283,
+    "median_ex": 0.0208
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.2366,
+    "mean_ex": 0.1082,
+    "hit50": 0.2133,
+    "hit100": 0.0699,
+    "hit150": 0.0316,
+    "months": 80.0,
+    "N": 622.0,
+    "names_per_month": 7.775,
+    "median_ret": 0.1098,
+    "median_ex": 0.0367
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.3204,
+    "mean_ex": 0.192,
+    "hit50": 0.1991,
+    "hit100": 0.0824,
+    "hit150": 0.0591,
+    "months": 80.0,
+    "N": 646.0,
+    "names_per_month": 8.075,
+    "median_ret": 0.145,
+    "median_ex": 0.0237
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.2433,
+    "mean_ex": 0.1149,
+    "hit50": 0.2109,
+    "hit100": 0.0641,
+    "hit150": 0.0369,
+    "months": 80.0,
+    "N": 656.0,
+    "names_per_month": 8.2,
+    "median_ret": 0.1031,
+    "median_ex": 0.0047
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.321,
+    "mean_ex": 0.1926,
+    "hit50": 0.2826,
+    "hit100": 0.0823,
+    "hit150": 0.0409,
+    "months": 80.0,
+    "N": 789.0,
+    "names_per_month": 9.8625,
+    "median_ret": 0.2218,
+    "median_ex": 0.1264
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.3831,
+    "mean_ex": 0.2547,
+    "hit50": 0.2892,
+    "hit100": 0.1271,
+    "hit150": 0.0649,
+    "months": 80.0,
+    "N": 745.0,
+    "names_per_month": 9.3125,
+    "median_ret": 0.1901,
+    "median_ex": 0.0972
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.3196,
+    "mean_ex": 0.1912,
+    "hit50": 0.3286,
+    "hit100": 0.1462,
+    "hit150": 0.065,
+    "months": 80.0,
+    "N": 865.0,
+    "names_per_month": 10.8125,
+    "median_ret": 0.192,
+    "median_ex": 0.0681
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.0892,
+    "mean_ex": -0.0391,
+    "hit50": 0.1543,
+    "hit100": 0.0529,
+    "hit150": 0.0221,
+    "months": 80.0,
+    "N": 4972.0,
+    "names_per_month": 62.15,
+    "median_ret": 0.0099,
+    "median_ex": -0.1003
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.126,
+    "mean_ex": -0.0024,
+    "hit50": 0.152,
+    "hit100": 0.056,
+    "hit150": 0.0238,
+    "months": 80.0,
+    "N": 5211.0,
+    "names_per_month": 65.1375,
+    "median_ret": 0.0315,
+    "median_ex": -0.0744
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.0984,
+    "mean_ex": -0.03,
+    "hit50": 0.1209,
+    "hit100": 0.0361,
+    "hit150": 0.0128,
+    "months": 80.0,
+    "N": 5228.0,
+    "names_per_month": 65.35,
+    "median_ret": 0.0406,
+    "median_ex": -0.0717
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.0945,
+    "mean_ex": -0.0339,
+    "hit50": 0.1278,
+    "hit100": 0.0318,
+    "hit150": 0.0132,
+    "months": 80.0,
+    "N": 5156.0,
+    "names_per_month": 64.45,
+    "median_ret": 0.0276,
+    "median_ex": -0.0723
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.1334,
+    "mean_ex": 0.005,
+    "hit50": 0.1303,
+    "hit100": 0.0389,
+    "hit150": 0.0185,
+    "months": 80.0,
+    "N": 5150.0,
+    "names_per_month": 64.375,
+    "median_ret": 0.0508,
+    "median_ex": -0.0525
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.1208,
+    "mean_ex": -0.0076,
+    "hit50": 0.1282,
+    "hit100": 0.0298,
+    "hit150": 0.0132,
+    "months": 80.0,
+    "N": 5095.0,
+    "names_per_month": 63.6875,
+    "median_ret": 0.0556,
+    "median_ex": -0.0455
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.1113,
+    "mean_ex": -0.0171,
+    "hit50": 0.1344,
+    "hit100": 0.0361,
+    "hit150": 0.0147,
+    "months": 80.0,
+    "N": 5093.0,
+    "names_per_month": 63.6625,
+    "median_ret": 0.0385,
+    "median_ex": -0.0682
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.1147,
+    "mean_ex": -0.0137,
+    "hit50": 0.1553,
+    "hit100": 0.0429,
+    "hit150": 0.0165,
+    "months": 80.0,
+    "N": 4973.0,
+    "names_per_month": 62.1625,
+    "median_ret": 0.0428,
+    "median_ex": -0.0677
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.1501,
+    "mean_ex": 0.0217,
+    "hit50": 0.1867,
+    "hit100": 0.0602,
+    "hit150": 0.0275,
+    "months": 80.0,
+    "N": 5009.0,
+    "names_per_month": 62.6125,
+    "median_ret": 0.0658,
+    "median_ex": -0.0484
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1716,
+    "mean_ex": 0.0432,
+    "hit50": 0.1959,
+    "hit100": 0.0818,
+    "hit150": 0.0392,
+    "months": 80.0,
+    "N": 4922.0,
+    "names_per_month": 61.525,
+    "median_ret": 0.0578,
+    "median_ex": -0.0633
+   }
+  ],
+  "rpo_to_rev_ttm": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.1888,
+    "mean_ex": 0.0668,
+    "hit50": 0.2036,
+    "hit100": 0.0948,
+    "hit150": 0.0339,
+    "months": 89.0,
+    "N": 251.0,
+    "names_per_month": 2.8202,
+    "median_ret": 0.0864,
+    "median_ex": -0.0318
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.2793,
+    "mean_ex": 0.1535,
+    "hit50": 0.2554,
+    "hit100": 0.1024,
+    "hit150": 0.0668,
+    "months": 86.0,
+    "N": 466.0,
+    "names_per_month": 5.4186,
+    "median_ret": 0.0636,
+    "median_ex": -0.0542
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.34,
+    "mean_ex": 0.2179,
+    "hit50": 0.3065,
+    "hit100": 0.131,
+    "hit150": 0.0436,
+    "months": 89.0,
+    "N": 476.0,
+    "names_per_month": 5.3483,
+    "median_ret": 0.0895,
+    "median_ex": -0.0306
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.306,
+    "mean_ex": 0.1802,
+    "hit50": 0.284,
+    "hit100": 0.083,
+    "hit150": 0.0294,
+    "months": 86.0,
+    "N": 421.0,
+    "names_per_month": 4.8953,
+    "median_ret": 0.2094,
+    "median_ex": 0.0909
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.2739,
+    "mean_ex": 0.1519,
+    "hit50": 0.227,
+    "hit100": 0.0929,
+    "hit150": 0.0524,
+    "months": 89.0,
+    "N": 368.0,
+    "names_per_month": 4.1348,
+    "median_ret": 0.0942,
+    "median_ex": 0.0345
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.3423,
+    "mean_ex": 0.22,
+    "hit50": 0.2668,
+    "hit100": 0.1026,
+    "hit150": 0.0613,
+    "months": 88.0,
+    "N": 511.0,
+    "names_per_month": 5.8068,
+    "median_ret": 0.1897,
+    "median_ex": 0.0788
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.2306,
+    "mean_ex": 0.1086,
+    "hit50": 0.1906,
+    "hit100": 0.0404,
+    "hit150": 0.0163,
+    "months": 89.0,
+    "N": 692.0,
+    "names_per_month": 7.7753,
+    "median_ret": 0.1363,
+    "median_ex": 0.0367
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.228,
+    "mean_ex": 0.106,
+    "hit50": 0.1703,
+    "hit100": 0.0455,
+    "hit150": 0.0153,
+    "months": 89.0,
+    "N": 464.0,
+    "names_per_month": 5.2135,
+    "median_ret": 0.1624,
+    "median_ex": 0.0686
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.2746,
+    "mean_ex": 0.1526,
+    "hit50": 0.2487,
+    "hit100": 0.0655,
+    "hit150": 0.0324,
+    "months": 89.0,
+    "N": 472.0,
+    "names_per_month": 5.3034,
+    "median_ret": 0.2047,
+    "median_ex": 0.1248
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.4268,
+    "mean_ex": 0.3048,
+    "hit50": 0.2576,
+    "hit100": 0.0998,
+    "hit150": 0.0811,
+    "months": 89.0,
+    "N": 237.0,
+    "names_per_month": 2.6629,
+    "median_ret": 0.1615,
+    "median_ex": -0.0303
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.1225,
+    "mean_ex": 0.0005,
+    "hit50": 0.1385,
+    "hit100": 0.0406,
+    "hit150": 0.0135,
+    "months": 89.0,
+    "N": 2693.0,
+    "names_per_month": 30.2584,
+    "median_ret": 0.0625,
+    "median_ex": -0.0459
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.1159,
+    "mean_ex": -0.0061,
+    "hit50": 0.1374,
+    "hit100": 0.0489,
+    "hit150": 0.0214,
+    "months": 89.0,
+    "N": 2527.0,
+    "names_per_month": 28.3933,
+    "median_ret": 0.0148,
+    "median_ex": -0.075
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.1099,
+    "mean_ex": -0.0121,
+    "hit50": 0.1305,
+    "hit100": 0.0364,
+    "hit150": 0.0156,
+    "months": 89.0,
+    "N": 2497.0,
+    "names_per_month": 28.0562,
+    "median_ret": 0.0389,
+    "median_ex": -0.0438
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.1264,
+    "mean_ex": 0.0043,
+    "hit50": 0.1321,
+    "hit100": 0.0261,
+    "hit150": 0.0085,
+    "months": 89.0,
+    "N": 2567.0,
+    "names_per_month": 28.8427,
+    "median_ret": 0.0761,
+    "median_ex": -0.0251
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.129,
+    "mean_ex": 0.007,
+    "hit50": 0.1317,
+    "hit100": 0.0412,
+    "hit150": 0.0218,
+    "months": 89.0,
+    "N": 2631.0,
+    "names_per_month": 29.5618,
+    "median_ret": 0.0486,
+    "median_ex": -0.0522
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.0968,
+    "mean_ex": -0.0252,
+    "hit50": 0.126,
+    "hit100": 0.0279,
+    "hit150": 0.0099,
+    "months": 89.0,
+    "N": 2465.0,
+    "names_per_month": 27.6966,
+    "median_ret": 0.056,
+    "median_ex": -0.041
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.1594,
+    "mean_ex": 0.0374,
+    "hit50": 0.1714,
+    "hit100": 0.062,
+    "hit150": 0.0242,
+    "months": 89.0,
+    "N": 2283.0,
+    "names_per_month": 25.6517,
+    "median_ret": 0.0611,
+    "median_ex": -0.036
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.1293,
+    "mean_ex": 0.0072,
+    "hit50": 0.1585,
+    "hit100": 0.0505,
+    "hit150": 0.0206,
+    "months": 89.0,
+    "N": 2522.0,
+    "names_per_month": 28.3371,
+    "median_ret": 0.0656,
+    "median_ex": -0.0314
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.1061,
+    "mean_ex": -0.0159,
+    "hit50": 0.1461,
+    "hit100": 0.0309,
+    "hit150": 0.0084,
+    "months": 89.0,
+    "N": 2508.0,
+    "names_per_month": 28.1798,
+    "median_ret": 0.0539,
+    "median_ex": -0.0513
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1781,
+    "mean_ex": 0.0561,
+    "hit50": 0.1651,
+    "hit100": 0.0469,
+    "hit150": 0.0218,
+    "months": 89.0,
+    "N": 2790.0,
+    "names_per_month": 31.3483,
+    "median_ret": 0.0926,
+    "median_ex": -0.0117
+   }
+  ],
+  "rpo_g_qoq": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.4915,
+    "mean_ex": 0.357,
+    "hit50": 0.3435,
+    "hit100": 0.1625,
+    "hit150": 0.0801,
+    "months": 82.0,
+    "N": 442.0,
+    "names_per_month": 5.3902,
+    "median_ret": 0.075,
+    "median_ex": -0.0094
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.2639,
+    "mean_ex": 0.1381,
+    "hit50": 0.2434,
+    "hit100": 0.0994,
+    "hit150": 0.0401,
+    "months": 86.0,
+    "N": 339.0,
+    "names_per_month": 3.9419,
+    "median_ret": 0.1573,
+    "median_ex": 0.0123
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.2981,
+    "mean_ex": 0.1737,
+    "hit50": 0.2296,
+    "hit100": 0.1111,
+    "hit150": 0.0495,
+    "months": 83.0,
+    "N": 346.0,
+    "names_per_month": 4.1687,
+    "median_ret": 0.0634,
+    "median_ex": -0.0246
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.2853,
+    "mean_ex": 0.1579,
+    "hit50": 0.2341,
+    "hit100": 0.0801,
+    "hit150": 0.0463,
+    "months": 86.0,
+    "N": 335.0,
+    "names_per_month": 3.8953,
+    "median_ret": 0.168,
+    "median_ex": 0.0383
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.2549,
+    "mean_ex": 0.1291,
+    "hit50": 0.1965,
+    "hit100": 0.0575,
+    "hit150": 0.0391,
+    "months": 86.0,
+    "N": 454.0,
+    "names_per_month": 5.2791,
+    "median_ret": 0.1579,
+    "median_ex": 0.0541
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.3288,
+    "mean_ex": 0.2082,
+    "hit50": 0.2457,
+    "hit100": 0.0916,
+    "hit150": 0.0517,
+    "months": 82.0,
+    "N": 380.0,
+    "names_per_month": 4.6341,
+    "median_ret": 0.1631,
+    "median_ex": 0.0502
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.308,
+    "mean_ex": 0.1822,
+    "hit50": 0.2241,
+    "hit100": 0.0744,
+    "hit150": 0.031,
+    "months": 86.0,
+    "N": 521.0,
+    "names_per_month": 6.0581,
+    "median_ret": 0.1885,
+    "median_ex": 0.0785
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.2788,
+    "mean_ex": 0.153,
+    "hit50": 0.2505,
+    "hit100": 0.0653,
+    "hit150": 0.0226,
+    "months": 86.0,
+    "N": 433.0,
+    "names_per_month": 5.0349,
+    "median_ret": 0.1718,
+    "median_ex": 0.0775
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.1998,
+    "mean_ex": 0.074,
+    "hit50": 0.2222,
+    "hit100": 0.0673,
+    "hit150": 0.0351,
+    "months": 86.0,
+    "N": 367.0,
+    "names_per_month": 4.2674,
+    "median_ret": 0.1083,
+    "median_ex": 0.0175
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.3471,
+    "mean_ex": 0.2187,
+    "hit50": 0.2866,
+    "hit100": 0.1273,
+    "hit150": 0.0749,
+    "months": 80.0,
+    "N": 400.0,
+    "names_per_month": 5.0,
+    "median_ret": 0.1787,
+    "median_ex": 0.1088
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.0728,
+    "mean_ex": -0.0517,
+    "hit50": 0.1308,
+    "hit100": 0.036,
+    "hit150": 0.0181,
+    "months": 87.0,
+    "N": 2134.0,
+    "names_per_month": 24.5287,
+    "median_ret": -0.0035,
+    "median_ex": -0.1134
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.1317,
+    "mean_ex": 0.0071,
+    "hit50": 0.1312,
+    "hit100": 0.042,
+    "hit150": 0.0166,
+    "months": 87.0,
+    "N": 2286.0,
+    "names_per_month": 26.2759,
+    "median_ret": 0.0471,
+    "median_ex": -0.0563
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.1239,
+    "mean_ex": -0.0007,
+    "hit50": 0.1389,
+    "hit100": 0.0401,
+    "hit150": 0.0112,
+    "months": 87.0,
+    "N": 2275.0,
+    "names_per_month": 26.1494,
+    "median_ret": 0.0576,
+    "median_ex": -0.0439
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.1459,
+    "mean_ex": 0.0213,
+    "hit50": 0.1372,
+    "hit100": 0.0399,
+    "hit150": 0.0152,
+    "months": 87.0,
+    "N": 2286.0,
+    "names_per_month": 26.2759,
+    "median_ret": 0.074,
+    "median_ex": -0.0261
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.1403,
+    "mean_ex": 0.0157,
+    "hit50": 0.1403,
+    "hit100": 0.0418,
+    "hit150": 0.0195,
+    "months": 87.0,
+    "N": 2186.0,
+    "names_per_month": 25.1264,
+    "median_ret": 0.0744,
+    "median_ex": -0.0264
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.132,
+    "mean_ex": 0.0074,
+    "hit50": 0.1286,
+    "hit100": 0.0352,
+    "hit150": 0.0112,
+    "months": 87.0,
+    "N": 2222.0,
+    "names_per_month": 25.5402,
+    "median_ret": 0.0857,
+    "median_ex": -0.0123
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.1418,
+    "mean_ex": 0.0172,
+    "hit50": 0.1527,
+    "hit100": 0.0395,
+    "hit150": 0.0158,
+    "months": 87.0,
+    "N": 2093.0,
+    "names_per_month": 24.0575,
+    "median_ret": 0.0785,
+    "median_ex": -0.0178
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.1579,
+    "mean_ex": 0.0333,
+    "hit50": 0.1744,
+    "hit100": 0.0483,
+    "hit150": 0.0212,
+    "months": 87.0,
+    "N": 2195.0,
+    "names_per_month": 25.2299,
+    "median_ret": 0.0755,
+    "median_ex": -0.0448
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.165,
+    "mean_ex": 0.0404,
+    "hit50": 0.1839,
+    "hit100": 0.0534,
+    "hit150": 0.0237,
+    "months": 87.0,
+    "N": 2251.0,
+    "names_per_month": 25.8736,
+    "median_ret": 0.066,
+    "median_ex": -0.0223
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1183,
+    "mean_ex": -0.0063,
+    "hit50": 0.1532,
+    "hit100": 0.0382,
+    "hit150": 0.0202,
+    "months": 87.0,
+    "N": 2256.0,
+    "names_per_month": 25.931,
+    "median_ret": 0.0619,
+    "median_ex": -0.0539
+   }
+  ],
+  "bookings_proxy_g_yoy": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.333,
+    "mean_ex": 0.2151,
+    "hit50": 0.2768,
+    "hit100": 0.1072,
+    "hit150": 0.0566,
+    "months": 93.0,
+    "N": 1036.0,
+    "names_per_month": 11.1398,
+    "median_ret": 0.0958,
+    "median_ex": -0.0027
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.2845,
+    "mean_ex": 0.1665,
+    "hit50": 0.2613,
+    "hit100": 0.0887,
+    "hit150": 0.0372,
+    "months": 93.0,
+    "N": 839.0,
+    "names_per_month": 9.0215,
+    "median_ret": 0.1171,
+    "median_ex": 0.0368
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.3243,
+    "mean_ex": 0.2063,
+    "hit50": 0.2221,
+    "hit100": 0.1122,
+    "hit150": 0.0676,
+    "months": 93.0,
+    "N": 658.0,
+    "names_per_month": 7.0753,
+    "median_ret": 0.1174,
+    "median_ex": -0.0017
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.2576,
+    "mean_ex": 0.1396,
+    "hit50": 0.198,
+    "hit100": 0.0637,
+    "hit150": 0.0318,
+    "months": 93.0,
+    "N": 729.0,
+    "names_per_month": 7.8387,
+    "median_ret": 0.1163,
+    "median_ex": 0.0136
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.2143,
+    "mean_ex": 0.0952,
+    "hit50": 0.1777,
+    "hit100": 0.0669,
+    "hit150": 0.0448,
+    "months": 92.0,
+    "N": 740.0,
+    "names_per_month": 8.0435,
+    "median_ret": 0.0758,
+    "median_ex": 0.0138
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.216,
+    "mean_ex": 0.098,
+    "hit50": 0.1816,
+    "hit100": 0.0618,
+    "hit150": 0.0296,
+    "months": 93.0,
+    "N": 812.0,
+    "names_per_month": 8.7312,
+    "median_ret": 0.0841,
+    "median_ex": 0.0032
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.2746,
+    "mean_ex": 0.1566,
+    "hit50": 0.1996,
+    "hit100": 0.0749,
+    "hit150": 0.0445,
+    "months": 93.0,
+    "N": 806.0,
+    "names_per_month": 8.6667,
+    "median_ret": 0.1492,
+    "median_ex": 0.0349
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.3234,
+    "mean_ex": 0.2054,
+    "hit50": 0.2853,
+    "hit100": 0.0741,
+    "hit150": 0.041,
+    "months": 93.0,
+    "N": 1010.0,
+    "names_per_month": 10.8602,
+    "median_ret": 0.2235,
+    "median_ex": 0.1027
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.3462,
+    "mean_ex": 0.2282,
+    "hit50": 0.2884,
+    "hit100": 0.109,
+    "hit150": 0.057,
+    "months": 93.0,
+    "N": 963.0,
+    "names_per_month": 10.3548,
+    "median_ret": 0.2267,
+    "median_ex": 0.1116
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.3411,
+    "mean_ex": 0.2232,
+    "hit50": 0.2965,
+    "hit100": 0.1484,
+    "hit150": 0.072,
+    "months": 93.0,
+    "N": 1109.0,
+    "names_per_month": 11.9247,
+    "median_ret": 0.1641,
+    "median_ex": 0.0681
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.0952,
+    "mean_ex": -0.0228,
+    "hit50": 0.1446,
+    "hit100": 0.0507,
+    "hit150": 0.0229,
+    "months": 93.0,
+    "N": 6288.0,
+    "names_per_month": 67.6129,
+    "median_ret": 0.0071,
+    "median_ex": -0.0984
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.1172,
+    "mean_ex": -0.0008,
+    "hit50": 0.1479,
+    "hit100": 0.0531,
+    "hit150": 0.023,
+    "months": 93.0,
+    "N": 6530.0,
+    "names_per_month": 70.2151,
+    "median_ret": 0.029,
+    "median_ex": -0.0762
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.0904,
+    "mean_ex": -0.0276,
+    "hit50": 0.1188,
+    "hit100": 0.0298,
+    "hit150": 0.0109,
+    "months": 93.0,
+    "N": 6704.0,
+    "names_per_month": 72.086,
+    "median_ret": 0.0362,
+    "median_ex": -0.0638
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.0878,
+    "mean_ex": -0.0302,
+    "hit50": 0.1176,
+    "hit100": 0.0282,
+    "hit150": 0.0101,
+    "months": 93.0,
+    "N": 6639.0,
+    "names_per_month": 71.3871,
+    "median_ret": 0.0343,
+    "median_ex": -0.0594
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.1206,
+    "mean_ex": 0.0026,
+    "hit50": 0.1208,
+    "hit100": 0.0311,
+    "hit150": 0.0133,
+    "months": 93.0,
+    "N": 6639.0,
+    "names_per_month": 71.3871,
+    "median_ret": 0.0644,
+    "median_ex": -0.0403
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.1082,
+    "mean_ex": -0.0098,
+    "hit50": 0.1223,
+    "hit100": 0.0285,
+    "hit150": 0.0107,
+    "months": 93.0,
+    "N": 6539.0,
+    "names_per_month": 70.3118,
+    "median_ret": 0.0557,
+    "median_ex": -0.0479
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.1296,
+    "mean_ex": 0.0116,
+    "hit50": 0.1364,
+    "hit100": 0.0367,
+    "hit150": 0.0164,
+    "months": 93.0,
+    "N": 6556.0,
+    "names_per_month": 70.4946,
+    "median_ret": 0.0588,
+    "median_ex": -0.0423
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.1296,
+    "mean_ex": 0.0116,
+    "hit50": 0.1526,
+    "hit100": 0.0426,
+    "hit150": 0.0156,
+    "months": 93.0,
+    "N": 6358.0,
+    "names_per_month": 68.3656,
+    "median_ret": 0.047,
+    "median_ex": -0.0565
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.1481,
+    "mean_ex": 0.0302,
+    "hit50": 0.1862,
+    "hit100": 0.0601,
+    "hit150": 0.0273,
+    "months": 93.0,
+    "N": 6400.0,
+    "names_per_month": 68.8172,
+    "median_ret": 0.0606,
+    "median_ex": -0.0472
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1367,
+    "mean_ex": 0.0188,
+    "hit50": 0.1752,
+    "hit100": 0.0673,
+    "hit150": 0.0323,
+    "months": 93.0,
+    "N": 6294.0,
+    "names_per_month": 67.6774,
+    "median_ret": 0.0414,
+    "median_ex": -0.0703
+   }
+  ],
+  "rev_g_yoy": [
+   {
+    "theme_decile": [
+     "inside",
+     1
+    ],
+    "mean_ret": 0.2453,
+    "mean_ex": 0.1295,
+    "hit50": 0.2381,
+    "hit100": 0.0789,
+    "hit150": 0.0393,
+    "months": 90.0,
+    "N": 1462.0,
+    "names_per_month": 16.2444,
+    "median_ret": 0.1855,
+    "median_ex": 0.0695
+   },
+   {
+    "theme_decile": [
+     "inside",
+     2
+    ],
+    "mean_ret": 0.1999,
+    "mean_ex": 0.0819,
+    "hit50": 0.2011,
+    "hit100": 0.0536,
+    "hit150": 0.0275,
+    "months": 93.0,
+    "N": 1096.0,
+    "names_per_month": 11.7849,
+    "median_ret": 0.1178,
+    "median_ex": 0.0156
+   },
+   {
+    "theme_decile": [
+     "inside",
+     3
+    ],
+    "mean_ret": 0.2615,
+    "mean_ex": 0.1435,
+    "hit50": 0.2288,
+    "hit100": 0.0667,
+    "hit150": 0.0326,
+    "months": 93.0,
+    "N": 1070.0,
+    "names_per_month": 11.5054,
+    "median_ret": 0.1285,
+    "median_ex": 0.0229
+   },
+   {
+    "theme_decile": [
+     "inside",
+     4
+    ],
+    "mean_ret": 0.2008,
+    "mean_ex": 0.0828,
+    "hit50": 0.1692,
+    "hit100": 0.0577,
+    "hit150": 0.0225,
+    "months": 93.0,
+    "N": 1015.0,
+    "names_per_month": 10.914,
+    "median_ret": 0.0897,
+    "median_ex": -0.0134
+   },
+   {
+    "theme_decile": [
+     "inside",
+     5
+    ],
+    "mean_ret": 0.2333,
+    "mean_ex": 0.1154,
+    "hit50": 0.2066,
+    "hit100": 0.0638,
+    "hit150": 0.0237,
+    "months": 93.0,
+    "N": 1038.0,
+    "names_per_month": 11.1613,
+    "median_ret": 0.1183,
+    "median_ex": 0.0382
+   },
+   {
+    "theme_decile": [
+     "inside",
+     6
+    ],
+    "mean_ret": 0.202,
+    "mean_ex": 0.084,
+    "hit50": 0.1647,
+    "hit100": 0.0558,
+    "hit150": 0.0233,
+    "months": 93.0,
+    "N": 953.0,
+    "names_per_month": 10.2473,
+    "median_ret": 0.1012,
+    "median_ex": 0.0234
+   },
+   {
+    "theme_decile": [
+     "inside",
+     7
+    ],
+    "mean_ret": 0.2909,
+    "mean_ex": 0.1729,
+    "hit50": 0.2309,
+    "hit100": 0.0803,
+    "hit150": 0.0324,
+    "months": 93.0,
+    "N": 1175.0,
+    "names_per_month": 12.6344,
+    "median_ret": 0.1197,
+    "median_ex": 0.0642
+   },
+   {
+    "theme_decile": [
+     "inside",
+     8
+    ],
+    "mean_ret": 0.2806,
+    "mean_ex": 0.1626,
+    "hit50": 0.2299,
+    "hit100": 0.0742,
+    "hit150": 0.0436,
+    "months": 93.0,
+    "N": 1226.0,
+    "names_per_month": 13.1828,
+    "median_ret": 0.1,
+    "median_ex": 0.0206
+   },
+   {
+    "theme_decile": [
+     "inside",
+     9
+    ],
+    "mean_ret": 0.2889,
+    "mean_ex": 0.1709,
+    "hit50": 0.2514,
+    "hit100": 0.1031,
+    "hit150": 0.059,
+    "months": 93.0,
+    "N": 1363.0,
+    "names_per_month": 14.6559,
+    "median_ret": 0.1372,
+    "median_ex": 0.043
+   },
+   {
+    "theme_decile": [
+     "inside",
+     10
+    ],
+    "mean_ret": 0.4803,
+    "mean_ex": 0.3624,
+    "hit50": 0.3277,
+    "hit100": 0.1783,
+    "hit150": 0.1132,
+    "months": 93.0,
+    "N": 1166.0,
+    "names_per_month": 12.5376,
+    "median_ret": 0.2232,
+    "median_ex": 0.0744
+   },
+   {
+    "theme_decile": [
+     "outside",
+     1
+    ],
+    "mean_ret": 0.1406,
+    "mean_ex": 0.0226,
+    "hit50": 0.1595,
+    "hit100": 0.0603,
+    "hit150": 0.0308,
+    "months": 93.0,
+    "N": 10315.0,
+    "names_per_month": 110.914,
+    "median_ret": 0.0434,
+    "median_ex": -0.0493
+   },
+   {
+    "theme_decile": [
+     "outside",
+     2
+    ],
+    "mean_ret": 0.0989,
+    "mean_ex": -0.0191,
+    "hit50": 0.1144,
+    "hit100": 0.0347,
+    "hit150": 0.0141,
+    "months": 93.0,
+    "N": 10728.0,
+    "names_per_month": 115.3548,
+    "median_ret": 0.0418,
+    "median_ex": -0.0468
+   },
+   {
+    "theme_decile": [
+     "outside",
+     3
+    ],
+    "mean_ret": 0.1036,
+    "mean_ex": -0.0143,
+    "hit50": 0.1149,
+    "hit100": 0.0332,
+    "hit150": 0.0122,
+    "months": 93.0,
+    "N": 10744.0,
+    "names_per_month": 115.5269,
+    "median_ret": 0.045,
+    "median_ex": -0.0461
+   },
+   {
+    "theme_decile": [
+     "outside",
+     4
+    ],
+    "mean_ret": 0.0985,
+    "mean_ex": -0.0194,
+    "hit50": 0.0974,
+    "hit100": 0.0238,
+    "hit150": 0.0097,
+    "months": 93.0,
+    "N": 10813.0,
+    "names_per_month": 116.2688,
+    "median_ret": 0.0514,
+    "median_ex": -0.0443
+   },
+   {
+    "theme_decile": [
+     "outside",
+     5
+    ],
+    "mean_ret": 0.0981,
+    "mean_ex": -0.0199,
+    "hit50": 0.1021,
+    "hit100": 0.0213,
+    "hit150": 0.007,
+    "months": 93.0,
+    "N": 10795.0,
+    "names_per_month": 116.0753,
+    "median_ret": 0.06,
+    "median_ex": -0.0447
+   },
+   {
+    "theme_decile": [
+     "outside",
+     6
+    ],
+    "mean_ret": 0.0936,
+    "mean_ex": -0.0243,
+    "hit50": 0.1034,
+    "hit100": 0.0231,
+    "hit150": 0.0081,
+    "months": 93.0,
+    "N": 10850.0,
+    "names_per_month": 116.6667,
+    "median_ret": 0.0518,
+    "median_ex": -0.0527
+   },
+   {
+    "theme_decile": [
+     "outside",
+     7
+    ],
+    "mean_ret": 0.0804,
+    "mean_ex": -0.0376,
+    "hit50": 0.1107,
+    "hit100": 0.0214,
+    "hit150": 0.0061,
+    "months": 93.0,
+    "N": 10646.0,
+    "names_per_month": 114.4731,
+    "median_ret": 0.046,
+    "median_ex": -0.0665
+   },
+   {
+    "theme_decile": [
+     "outside",
+     8
+    ],
+    "mean_ret": 0.0771,
+    "mean_ex": -0.0409,
+    "hit50": 0.1187,
+    "hit100": 0.0288,
+    "hit150": 0.0106,
+    "months": 93.0,
+    "N": 10595.0,
+    "names_per_month": 113.9247,
+    "median_ret": 0.0261,
+    "median_ex": -0.0834
+   },
+   {
+    "theme_decile": [
+     "outside",
+     9
+    ],
+    "mean_ret": 0.1366,
+    "mean_ex": 0.0186,
+    "hit50": 0.1681,
+    "hit100": 0.0557,
+    "hit150": 0.0223,
+    "months": 93.0,
+    "N": 10454.0,
+    "names_per_month": 112.4086,
+    "median_ret": 0.0511,
+    "median_ex": -0.0523
+   },
+   {
+    "theme_decile": [
+     "outside",
+     10
+    ],
+    "mean_ret": 0.1552,
+    "mean_ex": 0.0372,
+    "hit50": 0.1952,
+    "hit100": 0.0838,
+    "hit150": 0.0442,
+    "months": 93.0,
+    "N": 10693.0,
+    "names_per_month": 114.9785,
+    "median_ret": 0.0266,
+    "median_ex": -0.0745
+   }
+  ]
+ },
+ "by_year": {
+  "rpo_g_yoy": [
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": 0.0243,
+    "mean_ex": -0.0193,
+    "hit50": 0.1302,
+    "hit100": 0.0096,
+    "hit150": 0.0096,
+    "months": 8.0,
+    "N": 118.0,
+    "names_per_month": 14.75,
+    "median_ret": -0.0418,
+    "median_ex": -0.1002
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.1506,
+    "mean_ex": 0.107,
+    "hit50": 0.1437,
+    "hit100": 0.0871,
+    "hit150": 0.0497,
+    "months": 8.0,
+    "N": 124.0,
+    "names_per_month": 15.5,
+    "median_ret": 0.0658,
+    "median_ex": 0.0576
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.6209,
+    "mean_ex": 0.1205,
+    "hit50": 0.4339,
+    "hit100": 0.143,
+    "hit150": 0.0731,
+    "months": 12.0,
+    "N": 268.0,
+    "names_per_month": 22.3333,
+    "median_ret": 0.4012,
+    "median_ex": -0.1143
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.4943,
+    "mean_ex": -0.0061,
+    "hit50": 0.4043,
+    "hit100": 0.1386,
+    "hit150": 0.054,
+    "months": 12.0,
+    "N": 280.0,
+    "names_per_month": 23.3333,
+    "median_ret": 0.385,
+    "median_ex": -0.1212
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.0724,
+    "mean_ex": 0.0254,
+    "hit50": 0.1079,
+    "hit100": 0.0172,
+    "hit150": 0.0057,
+    "months": 12.0,
+    "N": 342.0,
+    "names_per_month": 28.5,
+    "median_ret": -0.1381,
+    "median_ex": -0.0378
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.222,
+    "mean_ex": -0.1242,
+    "hit50": 0.0237,
+    "hit100": 0.0029,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 352.0,
+    "names_per_month": 29.3333,
+    "median_ret": -0.2402,
+    "median_ex": -0.1224
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": 0.0798,
+    "mean_ex": 0.0542,
+    "hit50": 0.1432,
+    "hit100": 0.0342,
+    "hit150": 0.0132,
+    "months": 12.0,
+    "N": 380.0,
+    "names_per_month": 31.6667,
+    "median_ret": 0.0028,
+    "median_ex": -0.0139
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": 0.0785,
+    "mean_ex": 0.0529,
+    "hit50": 0.1238,
+    "hit100": 0.0182,
+    "hit150": 0.0051,
+    "months": 12.0,
+    "N": 391.0,
+    "names_per_month": 32.5833,
+    "median_ret": 0.0549,
+    "median_ex": 0.0323
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.0964,
+    "mean_ex": -0.0672,
+    "hit50": 0.1224,
+    "hit100": 0.0126,
+    "hit150": 0.0025,
+    "months": 12.0,
+    "N": 399.0,
+    "names_per_month": 33.25,
+    "median_ret": 0.0852,
+    "median_ex": -0.0835
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.1296,
+    "mean_ex": -0.0341,
+    "hit50": 0.1896,
+    "hit100": 0.0487,
+    "hit150": 0.0048,
+    "months": 12.0,
+    "N": 411.0,
+    "names_per_month": 34.25,
+    "median_ret": 0.1335,
+    "median_ex": -0.0427
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": 0.0498,
+    "mean_ex": -0.038,
+    "hit50": 0.1284,
+    "hit100": 0.0323,
+    "hit150": 0.0046,
+    "months": 12.0,
+    "N": 431.0,
+    "names_per_month": 35.9167,
+    "median_ret": -0.0078,
+    "median_ex": -0.0988
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.1786,
+    "mean_ex": 0.0908,
+    "hit50": 0.1741,
+    "hit100": 0.0558,
+    "hit150": 0.0381,
+    "months": 12.0,
+    "N": 442.0,
+    "names_per_month": 36.8333,
+    "median_ret": 0.0412,
+    "median_ex": -0.0373
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.1994,
+    "mean_ex": -0.0352,
+    "hit50": 0.2236,
+    "hit100": 0.0893,
+    "hit150": 0.0365,
+    "months": 9.0,
+    "N": 359.0,
+    "names_per_month": 39.8889,
+    "median_ret": 0.0833,
+    "median_ex": -0.1305
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.2924,
+    "mean_ex": 0.0578,
+    "hit50": 0.267,
+    "hit100": 0.1329,
+    "hit150": 0.0893,
+    "months": 9.0,
+    "N": 367.0,
+    "names_per_month": 40.7778,
+    "median_ret": 0.0644,
+    "median_ex": -0.1751
+   }
+  ],
+  "rpo_accel": [
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": 0.2552,
+    "mean_ex": 0.1708,
+    "hit50": 0.2159,
+    "hit100": 0.0752,
+    "hit150": 0.061,
+    "months": 5.0,
+    "N": 66.0,
+    "names_per_month": 13.2,
+    "median_ret": 0.061,
+    "median_ex": -0.0219
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.1401,
+    "mean_ex": 0.0557,
+    "hit50": 0.1241,
+    "hit100": 0.0858,
+    "hit150": 0.0446,
+    "months": 5.0,
+    "N": 69.0,
+    "names_per_month": 13.8,
+    "median_ret": 0.0711,
+    "median_ex": -0.0266
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.5743,
+    "mean_ex": 0.0739,
+    "hit50": 0.4526,
+    "hit100": 0.1407,
+    "hit150": 0.0767,
+    "months": 12.0,
+    "N": 226.0,
+    "names_per_month": 18.8333,
+    "median_ret": 0.3957,
+    "median_ex": -0.0946
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.5452,
+    "mean_ex": 0.0448,
+    "hit50": 0.4424,
+    "hit100": 0.1513,
+    "hit150": 0.0718,
+    "months": 12.0,
+    "N": 238.0,
+    "names_per_month": 19.8333,
+    "median_ret": 0.4367,
+    "median_ex": -0.0728
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.1833,
+    "mean_ex": -0.0856,
+    "hit50": 0.017,
+    "hit100": 0.0,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 298.0,
+    "names_per_month": 24.8333,
+    "median_ret": -0.1691,
+    "median_ex": -0.0645
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.0821,
+    "mean_ex": 0.0156,
+    "hit50": 0.0699,
+    "hit100": 0.0174,
+    "hit150": 0.014,
+    "months": 12.0,
+    "N": 308.0,
+    "names_per_month": 25.6667,
+    "median_ret": -0.1213,
+    "median_ex": -0.0122
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": 0.0733,
+    "mean_ex": 0.0476,
+    "hit50": 0.123,
+    "hit100": 0.0348,
+    "hit150": 0.0203,
+    "months": 12.0,
+    "N": 343.0,
+    "names_per_month": 28.5833,
+    "median_ret": 0.0051,
+    "median_ex": 0.0011
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": 0.0841,
+    "mean_ex": 0.0585,
+    "hit50": 0.1226,
+    "hit100": 0.0373,
+    "hit150": 0.0143,
+    "months": 12.0,
+    "N": 352.0,
+    "names_per_month": 29.3333,
+    "median_ret": 0.0538,
+    "median_ex": 0.019
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.2175,
+    "mean_ex": 0.0539,
+    "hit50": 0.1937,
+    "hit100": 0.0622,
+    "hit150": 0.0199,
+    "months": 12.0,
+    "N": 360.0,
+    "names_per_month": 30.0,
+    "median_ret": 0.0922,
+    "median_ex": -0.089
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.2706,
+    "mean_ex": 0.107,
+    "hit50": 0.221,
+    "hit100": 0.065,
+    "hit150": 0.0271,
+    "months": 12.0,
+    "N": 371.0,
+    "names_per_month": 30.9167,
+    "median_ret": 0.19,
+    "median_ex": 0.014
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": 0.1247,
+    "mean_ex": 0.0369,
+    "hit50": 0.1659,
+    "hit100": 0.0454,
+    "hit150": 0.0199,
+    "months": 12.0,
+    "N": 388.0,
+    "names_per_month": 32.3333,
+    "median_ret": 0.0541,
+    "median_ex": -0.0226
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.1691,
+    "mean_ex": 0.0812,
+    "hit50": 0.1952,
+    "hit100": 0.0575,
+    "hit150": 0.0226,
+    "months": 12.0,
+    "N": 398.0,
+    "names_per_month": 33.1667,
+    "median_ret": 0.062,
+    "median_ex": -0.0251
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.2393,
+    "mean_ex": 0.0047,
+    "hit50": 0.2181,
+    "hit100": 0.0978,
+    "hit150": 0.0479,
+    "months": 9.0,
+    "N": 319.0,
+    "names_per_month": 35.4444,
+    "median_ret": 0.0833,
+    "median_ex": -0.1445
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.3957,
+    "mean_ex": 0.1611,
+    "hit50": 0.309,
+    "hit100": 0.1465,
+    "hit150": 0.1093,
+    "months": 9.0,
+    "N": 328.0,
+    "names_per_month": 36.4444,
+    "median_ret": 0.1737,
+    "median_ex": -0.0406
+   }
+  ],
+  "contract_liab_g_yoy": [
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": -0.0171,
+    "mean_ex": -0.0174,
+    "hit50": 0.1145,
+    "hit100": 0.0362,
+    "hit150": 0.0158,
+    "months": 11.0,
+    "N": 416.0,
+    "names_per_month": 37.8182,
+    "median_ret": -0.1068,
+    "median_ex": -0.1084
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.1515,
+    "mean_ex": 0.1513,
+    "hit50": 0.1916,
+    "hit100": 0.0931,
+    "hit150": 0.0601,
+    "months": 11.0,
+    "N": 426.0,
+    "names_per_month": 38.7273,
+    "median_ret": 0.0049,
+    "median_ex": -0.0062
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.4765,
+    "mean_ex": -0.0239,
+    "hit50": 0.3847,
+    "hit100": 0.1426,
+    "hit150": 0.0637,
+    "months": 12.0,
+    "N": 712.0,
+    "names_per_month": 59.3333,
+    "median_ret": 0.339,
+    "median_ex": -0.1379
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.6082,
+    "mean_ex": 0.1078,
+    "hit50": 0.4285,
+    "hit100": 0.1926,
+    "hit150": 0.0934,
+    "months": 12.0,
+    "N": 723.0,
+    "names_per_month": 60.25,
+    "median_ret": 0.4284,
+    "median_ex": -0.0898
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.1588,
+    "mean_ex": -0.061,
+    "hit50": 0.0349,
+    "hit100": 0.0046,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 859.0,
+    "names_per_month": 71.5833,
+    "median_ret": -0.1539,
+    "median_ex": -0.0494
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.1959,
+    "mean_ex": -0.0981,
+    "hit50": 0.0407,
+    "hit100": 0.0069,
+    "hit150": 0.0012,
+    "months": 12.0,
+    "N": 869.0,
+    "names_per_month": 72.4167,
+    "median_ret": -0.2021,
+    "median_ex": -0.0901
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": -0.0205,
+    "mean_ex": -0.0461,
+    "hit50": 0.0723,
+    "hit100": 0.0229,
+    "hit150": 0.0076,
+    "months": 12.0,
+    "N": 914.0,
+    "names_per_month": 76.1667,
+    "median_ret": -0.0526,
+    "median_ex": -0.0884
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": 0.0222,
+    "mean_ex": -0.0035,
+    "hit50": 0.1095,
+    "hit100": 0.0371,
+    "hit150": 0.012,
+    "months": 12.0,
+    "N": 925.0,
+    "names_per_month": 77.0833,
+    "median_ret": -0.0381,
+    "median_ex": -0.057
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.1272,
+    "mean_ex": -0.0364,
+    "hit50": 0.1882,
+    "hit100": 0.0503,
+    "hit150": 0.0161,
+    "months": 12.0,
+    "N": 935.0,
+    "names_per_month": 77.9167,
+    "median_ret": 0.0397,
+    "median_ex": -0.1186
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.2344,
+    "mean_ex": 0.0707,
+    "hit50": 0.2606,
+    "hit100": 0.0877,
+    "hit150": 0.0307,
+    "months": 12.0,
+    "N": 947.0,
+    "names_per_month": 78.9167,
+    "median_ret": 0.1358,
+    "median_ex": -0.0166
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": 0.0842,
+    "mean_ex": -0.0037,
+    "hit50": 0.1576,
+    "hit100": 0.0404,
+    "hit150": 0.0183,
+    "months": 12.0,
+    "N": 1029.0,
+    "names_per_month": 85.75,
+    "median_ret": 0.0131,
+    "median_ex": -0.0848
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.1918,
+    "mean_ex": 0.1039,
+    "hit50": 0.1901,
+    "hit100": 0.072,
+    "hit150": 0.0307,
+    "months": 12.0,
+    "N": 1039.0,
+    "names_per_month": 86.5833,
+    "median_ret": 0.0833,
+    "median_ex": 0.0102
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.4951,
+    "mean_ex": 0.2605,
+    "hit50": 0.3109,
+    "hit100": 0.1625,
+    "hit150": 0.0942,
+    "months": 9.0,
+    "N": 850.0,
+    "names_per_month": 94.4444,
+    "median_ret": 0.1918,
+    "median_ex": -0.0537
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.3829,
+    "mean_ex": 0.1483,
+    "hit50": 0.3035,
+    "hit100": 0.1691,
+    "hit150": 0.0909,
+    "months": 9.0,
+    "N": 858.0,
+    "names_per_month": 95.3333,
+    "median_ret": 0.173,
+    "median_ex": -0.0471
+   }
+  ],
+  "rpo_to_rev_ttm": [
+   {
+    "year_decile": [
+     2018,
+     1
+    ],
+    "mean_ret": 0.0465,
+    "mean_ex": -0.012,
+    "hit50": 0.0417,
+    "hit100": 0.0119,
+    "hit150": 0.0,
+    "months": 8.0,
+    "N": 141.0,
+    "names_per_month": 17.625,
+    "median_ret": 0.1144,
+    "median_ex": 0.0006
+   },
+   {
+    "year_decile": [
+     2018,
+     10
+    ],
+    "mean_ret": 0.1136,
+    "mean_ex": 0.0551,
+    "hit50": 0.1016,
+    "hit100": 0.0057,
+    "hit150": 0.0,
+    "months": 8.0,
+    "N": 149.0,
+    "names_per_month": 18.625,
+    "median_ret": 0.1219,
+    "median_ex": 0.066
+   },
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": 0.0098,
+    "mean_ex": -0.0004,
+    "hit50": 0.1165,
+    "hit100": 0.0212,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 334.0,
+    "names_per_month": 27.8333,
+    "median_ret": -0.0291,
+    "median_ex": -0.033
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.1416,
+    "mean_ex": 0.1314,
+    "hit50": 0.1458,
+    "hit100": 0.0421,
+    "hit150": 0.0252,
+    "months": 12.0,
+    "N": 345.0,
+    "names_per_month": 28.75,
+    "median_ret": 0.054,
+    "median_ex": 0.0451
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.5268,
+    "mean_ex": 0.0264,
+    "hit50": 0.3651,
+    "hit100": 0.1608,
+    "hit150": 0.076,
+    "months": 12.0,
+    "N": 344.0,
+    "names_per_month": 28.6667,
+    "median_ret": 0.3629,
+    "median_ex": -0.1363
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.5771,
+    "mean_ex": 0.0767,
+    "hit50": 0.3434,
+    "hit100": 0.1314,
+    "hit150": 0.0719,
+    "months": 12.0,
+    "N": 353.0,
+    "names_per_month": 29.4167,
+    "median_ret": 0.301,
+    "median_ex": -0.1713
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.0349,
+    "mean_ex": 0.0629,
+    "hit50": 0.0656,
+    "hit100": 0.0327,
+    "hit150": 0.0027,
+    "months": 12.0,
+    "N": 400.0,
+    "names_per_month": 33.3333,
+    "median_ret": -0.0869,
+    "median_ex": 0.0099
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.0867,
+    "mean_ex": 0.0111,
+    "hit50": 0.0221,
+    "hit100": 0.0,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 412.0,
+    "names_per_month": 34.3333,
+    "median_ret": -0.0494,
+    "median_ex": 0.0533
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": 0.044,
+    "mean_ex": 0.0184,
+    "hit50": 0.0905,
+    "hit100": 0.0144,
+    "hit150": 0.0072,
+    "months": 12.0,
+    "N": 422.0,
+    "names_per_month": 35.1667,
+    "median_ret": 0.0189,
+    "median_ex": 0.002
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": 0.0965,
+    "mean_ex": 0.0709,
+    "hit50": 0.1064,
+    "hit100": 0.0186,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 433.0,
+    "names_per_month": 36.0833,
+    "median_ret": 0.0608,
+    "median_ex": 0.0576
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.1655,
+    "mean_ex": 0.0018,
+    "hit50": 0.1724,
+    "hit100": 0.0322,
+    "hit150": 0.0068,
+    "months": 12.0,
+    "N": 434.0,
+    "names_per_month": 36.1667,
+    "median_ret": 0.1274,
+    "median_ex": -0.0323
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.2871,
+    "mean_ex": 0.1234,
+    "hit50": 0.2513,
+    "hit100": 0.0537,
+    "hit150": 0.0088,
+    "months": 12.0,
+    "N": 445.0,
+    "names_per_month": 37.0833,
+    "median_ret": 0.2502,
+    "median_ex": 0.0915
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": 0.0859,
+    "mean_ex": -0.002,
+    "hit50": 0.1105,
+    "hit100": 0.0422,
+    "hit150": 0.0106,
+    "months": 12.0,
+    "N": 481.0,
+    "names_per_month": 40.0833,
+    "median_ret": 0.0266,
+    "median_ex": -0.0606
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.2619,
+    "mean_ex": 0.174,
+    "hit50": 0.2214,
+    "hit100": 0.0682,
+    "hit150": 0.0501,
+    "months": 12.0,
+    "N": 493.0,
+    "names_per_month": 41.0833,
+    "median_ret": 0.0664,
+    "median_ex": -0.001
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.1669,
+    "mean_ex": -0.0677,
+    "hit50": 0.1556,
+    "hit100": 0.0312,
+    "hit150": 0.0206,
+    "months": 9.0,
+    "N": 388.0,
+    "names_per_month": 43.1111,
+    "median_ret": 0.0976,
+    "median_ex": -0.1334
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.1758,
+    "mean_ex": -0.0588,
+    "hit50": 0.1578,
+    "hit100": 0.0895,
+    "hit150": 0.0639,
+    "months": 9.0,
+    "N": 397.0,
+    "names_per_month": 44.1111,
+    "median_ret": 0.0476,
+    "median_ex": -0.1829
+   }
+  ],
+  "rpo_g_qoq": [
+   {
+    "year_decile": [
+     2018,
+     1
+    ],
+    "mean_ret": 0.1509,
+    "mean_ex": 0.0766,
+    "hit50": 0.0667,
+    "hit100": 0.025,
+    "hit150": 0.0,
+    "months": 6.0,
+    "N": 94.0,
+    "names_per_month": 15.6667,
+    "median_ret": 0.1624,
+    "median_ex": 0.0623
+   },
+   {
+    "year_decile": [
+     2018,
+     10
+    ],
+    "mean_ret": 0.1215,
+    "mean_ex": 0.0472,
+    "hit50": 0.1106,
+    "hit100": 0.0,
+    "hit150": 0.0,
+    "months": 6.0,
+    "N": 99.0,
+    "names_per_month": 16.5,
+    "median_ret": 0.1183,
+    "median_ex": 0.0826
+   },
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": -0.0319,
+    "mean_ex": -0.0421,
+    "hit50": 0.0873,
+    "hit100": 0.0169,
+    "hit150": 0.0033,
+    "months": 12.0,
+    "N": 291.0,
+    "names_per_month": 24.25,
+    "median_ret": -0.0825,
+    "median_ex": -0.0765
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.0282,
+    "mean_ex": 0.0179,
+    "hit50": 0.0777,
+    "hit100": 0.0321,
+    "hit150": 0.0128,
+    "months": 12.0,
+    "N": 303.0,
+    "names_per_month": 25.25,
+    "median_ret": -0.0171,
+    "median_ex": -0.0266
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.5958,
+    "mean_ex": 0.0954,
+    "hit50": 0.3944,
+    "hit100": 0.1361,
+    "hit150": 0.0742,
+    "months": 12.0,
+    "N": 298.0,
+    "names_per_month": 24.8333,
+    "median_ret": 0.3263,
+    "median_ex": -0.1267
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.5052,
+    "mean_ex": 0.0048,
+    "hit50": 0.4032,
+    "hit100": 0.1508,
+    "hit150": 0.0891,
+    "months": 12.0,
+    "N": 310.0,
+    "names_per_month": 25.8333,
+    "median_ret": 0.3579,
+    "median_ex": -0.1349
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.1222,
+    "mean_ex": -0.0244,
+    "hit50": 0.0503,
+    "hit100": 0.0196,
+    "hit150": 0.0141,
+    "months": 12.0,
+    "N": 358.0,
+    "names_per_month": 29.8333,
+    "median_ret": -0.1735,
+    "median_ex": -0.062
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.1609,
+    "mean_ex": -0.0631,
+    "hit50": 0.0408,
+    "hit100": 0.0,
+    "hit150": 0.0,
+    "months": 12.0,
+    "N": 369.0,
+    "names_per_month": 30.75,
+    "median_ret": -0.1829,
+    "median_ex": -0.0784
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": 0.0647,
+    "mean_ex": 0.0391,
+    "hit50": 0.12,
+    "hit100": 0.037,
+    "hit150": 0.0264,
+    "months": 12.0,
+    "N": 376.0,
+    "names_per_month": 31.3333,
+    "median_ret": -0.0333,
+    "median_ex": -0.0335
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": 0.1061,
+    "mean_ex": 0.0805,
+    "hit50": 0.1299,
+    "hit100": 0.0208,
+    "hit150": 0.0079,
+    "months": 12.0,
+    "N": 387.0,
+    "names_per_month": 32.25,
+    "median_ret": 0.0616,
+    "median_ex": 0.0416
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.1016,
+    "mean_ex": -0.062,
+    "hit50": 0.1563,
+    "hit100": 0.0317,
+    "hit150": 0.0187,
+    "months": 12.0,
+    "N": 387.0,
+    "names_per_month": 32.25,
+    "median_ret": 0.0066,
+    "median_ex": -0.1587
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.1954,
+    "mean_ex": 0.0318,
+    "hit50": 0.1924,
+    "hit100": 0.0532,
+    "hit150": 0.0178,
+    "months": 12.0,
+    "N": 397.0,
+    "names_per_month": 33.0833,
+    "median_ret": 0.1325,
+    "median_ex": -0.0268
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": -0.0095,
+    "mean_ex": -0.0973,
+    "hit50": 0.0956,
+    "hit100": 0.0232,
+    "hit150": 0.0091,
+    "months": 12.0,
+    "N": 426.0,
+    "names_per_month": 35.5,
+    "median_ret": -0.0483,
+    "median_ex": -0.1431
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.1349,
+    "mean_ex": 0.047,
+    "hit50": 0.1417,
+    "hit100": 0.0299,
+    "hit150": 0.0115,
+    "months": 12.0,
+    "N": 437.0,
+    "names_per_month": 36.4167,
+    "median_ret": 0.1118,
+    "median_ex": 0.0096
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.2974,
+    "mean_ex": 0.0628,
+    "hit50": 0.2616,
+    "hit100": 0.1249,
+    "hit150": 0.0758,
+    "months": 9.0,
+    "N": 346.0,
+    "names_per_month": 38.4444,
+    "median_ret": 0.072,
+    "median_ex": -0.1521
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.2928,
+    "mean_ex": 0.0582,
+    "hit50": 0.2571,
+    "hit100": 0.1016,
+    "hit150": 0.0789,
+    "months": 9.0,
+    "N": 354.0,
+    "names_per_month": 39.3333,
+    "median_ret": 0.1381,
+    "median_ex": -0.1112
+   }
+  ],
+  "bookings_proxy_g_yoy": [
+   {
+    "year_decile": [
+     2018,
+     1
+    ],
+    "mean_ret": 0.0213,
+    "mean_ex": -0.027,
+    "hit50": 0.087,
+    "hit100": 0.0217,
+    "hit150": 0.0087,
+    "months": 12.0,
+    "N": 457.0,
+    "names_per_month": 38.0833,
+    "median_ret": -0.0552,
+    "median_ex": -0.0898
+   },
+   {
+    "year_decile": [
+     2018,
+     10
+    ],
+    "mean_ret": 0.1104,
+    "mean_ex": 0.0621,
+    "hit50": 0.117,
+    "hit100": 0.047,
+    "hit150": 0.0169,
+    "months": 12.0,
+    "N": 467.0,
+    "names_per_month": 38.9167,
+    "median_ret": 0.0415,
+    "median_ex": -0.0047
+   },
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": 0.0259,
+    "mean_ex": 0.0157,
+    "hit50": 0.1165,
+    "hit100": 0.039,
+    "hit150": 0.0114,
+    "months": 12.0,
+    "N": 703.0,
+    "names_per_month": 58.5833,
+    "median_ret": -0.0447,
+    "median_ex": -0.0457
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.0976,
+    "mean_ex": 0.0874,
+    "hit50": 0.1704,
+    "hit100": 0.0621,
+    "hit150": 0.0373,
+    "months": 12.0,
+    "N": 712.0,
+    "names_per_month": 59.3333,
+    "median_ret": 0.011,
+    "median_ex": -0.0068
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.5715,
+    "mean_ex": 0.0711,
+    "hit50": 0.3881,
+    "hit100": 0.1571,
+    "hit150": 0.0801,
+    "months": 12.0,
+    "N": 869.0,
+    "names_per_month": 72.4167,
+    "median_ret": 0.3509,
+    "median_ex": -0.1302
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.6181,
+    "mean_ex": 0.1177,
+    "hit50": 0.4413,
+    "hit100": 0.2054,
+    "hit150": 0.1035,
+    "months": 12.0,
+    "N": 880.0,
+    "names_per_month": 73.3333,
+    "median_ret": 0.4352,
+    "median_ex": -0.0809
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.1496,
+    "mean_ex": -0.0519,
+    "hit50": 0.0467,
+    "hit100": 0.0089,
+    "hit150": 0.002,
+    "months": 12.0,
+    "N": 1001.0,
+    "names_per_month": 83.4167,
+    "median_ret": -0.1618,
+    "median_ex": -0.0607
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.2169,
+    "mean_ex": -0.1191,
+    "hit50": 0.0429,
+    "hit100": 0.007,
+    "hit150": 0.0021,
+    "months": 12.0,
+    "N": 1011.0,
+    "names_per_month": 84.25,
+    "median_ret": -0.2354,
+    "median_ex": -0.1156
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": -0.0125,
+    "mean_ex": -0.0381,
+    "hit50": 0.0846,
+    "hit100": 0.0225,
+    "hit150": 0.0095,
+    "months": 12.0,
+    "N": 1066.0,
+    "names_per_month": 88.8333,
+    "median_ret": -0.0537,
+    "median_ex": -0.0829
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": 0.0353,
+    "mean_ex": 0.0097,
+    "hit50": 0.1057,
+    "hit100": 0.032,
+    "hit150": 0.0094,
+    "months": 12.0,
+    "N": 1073.0,
+    "names_per_month": 89.4167,
+    "median_ret": -0.0101,
+    "median_ex": -0.0345
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.0979,
+    "mean_ex": -0.0658,
+    "hit50": 0.1668,
+    "hit100": 0.035,
+    "hit150": 0.0074,
+    "months": 12.0,
+    "N": 1085.0,
+    "names_per_month": 90.4167,
+    "median_ret": 0.0336,
+    "median_ex": -0.1196
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.1972,
+    "mean_ex": 0.0335,
+    "hit50": 0.2251,
+    "hit100": 0.0748,
+    "hit150": 0.0247,
+    "months": 12.0,
+    "N": 1097.0,
+    "names_per_month": 91.4167,
+    "median_ret": 0.1273,
+    "median_ex": -0.0409
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": 0.0616,
+    "mean_ex": -0.0263,
+    "hit50": 0.1497,
+    "hit100": 0.0414,
+    "hit150": 0.0152,
+    "months": 12.0,
+    "N": 1178.0,
+    "names_per_month": 98.1667,
+    "median_ret": -0.0175,
+    "median_ex": -0.1059
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.1745,
+    "mean_ex": 0.0866,
+    "hit50": 0.1758,
+    "hit100": 0.0678,
+    "hit150": 0.0377,
+    "months": 12.0,
+    "N": 1190.0,
+    "names_per_month": 99.1667,
+    "median_ret": 0.0251,
+    "median_ex": -0.0575
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.4757,
+    "mean_ex": 0.2411,
+    "hit50": 0.2976,
+    "hit100": 0.1628,
+    "hit150": 0.1016,
+    "months": 9.0,
+    "N": 965.0,
+    "names_per_month": 107.2222,
+    "median_ret": 0.167,
+    "median_ex": -0.0606
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.3719,
+    "mean_ex": 0.1373,
+    "hit50": 0.291,
+    "hit100": 0.1551,
+    "hit150": 0.0862,
+    "months": 9.0,
+    "N": 973.0,
+    "names_per_month": 108.1111,
+    "median_ret": 0.1604,
+    "median_ex": -0.0716
+   }
+  ],
+  "rev_g_yoy": [
+   {
+    "year_decile": [
+     2018,
+     1
+    ],
+    "mean_ret": 0.0429,
+    "mean_ex": -0.0054,
+    "hit50": 0.0782,
+    "hit100": 0.0165,
+    "hit150": 0.0035,
+    "months": 12.0,
+    "N": 1135.0,
+    "names_per_month": 94.5833,
+    "median_ret": 0.029,
+    "median_ex": -0.0243
+   },
+   {
+    "year_decile": [
+     2018,
+     10
+    ],
+    "mean_ret": 0.0073,
+    "mean_ex": -0.0411,
+    "hit50": 0.1017,
+    "hit100": 0.0363,
+    "hit150": 0.0137,
+    "months": 12.0,
+    "N": 1146.0,
+    "names_per_month": 95.5,
+    "median_ret": -0.0445,
+    "median_ex": -0.1102
+   },
+   {
+    "year_decile": [
+     2019,
+     1
+    ],
+    "mean_ret": -0.0303,
+    "mean_ex": -0.0406,
+    "hit50": 0.0837,
+    "hit100": 0.0221,
+    "hit150": 0.0099,
+    "months": 12.0,
+    "N": 1298.0,
+    "names_per_month": 108.1667,
+    "median_ret": -0.0794,
+    "median_ex": -0.0841
+   },
+   {
+    "year_decile": [
+     2019,
+     10
+    ],
+    "mean_ret": 0.2513,
+    "mean_ex": 0.2411,
+    "hit50": 0.2415,
+    "hit100": 0.1137,
+    "hit150": 0.0787,
+    "months": 12.0,
+    "N": 1309.0,
+    "names_per_month": 109.0833,
+    "median_ret": 0.0522,
+    "median_ex": 0.0521
+   },
+   {
+    "year_decile": [
+     2020,
+     1
+    ],
+    "mean_ret": 0.747,
+    "mean_ex": 0.2466,
+    "hit50": 0.5107,
+    "hit100": 0.2214,
+    "hit150": 0.1121,
+    "months": 12.0,
+    "N": 1389.0,
+    "names_per_month": 115.75,
+    "median_ret": 0.5148,
+    "median_ex": 0.0056
+   },
+   {
+    "year_decile": [
+     2020,
+     10
+    ],
+    "mean_ret": 0.6371,
+    "mean_ex": 0.1368,
+    "hit50": 0.43,
+    "hit100": 0.2243,
+    "hit150": 0.1221,
+    "months": 12.0,
+    "N": 1400.0,
+    "names_per_month": 116.6667,
+    "median_ret": 0.3782,
+    "median_ex": -0.0979
+   },
+   {
+    "year_decile": [
+     2021,
+     1
+    ],
+    "mean_ret": -0.0323,
+    "mean_ex": 0.0655,
+    "hit50": 0.0942,
+    "hit100": 0.03,
+    "hit150": 0.0098,
+    "months": 12.0,
+    "N": 1547.0,
+    "names_per_month": 128.9167,
+    "median_ret": -0.0749,
+    "median_ex": 0.0243
+   },
+   {
+    "year_decile": [
+     2021,
+     10
+    ],
+    "mean_ret": -0.1776,
+    "mean_ex": -0.0798,
+    "hit50": 0.073,
+    "hit100": 0.0159,
+    "hit150": 0.0051,
+    "months": 12.0,
+    "N": 1559.0,
+    "names_per_month": 129.9167,
+    "median_ret": -0.2257,
+    "median_ex": -0.1052
+   },
+   {
+    "year_decile": [
+     2022,
+     1
+    ],
+    "mean_ret": 0.0077,
+    "mean_ex": -0.0179,
+    "hit50": 0.0642,
+    "hit100": 0.013,
+    "hit150": 0.0075,
+    "months": 12.0,
+    "N": 1625.0,
+    "names_per_month": 135.4167,
+    "median_ret": -0.004,
+    "median_ex": -0.0219
+   },
+   {
+    "year_decile": [
+     2022,
+     10
+    ],
+    "mean_ret": -0.0032,
+    "mean_ex": -0.0288,
+    "hit50": 0.0998,
+    "hit100": 0.0257,
+    "hit150": 0.0153,
+    "months": 12.0,
+    "N": 1637.0,
+    "names_per_month": 136.4167,
+    "median_ret": -0.053,
+    "median_ex": -0.0753
+   },
+   {
+    "year_decile": [
+     2023,
+     1
+    ],
+    "mean_ret": 0.1529,
+    "mean_ex": -0.0108,
+    "hit50": 0.1659,
+    "hit100": 0.0372,
+    "hit150": 0.0192,
+    "months": 12.0,
+    "N": 1616.0,
+    "names_per_month": 134.6667,
+    "median_ret": 0.0926,
+    "median_ex": -0.077
+   },
+   {
+    "year_decile": [
+     2023,
+     10
+    ],
+    "mean_ret": 0.183,
+    "mean_ex": 0.0194,
+    "hit50": 0.2197,
+    "hit100": 0.0832,
+    "hit150": 0.0296,
+    "months": 12.0,
+    "N": 1626.0,
+    "names_per_month": 135.5,
+    "median_ret": 0.0996,
+    "median_ex": -0.06
+   },
+   {
+    "year_decile": [
+     2024,
+     1
+    ],
+    "mean_ret": 0.0696,
+    "mean_ex": -0.0183,
+    "hit50": 0.1314,
+    "hit100": 0.0484,
+    "hit150": 0.0266,
+    "months": 12.0,
+    "N": 1745.0,
+    "names_per_month": 145.4167,
+    "median_ret": -0.009,
+    "median_ex": -0.1053
+   },
+   {
+    "year_decile": [
+     2024,
+     10
+    ],
+    "mean_ret": 0.2457,
+    "mean_ex": 0.1578,
+    "hit50": 0.2432,
+    "hit100": 0.1082,
+    "hit150": 0.0599,
+    "months": 12.0,
+    "N": 1754.0,
+    "names_per_month": 146.1667,
+    "median_ret": 0.06,
+    "median_ex": -0.025
+   },
+   {
+    "year_decile": [
+     2025,
+     1
+    ],
+    "mean_ret": 0.417,
+    "mean_ex": 0.1824,
+    "hit50": 0.2974,
+    "hit100": 0.1509,
+    "hit150": 0.0882,
+    "months": 9.0,
+    "N": 1422.0,
+    "names_per_month": 158.0,
+    "median_ret": 0.2097,
+    "median_ex": -0.0169
+   },
+   {
+    "year_decile": [
+     2025,
+     10
+    ],
+    "mean_ret": 0.4447,
+    "mean_ex": 0.2101,
+    "hit50": 0.2867,
+    "hit100": 0.1576,
+    "hit150": 0.0959,
+    "months": 9.0,
+    "N": 1428.0,
+    "names_per_month": 158.6667,
+    "median_ret": 0.1252,
+    "median_ex": -0.1008
+   }
+  ]
+ },
+ "boot": {
+  "rpo_g_yoy": {
+   "top_mean_ex": 0.0147,
+   "top_ci": [
+    -0.0388,
+    0.0647
+   ],
+   "bottom_mean_ex": 0.0087,
+   "spread_mean": 0.006,
+   "spread_ci": [
+    -0.0746,
+    0.0813
+   ],
+   "months": 77,
+   "top_minus_reporters_mean": -0.0076,
+   "top_minus_reporters_ci": [
+    -0.0575,
+    0.0475
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "NVDA",
+     27,
+     0.5311
+    ],
+    [
+     "CSIQ",
+     25,
+     -0.0786
+    ],
+    [
+     "FORM",
+     25,
+     0.8721
+    ],
+    [
+     "PLUG",
+     25,
+     -0.0705
+    ],
+    [
+     "QRVO",
+     24,
+     -0.1398
+    ],
+    [
+     "CRWD",
+     20,
+     0.1418
+    ],
+    [
+     "KLAC",
+     20,
+     0.1858
+    ],
+    [
+     "LRCX",
+     19,
+     0.5145
+    ],
+    [
+     "AMD",
+     19,
+     0.9837
+    ],
+    [
+     "ARRY",
+     18,
+     0.0349
+    ],
+    [
+     "PAR",
+     14,
+     -0.5431
+    ],
+    [
+     "CIEN",
+     12,
+     -0.045
+    ]
+   ],
+   "top_ci_inside": [
+    -0.0595,
+    0.6187
+   ],
+   "spread_ci_inside": [
+    -0.0544,
+    0.3646
+   ],
+   "top_mean_ex_inside": 0.2409,
+   "spread_mean_inside": 0.1368,
+   "top_ci_outside": [
+    -0.0678,
+    0.04
+   ],
+   "spread_ci_outside": [
+    -0.1144,
+    0.0918
+   ],
+   "top_mean_ex_outside": -0.013,
+   "spread_mean_outside": -0.0068
+  },
+  "rpo_accel": {
+   "top_mean_ex": 0.0732,
+   "top_ci": [
+    0.0379,
+    0.1074
+   ],
+   "bottom_mean_ex": 0.0327,
+   "spread_mean": 0.0405,
+   "spread_ci": [
+    -0.0065,
+    0.088
+   ],
+   "months": 74,
+   "top_minus_reporters_mean": 0.0437,
+   "top_minus_reporters_ci": [
+    0.0124,
+    0.0816
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "LRCX",
+     28,
+     0.6217
+    ],
+    [
+     "AMD",
+     22,
+     1.1319
+    ],
+    [
+     "FORM",
+     19,
+     0.2051
+    ],
+    [
+     "RMBS",
+     17,
+     0.4654
+    ],
+    [
+     "KLAC",
+     15,
+     0.0383
+    ],
+    [
+     "AES",
+     15,
+     -0.046
+    ],
+    [
+     "PAR",
+     14,
+     -0.3006
+    ],
+    [
+     "ARRY",
+     14,
+     -0.0797
+    ],
+    [
+     "ENS",
+     14,
+     0.3073
+    ],
+    [
+     "NVDA",
+     13,
+     0.8622
+    ],
+    [
+     "PENG",
+     12,
+     0.4971
+    ],
+    [
+     "VSAT",
+     11,
+     -0.0762
+    ]
+   ],
+   "top_ci_inside": [
+    0.1339,
+    0.5808
+   ],
+   "spread_ci_inside": [
+    0.0021,
+    0.3129
+   ],
+   "top_mean_ex_inside": 0.3366,
+   "spread_mean_inside": 0.1421,
+   "top_ci_outside": [
+    0.0062,
+    0.0635
+   ],
+   "spread_ci_outside": [
+    -0.0266,
+    0.0689
+   ],
+   "top_mean_ex_outside": 0.0348,
+   "spread_mean_outside": 0.0224
+  },
+  "contract_liab_g_yoy": {
+   "top_mean_ex": 0.0646,
+   "top_ci": [
+    0.0034,
+    0.1231
+   ],
+   "bottom_mean_ex": 0.0013,
+   "spread_mean": 0.0633,
+   "spread_ci": [
+    0.0024,
+    0.1238
+   ],
+   "months": 80,
+   "top_minus_reporters_mean": 0.0485,
+   "top_minus_reporters_ci": [
+    -0.0009,
+    0.0979
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "ANET",
+     35,
+     0.312
+    ],
+    [
+     "AMBA",
+     32,
+     0.38
+    ],
+    [
+     "NVDA",
+     31,
+     0.6877
+    ],
+    [
+     "CSIQ",
+     30,
+     0.0905
+    ],
+    [
+     "SYNA",
+     27,
+     -0.0703
+    ],
+    [
+     "KLIC",
+     26,
+     0.5163
+    ],
+    [
+     "SMTC",
+     25,
+     0.3197
+    ],
+    [
+     "NRG",
+     24,
+     0.4784
+    ],
+    [
+     "FN",
+     23,
+     0.5498
+    ],
+    [
+     "AVGO",
+     21,
+     0.6702
+    ],
+    [
+     "VRT",
+     21,
+     1.3258
+    ],
+    [
+     "WOLF",
+     19,
+     0.1456
+    ]
+   ],
+   "top_ci_inside": [
+    0.0729,
+    0.3205
+   ],
+   "spread_ci_inside": [
+    -0.4205,
+    0.1651
+   ],
+   "top_mean_ex_inside": 0.1912,
+   "spread_mean_inside": -0.1004,
+   "top_ci_outside": [
+    -0.0165,
+    0.0955
+   ],
+   "spread_ci_outside": [
+    0.0278,
+    0.1447
+   ],
+   "top_mean_ex_outside": 0.0432,
+   "spread_mean_outside": 0.0823
+  },
+  "rpo_to_rev_ttm": {
+   "top_mean_ex": 0.0782,
+   "top_ci": [
+    0.0323,
+    0.1261
+   ],
+   "bottom_mean_ex": 0.0065,
+   "spread_mean": 0.0717,
+   "spread_ci": [
+    0.0157,
+    0.1279
+   ],
+   "months": 89,
+   "top_minus_reporters_mean": 0.0501,
+   "top_minus_reporters_ci": [
+    0.0095,
+    0.0945
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "NOW",
+     89,
+     0.2327
+    ],
+    [
+     "ON",
+     28,
+     -0.1585
+    ],
+    [
+     "FLNC",
+     22,
+     -0.0654
+    ],
+    [
+     "FCEL",
+     21,
+     2.0656
+    ],
+    [
+     "IONQ",
+     14,
+     2.0595
+    ],
+    [
+     "XIFR",
+     13,
+     0.2784
+    ],
+    [
+     "CRWD",
+     8,
+     0.3402
+    ],
+    [
+     "GEV",
+     8,
+     1.1375
+    ],
+    [
+     "EMR",
+     6,
+     0.2202
+    ],
+    [
+     "EOSE",
+     6,
+     0.0339
+    ],
+    [
+     "PLUG",
+     6,
+     -0.5444
+    ],
+    [
+     "AEVA",
+     4,
+     -0.0732
+    ]
+   ],
+   "top_ci_inside": [
+    0.0304,
+    0.6339
+   ],
+   "spread_ci_inside": [
+    -0.0419,
+    0.5658
+   ],
+   "top_mean_ex_inside": 0.3048,
+   "spread_mean_inside": 0.238,
+   "top_ci_outside": [
+    0.0081,
+    0.1018
+   ],
+   "spread_ci_outside": [
+    -0.0008,
+    0.1133
+   ],
+   "top_mean_ex_outside": 0.0561,
+   "spread_mean_outside": 0.0556
+  },
+  "rpo_g_qoq": {
+   "top_mean_ex": 0.0257,
+   "top_ci": [
+    -0.0066,
+    0.0565
+   ],
+   "bottom_mean_ex": -0.0008,
+   "spread_mean": 0.0265,
+   "spread_ci": [
+    -0.0186,
+    0.0743
+   ],
+   "months": 87,
+   "top_minus_reporters_mean": -0.0077,
+   "top_minus_reporters_ci": [
+    -0.0324,
+    0.0169
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "LRCX",
+     30,
+     0.5618
+    ],
+    [
+     "RMBS",
+     21,
+     0.3497
+    ],
+    [
+     "FORM",
+     17,
+     0.2561
+    ],
+    [
+     "KLAC",
+     16,
+     0.1528
+    ],
+    [
+     "ENS",
+     16,
+     0.5237
+    ],
+    [
+     "CRWD",
+     15,
+     0.813
+    ],
+    [
+     "NVDA",
+     15,
+     0.7407
+    ],
+    [
+     "PENG",
+     14,
+     0.4582
+    ],
+    [
+     "ARRY",
+     14,
+     0.299
+    ],
+    [
+     "MSFT",
+     14,
+     0.2427
+    ],
+    [
+     "PAR",
+     13,
+     -0.398
+    ],
+    [
+     "GDDY",
+     12,
+     0.0645
+    ]
+   ],
+   "top_ci_inside": [
+    0.1241,
+    0.3142
+   ],
+   "spread_ci_inside": [
+    -0.3733,
+    0.113
+   ],
+   "top_mean_ex_inside": 0.2187,
+   "spread_mean_inside": -0.1168,
+   "top_ci_outside": [
+    -0.035,
+    0.0243
+   ],
+   "spread_ci_outside": [
+    -0.0111,
+    0.0979
+   ],
+   "top_mean_ex_outside": -0.0063,
+   "spread_mean_outside": 0.0454
+  },
+  "bookings_proxy_g_yoy": {
+   "top_mean_ex": 0.0491,
+   "top_ci": [
+    0.0005,
+    0.0917
+   ],
+   "bottom_mean_ex": 0.0075,
+   "spread_mean": 0.0416,
+   "spread_ci": [
+    -0.0021,
+    0.0793
+   ],
+   "months": 93,
+   "top_minus_reporters_mean": 0.0294,
+   "top_minus_reporters_ci": [
+    -0.008,
+    0.0646
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "FSLR",
+     38,
+     0.1832
+    ],
+    [
+     "CSIQ",
+     32,
+     0.0114
+    ],
+    [
+     "NVMI",
+     29,
+     0.4608
+    ],
+    [
+     "AMBA",
+     28,
+     0.3957
+    ],
+    [
+     "SMTC",
+     28,
+     0.3511
+    ],
+    [
+     "KLIC",
+     25,
+     0.5428
+    ],
+    [
+     "FORM",
+     25,
+     0.8721
+    ],
+    [
+     "SYNA",
+     24,
+     -0.0971
+    ],
+    [
+     "NRG",
+     24,
+     0.4784
+    ],
+    [
+     "QRVO",
+     24,
+     -0.1398
+    ],
+    [
+     "FN",
+     23,
+     0.5498
+    ],
+    [
+     "ANET",
+     22,
+     0.281
+    ]
+   ],
+   "top_ci_inside": [
+    0.0862,
+    0.3651
+   ],
+   "spread_ci_inside": [
+    -0.167,
+    0.1562
+   ],
+   "top_mean_ex_inside": 0.2232,
+   "spread_mean_inside": 0.0081,
+   "top_ci_outside": [
+    -0.0246,
+    0.0535
+   ],
+   "spread_ci_outside": [
+    0.0014,
+    0.0796
+   ],
+   "top_mean_ex_outside": 0.0188,
+   "spread_mean_outside": 0.0415
+  },
+  "rev_g_yoy": {
+   "top_mean_ex": 0.0726,
+   "top_ci": [
+    -0.0081,
+    0.1597
+   ],
+   "bottom_mean_ex": 0.0459,
+   "spread_mean": 0.0267,
+   "spread_ci": [
+    -0.0665,
+    0.1237
+   ],
+   "months": 93,
+   "top_minus_reporters_mean": 0.0653,
+   "top_minus_reporters_ci": [
+    -0.0188,
+    0.1566
+   ],
+   "inside_top_decile_most_frequent": [
+    [
+     "NVDA",
+     50,
+     0.5918
+    ],
+    [
+     "SEDG",
+     39,
+     0.5738
+    ],
+    [
+     "CRWD",
+     38,
+     0.7279
+    ],
+    [
+     "ENPH",
+     36,
+     1.2345
+    ],
+    [
+     "IONQ",
+     32,
+     1.5246
+    ],
+    [
+     "MU",
+     30,
+     1.9012
+    ],
+    [
+     "NOW",
+     28,
+     0.5557
+    ],
+    [
+     "AMD",
+     28,
+     0.7361
+    ],
+    [
+     "SITM",
+     27,
+     0.7118
+    ],
+    [
+     "ACMR",
+     26,
+     0.1544
+    ],
+    [
+     "SMCI",
+     24,
+     1.3998
+    ],
+    [
+     "COHR",
+     24,
+     0.6031
+    ]
+   ],
+   "top_ci_inside": [
+    0.1242,
+    0.6537
+   ],
+   "spread_ci_inside": [
+    0.055,
+    0.4623
+   ],
+   "top_mean_ex_inside": 0.3624,
+   "spread_mean_inside": 0.2444,
+   "top_ci_outside": [
+    -0.0295,
+    0.1163
+   ],
+   "spread_ci_outside": [
+    -0.0888,
+    0.12
+   ],
+   "top_mean_ex_outside": 0.0372,
+   "spread_mean_outside": 0.0146
+  },
+  "i101": {
+   "0-30_minus_none_mean": 0.0126,
+   "0-30_minus_none_ci": [
+    -0.014,
+    0.0489
+   ],
+   "0-30_ci": [
+    -0.0084,
+    0.028
+   ],
+   "31-90_ci": [
+    -0.0051,
+    0.0171
+   ],
+   "0-30_minus_none_ci_inside": [
+    -0.0086,
+    0.1669
+   ],
+   "0-30_minus_none_mean_inside": 0.0658,
+   "0-30_minus_none_ci_outside": [
+    -0.0226,
+    0.0481
+   ],
+   "0-30_minus_none_mean_outside": 0.0071
+  }
+ },
+ "theme_relative_top_decile": {
+  "rpo_g_yoy": {
+   "mean_ex_vs_theme_ew": 0.0716,
+   "ci": [
+    -0.1522,
+    0.3296
+   ],
+   "months": 76,
+   "names_per_month": 5.3289
+  },
+  "rpo_accel": {
+   "mean_ex_vs_theme_ew": 0.1694,
+   "ci": [
+    0.0339,
+    0.3185
+   ],
+   "months": 74,
+   "names_per_month": 4.527
+  },
+  "contract_liab_g_yoy": {
+   "mean_ex_vs_theme_ew": 0.0213,
+   "ci": [
+    -0.093,
+    0.1329
+   ],
+   "months": 80,
+   "names_per_month": 10.8125
+  }
+ },
+ "i101": [
+  {
+   "bucket": "0-30",
+   "mean_ret": 0.1252,
+   "mean_ex": 0.0072,
+   "hit50": 0.139,
+   "hit100": 0.0498,
+   "hit150": 0.024,
+   "months": 93.0,
+   "N": 13543.0,
+   "names_per_month": 145.6237,
+   "median_ret": 0.0374,
+   "median_ex": -0.0561
+  },
+  {
+   "bucket": "31-90",
+   "mean_ret": 0.1227,
+   "mean_ex": 0.0047,
+   "hit50": 0.1405,
+   "hit100": 0.0504,
+   "hit150": 0.0237,
+   "months": 93.0,
+   "N": 19995.0,
+   "names_per_month": 215.0,
+   "median_ret": 0.038,
+   "median_ex": -0.0567
+  },
+  {
+   "bucket": "91-365",
+   "mean_ret": 0.1185,
+   "mean_ex": 0.0005,
+   "hit50": 0.1379,
+   "hit100": 0.0429,
+   "hit150": 0.0194,
+   "months": 93.0,
+   "N": 48320.0,
+   "names_per_month": 519.5699,
+   "median_ret": 0.044,
+   "median_ex": -0.0517
+  },
+  {
+   "bucket": "none",
+   "mean_ret": 0.1127,
+   "mean_ex": -0.0053,
+   "hit50": 0.1363,
+   "hit100": 0.0385,
+   "hit150": 0.0153,
+   "months": 93.0,
+   "N": 62761.0,
+   "names_per_month": 674.8495,
+   "median_ret": 0.0513,
+   "median_ex": -0.0463
+  }
+ ],
+ "i101_theme": [
+  {
+   "theme_bucket": [
+    "inside",
+    "0-30"
+   ],
+   "mean_ret": 0.3234,
+   "mean_ex": 0.2054,
+   "hit50": 0.2521,
+   "hit100": 0.1012,
+   "hit150": 0.0547,
+   "months": 93.0,
+   "N": 1142.0,
+   "names_per_month": 12.2796,
+   "median_ret": 0.1128,
+   "median_ex": 0.021
+  },
+  {
+   "theme_bucket": [
+    "inside",
+    "31-90"
+   ],
+   "mean_ret": 0.3072,
+   "mean_ex": 0.1892,
+   "hit50": 0.2366,
+   "hit100": 0.108,
+   "hit150": 0.059,
+   "months": 93.0,
+   "N": 1710.0,
+   "names_per_month": 18.3871,
+   "median_ret": 0.1049,
+   "median_ex": 0.0204
+  },
+  {
+   "theme_bucket": [
+    "inside",
+    "91-365"
+   ],
+   "mean_ret": 0.2764,
+   "mean_ex": 0.1584,
+   "hit50": 0.2347,
+   "hit100": 0.0839,
+   "hit150": 0.0455,
+   "months": 93.0,
+   "N": 4404.0,
+   "names_per_month": 47.3548,
+   "median_ret": 0.1126,
+   "median_ex": 0.0204
+  },
+  {
+   "theme_bucket": [
+    "inside",
+    "none"
+   ],
+   "mean_ret": 0.2576,
+   "mean_ex": 0.1396,
+   "hit50": 0.2264,
+   "hit100": 0.0776,
+   "hit150": 0.0355,
+   "months": 93.0,
+   "N": 5671.0,
+   "names_per_month": 60.9785,
+   "median_ret": 0.1345,
+   "median_ex": 0.0372
+  },
+  {
+   "theme_bucket": [
+    "outside",
+    "0-30"
+   ],
+   "mean_ret": 0.1054,
+   "mean_ex": -0.0126,
+   "hit50": 0.1282,
+   "hit100": 0.0444,
+   "hit150": 0.0207,
+   "months": 93.0,
+   "N": 12401.0,
+   "names_per_month": 133.3441,
+   "median_ret": 0.0327,
+   "median_ex": -0.0638
+  },
+  {
+   "theme_bucket": [
+    "outside",
+    "31-90"
+   ],
+   "mean_ret": 0.1051,
+   "mean_ex": -0.0129,
+   "hit50": 0.1316,
+   "hit100": 0.0449,
+   "hit150": 0.0202,
+   "months": 93.0,
+   "N": 18285.0,
+   "names_per_month": 196.6129,
+   "median_ret": 0.0329,
+   "median_ex": -0.0645
+  },
+  {
+   "theme_bucket": [
+    "outside",
+    "91-365"
+   ],
+   "mean_ret": 0.1038,
+   "mean_ex": -0.0142,
+   "hit50": 0.1286,
+   "hit100": 0.0391,
+   "hit150": 0.0169,
+   "months": 93.0,
+   "N": 43916.0,
+   "names_per_month": 472.2151,
+   "median_ret": 0.0386,
+   "median_ex": -0.059
+  },
+  {
+   "theme_bucket": [
+    "outside",
+    "none"
+   ],
+   "mean_ret": 0.0983,
+   "mean_ex": -0.0196,
+   "hit50": 0.1274,
+   "hit100": 0.0346,
+   "hit150": 0.0133,
+   "months": 93.0,
+   "N": 57090.0,
+   "names_per_month": 613.871,
+   "median_ret": 0.0445,
+   "median_ex": -0.0544
+  }
+ ],
+ "i101_by_year": [
+  {
+   "year_bucket": [
+    2018,
+    "0-30"
+   ],
+   "mean_ret": 0.0421,
+   "mean_ex": -0.0062,
+   "hit50": 0.0618,
+   "hit100": 0.0162,
+   "hit150": 0.0065,
+   "months": 12.0,
+   "N": 1523.0,
+   "names_per_month": 126.9167,
+   "median_ret": 0.0422,
+   "median_ex": -0.0072
+  },
+  {
+   "year_bucket": [
+    2018,
+    "31-90"
+   ],
+   "mean_ret": 0.0506,
+   "mean_ex": 0.0022,
+   "hit50": 0.0696,
+   "hit100": 0.0132,
+   "hit150": 0.0042,
+   "months": 12.0,
+   "N": 2265.0,
+   "names_per_month": 188.75,
+   "median_ret": 0.0447,
+   "median_ex": -0.0058
+  },
+  {
+   "year_bucket": [
+    2018,
+    "91-365"
+   ],
+   "mean_ret": 0.0579,
+   "mean_ex": 0.0096,
+   "hit50": 0.0671,
+   "hit100": 0.0106,
+   "hit150": 0.0019,
+   "months": 12.0,
+   "N": 5331.0,
+   "names_per_month": 444.25,
+   "median_ret": 0.0491,
+   "median_ex": 0.0002
+  },
+  {
+   "year_bucket": [
+    2018,
+    "none"
+   ],
+   "mean_ret": 0.0422,
+   "mean_ex": -0.0062,
+   "hit50": 0.0617,
+   "hit100": 0.0125,
+   "hit150": 0.0032,
+   "months": 12.0,
+   "N": 6429.0,
+   "names_per_month": 535.75,
+   "median_ret": 0.024,
+   "median_ex": -0.0296
+  },
+  {
+   "year_bucket": [
+    2019,
+    "0-30"
+   ],
+   "mean_ret": 0.0151,
+   "mean_ex": 0.0049,
+   "hit50": 0.0845,
+   "hit100": 0.0238,
+   "hit150": 0.0108,
+   "months": 12.0,
+   "N": 1545.0,
+   "names_per_month": 128.75,
+   "median_ret": -0.0408,
+   "median_ex": -0.0448
+  },
+  {
+   "year_bucket": [
+    2019,
+    "31-90"
+   ],
+   "mean_ret": 0.0235,
+   "mean_ex": 0.0132,
+   "hit50": 0.0924,
+   "hit100": 0.029,
+   "hit150": 0.016,
+   "months": 12.0,
+   "N": 2248.0,
+   "names_per_month": 187.3333,
+   "median_ret": -0.0241,
+   "median_ex": -0.0477
+  },
+  {
+   "year_bucket": [
+    2019,
+    "91-365"
+   ],
+   "mean_ret": 0.0181,
+   "mean_ex": 0.0079,
+   "hit50": 0.0923,
+   "hit100": 0.0265,
+   "hit150": 0.0147,
+   "months": 12.0,
+   "N": 5252.0,
+   "names_per_month": 437.6667,
+   "median_ret": -0.0424,
+   "median_ex": -0.0521
+  },
+  {
+   "year_bucket": [
+    2019,
+    "none"
+   ],
+   "mean_ret": -0.0009,
+   "mean_ex": -0.0111,
+   "hit50": 0.0861,
+   "hit100": 0.0222,
+   "hit150": 0.01,
+   "months": 12.0,
+   "N": 6714.0,
+   "names_per_month": 559.5,
+   "median_ret": -0.0492,
+   "median_ex": -0.0575
+  },
+  {
+   "year_bucket": [
+    2020,
+    "0-30"
+   ],
+   "mean_ret": 0.5886,
+   "mean_ex": 0.0882,
+   "hit50": 0.4126,
+   "hit100": 0.1723,
+   "hit150": 0.0787,
+   "months": 12.0,
+   "N": 1861.0,
+   "names_per_month": 155.0833,
+   "median_ret": 0.4414,
+   "median_ex": -0.074
+  },
+  {
+   "year_bucket": [
+    2020,
+    "31-90"
+   ],
+   "mean_ret": 0.5488,
+   "mean_ex": 0.0484,
+   "hit50": 0.4034,
+   "hit100": 0.1619,
+   "hit150": 0.0718,
+   "months": 12.0,
+   "N": 2661.0,
+   "names_per_month": 221.75,
+   "median_ret": 0.3914,
+   "median_ex": -0.1041
+  },
+  {
+   "year_bucket": [
+    2020,
+    "91-365"
+   ],
+   "mean_ret": 0.5113,
+   "mean_ex": 0.0109,
+   "hit50": 0.3882,
+   "hit100": 0.1372,
+   "hit150": 0.0585,
+   "months": 12.0,
+   "N": 5639.0,
+   "names_per_month": 469.9167,
+   "median_ret": 0.3692,
+   "median_ex": -0.0981
+  },
+  {
+   "year_bucket": [
+    2020,
+    "none"
+   ],
+   "mean_ret": 0.4373,
+   "mean_ex": -0.0631,
+   "hit50": 0.3471,
+   "hit100": 0.1157,
+   "hit150": 0.0455,
+   "months": 12.0,
+   "N": 6638.0,
+   "names_per_month": 553.1667,
+   "median_ret": 0.3382,
+   "median_ex": -0.1474
+  },
+  {
+   "year_bucket": [
+    2021,
+    "0-30"
+   ],
+   "mean_ret": -0.1147,
+   "mean_ex": -0.0169,
+   "hit50": 0.0418,
+   "hit100": 0.013,
+   "hit150": 0.0038,
+   "months": 12.0,
+   "N": 2124.0,
+   "names_per_month": 177.0,
+   "median_ret": -0.117,
+   "median_ex": -0.0126
+  },
+  {
+   "year_bucket": [
+    2021,
+    "31-90"
+   ],
+   "mean_ret": -0.1197,
+   "mean_ex": -0.0219,
+   "hit50": 0.0396,
+   "hit100": 0.0116,
+   "hit150": 0.0051,
+   "months": 12.0,
+   "N": 2918.0,
+   "names_per_month": 243.1667,
+   "median_ret": -0.139,
+   "median_ex": -0.0202
+  },
+  {
+   "year_bucket": [
+    2021,
+    "91-365"
+   ],
+   "mean_ret": -0.096,
+   "mean_ex": 0.0017,
+   "hit50": 0.044,
+   "hit100": 0.0101,
+   "hit150": 0.0043,
+   "months": 12.0,
+   "N": 6532.0,
+   "names_per_month": 544.3333,
+   "median_ret": -0.1013,
+   "median_ex": -0.0069
+  },
+  {
+   "year_bucket": [
+    2021,
+    "none"
+   ],
+   "mean_ret": -0.087,
+   "mean_ex": 0.0108,
+   "hit50": 0.0482,
+   "hit100": 0.0102,
+   "hit150": 0.0027,
+   "months": 12.0,
+   "N": 7407.0,
+   "names_per_month": 617.25,
+   "median_ret": -0.0971,
+   "median_ex": 0.008
+  },
+  {
+   "year_bucket": [
+    2022,
+    "0-30"
+   ],
+   "mean_ret": 0.0081,
+   "mean_ex": -0.0176,
+   "hit50": 0.0709,
+   "hit100": 0.0151,
+   "hit150": 0.0067,
+   "months": 12.0,
+   "N": 1580.0,
+   "names_per_month": 131.6667,
+   "median_ret": -0.0108,
+   "median_ex": -0.046
+  },
+  {
+   "year_bucket": [
+    2022,
+    "31-90"
+   ],
+   "mean_ret": 0.0194,
+   "mean_ex": -0.0062,
+   "hit50": 0.0721,
+   "hit100": 0.0154,
+   "hit150": 0.0071,
+   "months": 12.0,
+   "N": 2594.0,
+   "names_per_month": 216.1667,
+   "median_ret": -0.0135,
+   "median_ex": -0.0308
+  },
+  {
+   "year_bucket": [
+    2022,
+    "91-365"
+   ],
+   "mean_ret": 0.0135,
+   "mean_ex": -0.0121,
+   "hit50": 0.0719,
+   "hit100": 0.015,
+   "hit150": 0.0068,
+   "months": 12.0,
+   "N": 7421.0,
+   "names_per_month": 618.4167,
+   "median_ret": -0.0201,
+   "median_ex": -0.0349
+  },
+  {
+   "year_bucket": [
+    2022,
+    "none"
+   ],
+   "mean_ret": 0.0408,
+   "mean_ex": 0.0152,
+   "hit50": 0.0835,
+   "hit100": 0.0138,
+   "hit150": 0.0063,
+   "months": 12.0,
+   "N": 8190.0,
+   "names_per_month": 682.5,
+   "median_ret": 0.0041,
+   "median_ex": -0.0145
+  },
+  {
+   "year_bucket": [
+    2023,
+    "0-30"
+   ],
+   "mean_ret": 0.1642,
+   "mean_ex": 0.0006,
+   "hit50": 0.1555,
+   "hit100": 0.0419,
+   "hit150": 0.0187,
+   "months": 12.0,
+   "N": 1494.0,
+   "names_per_month": 124.5,
+   "median_ret": 0.0965,
+   "median_ex": -0.0634
+  },
+  {
+   "year_bucket": [
+    2023,
+    "31-90"
+   ],
+   "mean_ret": 0.1749,
+   "mean_ex": 0.0112,
+   "hit50": 0.1557,
+   "hit100": 0.045,
+   "hit150": 0.0164,
+   "months": 12.0,
+   "N": 2318.0,
+   "names_per_month": 193.1667,
+   "median_ret": 0.0931,
+   "median_ex": -0.0524
+  },
+  {
+   "year_bucket": [
+    2023,
+    "91-365"
+   ],
+   "mean_ret": 0.1537,
+   "mean_ex": -0.01,
+   "hit50": 0.1412,
+   "hit100": 0.0341,
+   "hit150": 0.0122,
+   "months": 12.0,
+   "N": 6351.0,
+   "names_per_month": 529.25,
+   "median_ret": 0.1035,
+   "median_ex": -0.0557
+  },
+  {
+   "year_bucket": [
+    2023,
+    "none"
+   ],
+   "mean_ret": 0.1681,
+   "mean_ex": 0.0044,
+   "hit50": 0.1634,
+   "hit100": 0.0344,
+   "hit150": 0.0103,
+   "months": 12.0,
+   "N": 9318.0,
+   "names_per_month": 776.5,
+   "median_ret": 0.1247,
+   "median_ex": -0.0375
+  },
+  {
+   "year_bucket": [
+    2024,
+    "0-30"
+   ],
+   "mean_ret": 0.0737,
+   "mean_ex": -0.0141,
+   "hit50": 0.1125,
+   "hit100": 0.0365,
+   "hit150": 0.0195,
+   "months": 12.0,
+   "N": 1848.0,
+   "names_per_month": 154.0,
+   "median_ret": 0.0113,
+   "median_ex": -0.0749
+  },
+  {
+   "year_bucket": [
+    2024,
+    "31-90"
+   ],
+   "mean_ret": 0.0785,
+   "mean_ex": -0.0094,
+   "hit50": 0.1112,
+   "hit100": 0.0452,
+   "hit150": 0.0197,
+   "months": 12.0,
+   "N": 2649.0,
+   "names_per_month": 220.75,
+   "median_ret": 0.0111,
+   "median_ex": -0.0762
+  },
+  {
+   "year_bucket": [
+    2024,
+    "91-365"
+   ],
+   "mean_ret": 0.0845,
+   "mean_ex": -0.0034,
+   "hit50": 0.1141,
+   "hit100": 0.0365,
+   "hit150": 0.019,
+   "months": 12.0,
+   "N": 6358.0,
+   "names_per_month": 529.8333,
+   "median_ret": 0.011,
+   "median_ex": -0.0795
+  },
+  {
+   "year_bucket": [
+    2024,
+    "none"
+   ],
+   "mean_ret": 0.0938,
+   "mean_ex": 0.0059,
+   "hit50": 0.1134,
+   "hit100": 0.031,
+   "hit150": 0.0121,
+   "months": 12.0,
+   "N": 10168.0,
+   "names_per_month": 847.3333,
+   "median_ret": 0.0416,
+   "median_ex": -0.0451
+  },
+  {
+   "year_bucket": [
+    2025,
+    "0-30"
+   ],
+   "mean_ret": 0.2576,
+   "mean_ex": 0.023,
+   "hit50": 0.1837,
+   "hit100": 0.0899,
+   "hit150": 0.0547,
+   "months": 9.0,
+   "N": 1568.0,
+   "names_per_month": 174.2222,
+   "median_ret": 0.0629,
+   "median_ex": -0.1702
+  },
+  {
+   "year_bucket": [
+    2025,
+    "31-90"
+   ],
+   "mean_ret": 0.2332,
+   "mean_ex": -0.0014,
+   "hit50": 0.193,
+   "hit100": 0.0921,
+   "hit150": 0.0582,
+   "months": 9.0,
+   "N": 2342.0,
+   "names_per_month": 260.2222,
+   "median_ret": 0.0637,
+   "median_ex": -0.163
+  },
+  {
+   "year_bucket": [
+    2025,
+    "91-365"
+   ],
+   "mean_ret": 0.2337,
+   "mean_ex": -0.0009,
+   "hit50": 0.1997,
+   "hit100": 0.0833,
+   "hit150": 0.0437,
+   "months": 9.0,
+   "N": 5436.0,
+   "names_per_month": 604.0,
+   "median_ret": 0.0871,
+   "median_ex": -0.1364
+  },
+  {
+   "year_bucket": [
+    2025,
+    "none"
+   ],
+   "mean_ret": 0.2383,
+   "mean_ex": 0.0037,
+   "hit50": 0.2042,
+   "hit100": 0.0778,
+   "hit150": 0.038,
+   "months": 9.0,
+   "N": 7897.0,
+   "names_per_month": 877.4444,
+   "median_ret": 0.1088,
+   "median_ex": -0.1176
+  }
+ ],
+ "twoway": {
+  "r_12m": {
+   "cells": [
+    {
+     "cell": [
+      "rpo_rest",
+      "mom_rest"
+     ],
+     "mean_ret": 0.1445,
+     "mean_ex": 0.0066,
+     "hit50": 0.1564,
+     "hit100": 0.0439,
+     "hit150": 0.0183,
+     "months": 77.0,
+     "N": 13750.0,
+     "names_per_month": 178.5714,
+     "median_ret": 0.0629,
+     "median_ex": -0.038
+    },
+    {
+     "cell": [
+      "rpo_rest",
+      "mom_top3"
+     ],
+     "mean_ret": 0.1881,
+     "mean_ex": 0.0502,
+     "hit50": 0.184,
+     "hit100": 0.0578,
+     "hit150": 0.0258,
+     "months": 77.0,
+     "N": 7184.0,
+     "names_per_month": 93.2987,
+     "median_ret": 0.0898,
+     "median_ex": -0.029
+    },
+    {
+     "cell": [
+      "rpo_top10",
+      "mom_rest"
+     ],
+     "mean_ret": 0.1197,
+     "mean_ex": -0.0182,
+     "hit50": 0.1764,
+     "hit100": 0.0519,
+     "hit150": 0.0226,
+     "months": 77.0,
+     "N": 1329.0,
+     "names_per_month": 17.2597,
+     "median_ret": 0.0306,
+     "median_ex": -0.0521
+    },
+    {
+     "cell": [
+      "rpo_top10",
+      "mom_top3"
+     ],
+     "mean_ret": 0.204,
+     "mean_ex": 0.0661,
+     "hit50": 0.206,
+     "hit100": 0.08,
+     "hit150": 0.0432,
+     "months": 77.0,
+     "N": 1032.0,
+     "names_per_month": 13.4026,
+     "median_ret": 0.093,
+     "median_ex": -0.0524
+    }
+   ],
+   "rpo_top_minus_rest_within_mom_top3": {
+    "mean": 0.0159,
+    "ci": [
+     -0.0475,
+     0.0866
+    ]
+   },
+   "rpo_top_minus_rest_within_mom_rest": {
+    "mean": -0.0248,
+    "ci": [
+     -0.0932,
+     0.0666
+    ]
+   },
+   "share_in_mom_top3": {
+    "rpo_top10": 0.4371,
+    "rpo_rest": 0.3432
+   },
+   "rank_corr_rpo_g_yoy_vs_mom": 0.1139,
+   "_md": "| RPO cell / momentum cell | N | months | names_per_month | mean_ret | median_ret | mean_ex | median_ex | hit50 | hit100 | hit150 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| rpo_rest / mom_rest | 13,750 | 77 | 178.6 | +14.5% | +6.3% | +0.7% | -3.8% | 15.6% | 4.4% | 1.8% |\n| rpo_rest / mom_top3 | 7,184 | 77 | 93.3 | +18.8% | +9.0% | +5.0% | -2.9% | 18.4% | 5.8% | 2.6% |\n| rpo_top10 / mom_rest | 1,329 | 77 | 17.3 | +12.0% | +3.1% | -1.8% | -5.2% | 17.6% | 5.2% | 2.3% |\n| rpo_top10 / mom_top3 | 1,032 | 77 | 13.4 | +20.4% | +9.3% | +6.6% | -5.2% | 20.6% | 8.0% | 4.3% |"
+  },
+  "r_12_1": {
+   "cells": [
+    {
+     "cell": [
+      "rpo_rest",
+      "mom_rest"
+     ],
+     "mean_ret": 0.1439,
+     "mean_ex": 0.006,
+     "hit50": 0.1571,
+     "hit100": 0.0445,
+     "hit150": 0.0178,
+     "months": 77.0,
+     "N": 13758.0,
+     "names_per_month": 178.6753,
+     "median_ret": 0.0632,
+     "median_ex": -0.0367
+    },
+    {
+     "cell": [
+      "rpo_rest",
+      "mom_top3"
+     ],
+     "mean_ret": 0.1869,
+     "mean_ex": 0.049,
+     "hit50": 0.1822,
+     "hit100": 0.0564,
+     "hit150": 0.0264,
+     "months": 77.0,
+     "N": 7176.0,
+     "names_per_month": 93.1948,
+     "median_ret": 0.0889,
+     "median_ex": -0.0327
+    },
+    {
+     "cell": [
+      "rpo_top10",
+      "mom_rest"
+     ],
+     "mean_ret": 0.1158,
+     "mean_ex": -0.0221,
+     "hit50": 0.1755,
+     "hit100": 0.0515,
+     "hit150": 0.023,
+     "months": 77.0,
+     "N": 1333.0,
+     "names_per_month": 17.3117,
+     "median_ret": 0.0282,
+     "median_ex": -0.0541
+    },
+    {
+     "cell": [
+      "rpo_top10",
+      "mom_top3"
+     ],
+     "mean_ret": 0.2061,
+     "mean_ex": 0.0682,
+     "hit50": 0.2071,
+     "hit100": 0.0795,
+     "hit150": 0.0438,
+     "months": 77.0,
+     "N": 1028.0,
+     "names_per_month": 13.3506,
+     "median_ret": 0.1017,
+     "median_ex": -0.0514
+    }
+   ],
+   "rpo_top_minus_rest_within_mom_top3": {
+    "mean": 0.0192,
+    "ci": [
+     -0.0451,
+     0.0872
+    ]
+   },
+   "rpo_top_minus_rest_within_mom_rest": {
+    "mean": -0.0281,
+    "ci": [
+     -0.0934,
+     0.0588
+    ]
+   },
+   "share_in_mom_top3": {
+    "rpo_top10": 0.4354,
+    "rpo_rest": 0.3428
+   },
+   "rank_corr_rpo_g_yoy_vs_mom": 0.1121,
+   "_md": "| RPO cell / momentum cell | N | months | names_per_month | mean_ret | median_ret | mean_ex | median_ex | hit50 | hit100 | hit150 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| rpo_rest / mom_rest | 13,758 | 77 | 178.7 | +14.4% | +6.3% | +0.6% | -3.7% | 15.7% | 4.4% | 1.8% |\n| rpo_rest / mom_top3 | 7,176 | 77 | 93.2 | +18.7% | +8.9% | +4.9% | -3.3% | 18.2% | 5.6% | 2.6% |\n| rpo_top10 / mom_rest | 1,333 | 77 | 17.3 | +11.6% | +2.8% | -2.2% | -5.4% | 17.5% | 5.2% | 2.3% |\n| rpo_top10 / mom_top3 | 1,028 | 77 | 13.4 | +20.6% | +10.2% | +6.8% | -5.1% | 20.7% | 8.0% | 4.4% |"
+  }
+ }
+}

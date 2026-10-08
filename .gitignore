@@ -1,0 +1,10 @@
+data/
+state/*.log
+state/*.done
+state/snapshots/
+validation/theme_preds/
+validation/theme_preds_dt2/
+validation/*/out/*.parquet
+__pycache__/
+*.pyc
+.pytest_cache/

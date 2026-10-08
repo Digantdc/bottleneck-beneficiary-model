@@ -1,0 +1,686 @@
+{
+ "rating": "sound with conditions",
+ "date": "2026-10-08",
+ "document": "results/MODEL_DECISION_v1.md",
+ "validator": "lane V1 (independent)",
+ "conditions": [
+  {
+   "id": "C1",
+   "text": "Relabel the within-universe order as M-001 v4 ordering, unvalidated inside the universe; lists stay SHADOW.",
+   "findings": [
+    "F1"
+   ],
+   "due": "2026-10-15"
+  },
+  {
+   "id": "C2",
+   "text": "Replace iid month bootstraps with 12-month block bootstraps (harness and universe claim) and restate s1/s3.",
+   "findings": [
+    "F2",
+    "F8",
+    "F9"
+   ],
+   "due": "2026-10-15"
+  },
+  {
+   "id": "C3",
+   "text": "Restate the universe claim from a committed script: +11.0 pp/yr EW vs floored US names 2016-01..2025-09, block CI [+3.7, +20.9], 2016-22 +4.7, ex-2025 +6.9, sector-matched +6.8; historical and survivor-only, theme chosen in hindsight; drop 'thematic edge' and the MET row from the s5 bar.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "due": "2026-10-15"
+  },
+  {
+   "id": "C4",
+   "text": "Apply the judgment-layer wording list (s5): statuses relabelled, evidence grade per item, unverified deals hidden, no judgment column sorts or scores the list.",
+   "findings": [
+    "F6",
+    "F10"
+   ],
+   "due": "2026-10-15"
+  },
+  {
+   "id": "C5",
+   "text": "Carry the survivorship bound sentence; re-run the claim on a delisted-inclusive TradingView panel when lane D builds it.",
+   "findings": [
+    "F7"
+   ],
+   "due": "2026-11-30"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "High",
+   "title": "Within-universe rank is labelled 'validated' but is not validated inside the universe",
+   "evidence": "MODEL_DECISION_v1.md l.22-23 ('validated price model (M-001 v4 score within the universe)') and l.18. Inside the strictly active PIT universe the stored OOS M-001 top-10 earned +9.5 pp, block CI [-10.4, +32.5] (2018-01..2025-08, years -37 to +60); logit_P +2.8 [-18.0, +26.9]; bench_vol +0.8 [-19.2, +22.8]. M-001's +26.5 pp is the broad US universe.",
+   "required_change": "Call the order 'M-001 v4 ordering (validated in the broad US universe only; unvalidated inside this universe)'; lists stay SHADOW; no 'validated rank' wording in the document, card or Hub.",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F2",
+   "severity": "High",
+   "title": "Confidence intervals treat overlapping 12-month windows as independent months",
+   "evidence": "The universe claim's [7.9, 14.4] and every wf_theme.boot_ci interval resample months iid. 12-month moving-block CIs: universe claim [+3.7, +20.9] (iid [+7.9, +14.2]); logit_PT EW [-8.9, +52.6] (iid [+5.2, +30.9]); logit_T EW [-7.3, +39.4]. Non-overlapping annual cohorts: t 1.4 to 2.6 across the 12 formation months, 3 of 12 significant at 5%.",
+   "required_change": "Use a 12-month block bootstrap (BRIEF s5 asks for a month-block CI) in wf_theme.boot_ci and for the universe claim; restate s1 and s3: no configuration has a block CI above 0.",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F3",
+   "severity": "High",
+   "title": "The universe-selection 'thematic edge' is the realised win of a theme chosen in hindsight",
+   "evidence": "2016-22 +4.7 [+0.6, +8.6]; ex-2025 +6.9; GICS-sector-matched +6.8 [+0.3, +15.7], 2016-22 +0.7. Same rule on non-AI keyword sets with AI names removed: -3.2 to +0.6 pp. 2019-21: 5G +3.8, EV +4.0, solar +4.5 vs AI +5.7.",
+   "required_change": "Describe +11 pp/yr as a historical, survivor-only description of the theme that won (with the sub-period and sector-matched figures), never as an edge or an expected excess.",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F4",
+   "severity": "Medium",
+   "title": "Post-hoc criterion scored MET in the s5 bar table",
+   "evidence": "MODEL_DECISION_v1.md l.41 adds 'universe-selection excess (theme vs market)' to the bar; BRIEF s5 has no such criterion (within-universe top-10 excess with block CI > 0, beat momentum and volatility, label hit >= 2x base).",
+   "required_change": "Remove the row from the bar table or mark it 'added after results, not pre-registered'; the pre-registered bar is NOT MET on all three criteria.",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F5",
+   "severity": "Medium",
+   "title": "Headline claim has no script or results file",
+   "evidence": "The decision cites 'PROJECT_STATE.md (computation 2026-10-08 14:35)'; strings found only in ['validation_decision_v1.json', 'OUTPUTS_v1.md', 'VAL_DECISION_v1.md', 'PROJECT_STATE.md']; l.2 says every number comes from results/ or research/. Replicated exactly by validation/v1/t1_universe.py.",
+   "required_change": "Commit the computing script and a results JSON (or cite validation/v1/out/t1_universe.json) and cite it in s1.",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F6",
+   "severity": "Medium",
+   "title": "Judgment-layer wording reads as validation",
+   "evidence": "Scoreboard '15 confirmed / 0 refuted': thresholds written 2026-10-08 (lane D-T/R1), after every counted print was published (latest publication 2026-09-24); of 15 confirmed, 9 are search-summary grade, 5 forecasts/guidance, 3 stale, 2 exactly at threshold; no predictive test (H2: filings tightness lags). Deals DB: 49 of 119 rows unverified, 27 of 65 verified rows excerpt-level, 2 rows with a PIT market cap. 'Backlog acceleration' comes from a feature H1 rejected; contract repricing is complete by day +5 (H3).",
+   "required_change": "Apply the s5 wording list; show evidence grade and verification per item; hide unverified deals; no judgment column may sort, filter, score or colour-rank the list.",
+   "owner": "developer + card author (lane H)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F7",
+   "severity": "Medium",
+   "title": "Survivorship: many former members are missing; bias on the relative claim is two-sided",
+   "evidence": "128 acquired and 52 failed/other delisted core-theme filers plus 23 SPACs have no price history; missing share <= 56% of floored members in 2016, 4% in 2025. Claim under cause-based returns +9.4 [+2.5, +19.0] (2016-22 +3.7 [+0.0, +7.3]); all-minus-100% worst case -22.3. Market delistings have the same cause mix.",
+   "required_change": "Add the bound to s2.4 ('absolute figures are upper bounds; the relative claim's bias is two-sided, about -1.6 pp under cause-based returns'); re-run on a delisted-inclusive TradingView panel.",
+   "owner": "data lane D",
+   "due": "2026-11-30"
+  },
+  {
+   "id": "F8",
+   "severity": "Low",
+   "title": "Benchmarks and models compared on different windows",
+   "evidence": "Active universe: bench configs 2018-01..2025-09 (93 months), logit configs 2020-01..2025-09 (69); s3 heading says 2019-25. Common window 2020-25: bench_vol +0.5, bench_mom +0.8 (conclusions unchanged).",
+   "required_change": "Report all configs on the common window and fix the s3 period.",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F9",
+   "severity": "Low",
+   "title": "Walk-forward excess is measured against an EW that includes below-floor names",
+   "evidence": "Picks are floored but the benchmark EW includes unfloored members: a random floored top-10 scores -3.4 pp (active); absolute pass/fail against +10 pp shifts by that amount.",
+   "required_change": "Report excess against the floored EW (or net of bench_rand).",
+   "owner": "developer (main session)",
+   "due": "2026-10-15"
+  },
+  {
+   "id": "F10",
+   "severity": "Low",
+   "title": "Text false positives matter once cap-weighted",
+   "evidence": "Members include non-beneficiaries (AAPL 2015-20, ARCC, BN, MAIN via the power set's data-centre PPA or lending mentions; BNTX via capacity); EW effect small (sectors other than IT and Industrials net -0.63 pp) but the cap-weighted universe's top 5 hold 71% (median) and AAPL is the #2 contributor to its return.",
+   "required_change": "Add a SIC/revenue precision filter before any cap-weighted use; report top-5 concentration.",
+   "owner": "lane D-U",
+   "due": "2026-11-30"
+  }
+ ],
+ "universe_claim": {
+  "developer": {
+   "pooled_pp": 11.0,
+   "ci_pp": [
+    7.9,
+    14.4
+   ],
+   "years_positive": "8 of 10",
+   "2017": -1.2,
+   "2021": -3.4,
+   "2025": 59.8,
+   "source": "PROJECT_STATE.md 14:35 (no script)"
+  },
+  "replicated": {
+   "pooled_pp": 11.0,
+   "ci_iid300_pp": [
+    7.93,
+    14.22
+   ],
+   "ci_iid10k_pp": [
+    7.89,
+    14.62
+   ],
+   "ci_block12_pp": [
+    3.69,
+    20.91
+   ],
+   "nw_t_lag12": 2.37,
+   "by_year_pp": {
+    "2016": 8.8,
+    "2017": -1.2,
+    "2018": 2.3,
+    "2019": 11.1,
+    "2020": 9.4,
+    "2021": -3.4,
+    "2022": 6.0,
+    "2023": 11.8,
+    "2024": 17.8,
+    "2025": 59.8
+   },
+   "years_positive": 8,
+   "n_years": 10,
+   "n_months": 117,
+   "first": "2016-01",
+   "last": "2025-09"
+  },
+  "within_tolerance": true,
+  "annual_nonoverlap_t_range": [
+   1.42,
+   2.57
+  ],
+  "annual_offsets_significant_5pct": 3,
+  "stress": {
+   "cap_weighted_trusted": {
+    "pooled_pp": 14.31,
+    "ci_block12_pp": [
+     6.58,
+     23.25
+    ],
+    "years_positive": 9,
+    "ex_NVDA_pooled_pp": 8.7,
+    "ex2025": {
+     "n_months": 108,
+     "pooled_pp": 13.87,
+     "ci_block12_pp": [
+      5.55,
+      24.14
+     ]
+    },
+    "only_2016_2022": {
+     "n_months": 84,
+     "pooled_pp": 9.89,
+     "ci_block12_pp": [
+      2.74,
+      17.17
+     ]
+    },
+    "cap_coverage_floored_rows": 0.774
+   },
+   "cap_weighted_all_caps": {
+    "pooled_pp": 17.55,
+    "ci_block12_pp": [
+     9.53,
+     26.91
+    ],
+    "years_positive": 10
+   },
+   "ex2025": {
+    "n_months": 108,
+    "pooled_pp": 6.94,
+    "ci_block12_pp": [
+     2.54,
+     11.51
+    ]
+   },
+   "ex2020": {
+    "n_months": 105,
+    "pooled_pp": 11.19,
+    "ci_block12_pp": [
+     2.95,
+     22.47
+    ]
+   },
+   "ex2020_2025": {
+    "n_months": 96,
+    "pooled_pp": 6.63,
+    "ci_block12_pp": [
+     1.96,
+     11.92
+    ]
+   },
+   "only_2016_2022": {
+    "n_months": 84,
+    "pooled_pp": 4.7,
+    "ci_block12_pp": [
+     0.6,
+     8.55
+    ]
+   },
+   "leave_one_year_out_min_pp": 6.94,
+   "sector_matched": {
+    "pooled_pp": 6.8,
+    "ci_block12_pp": [
+     0.29,
+     15.7
+    ],
+    "ex2025": {
+     "n_months": 108,
+     "pooled_pp": 3.02,
+     "ci_block12_pp": [
+      -0.54,
+      6.97
+     ]
+    },
+    "only_2016_2022": {
+     "n_months": 84,
+     "pooled_pp": 0.65,
+     "ci_block12_pp": [
+      -2.18,
+      3.62
+     ]
+    }
+   },
+   "vs_non_members": {
+    "pooled_pp": 11.95,
+    "ci_block12_pp": [
+     3.92,
+     22.91
+    ]
+   }
+  },
+  "placebo": {
+   "supply_constraints_2021": {
+    "all_months_pp": 21.48,
+    "ai_removed_ge20_members_pp": -0.46,
+    "ai_removed_ge20_ci_block12_pp": [
+     -2.8,
+     1.95
+    ]
+   },
+   "semi_shortage_2021": {
+    "all_months_pp": 5.33,
+    "ai_removed_ge20_members_pp": -3.19,
+    "ai_removed_ge20_ci_block12_pp": [
+     -7.74,
+     1.14
+    ]
+   },
+   "5g_2019": {
+    "all_months_pp": 4.06,
+    "ai_removed_ge20_members_pp": 0.58,
+    "ai_removed_ge20_ci_block12_pp": [
+     -4.02,
+     5.72
+    ]
+   },
+   "ev_2019": {
+    "all_months_pp": 1.44,
+    "ai_removed_ge20_members_pp": 0.55,
+    "ai_removed_ge20_ci_block12_pp": [
+     -4.33,
+     5.11
+    ]
+   },
+   "solar_2019": {
+    "all_months_pp": 1.68,
+    "ai_removed_ge20_members_pp": 0.23,
+    "ai_removed_ge20_ci_block12_pp": [
+     -2.8,
+     3.29
+    ]
+   },
+   "requested_keyword_sets": "Not measurable offline (never queried; needs new EDGAR full-text requests)"
+  },
+  "earlier_cycles": {
+   "5g_2019": {
+    "own_window": "2019-01..2021-12",
+    "own_pp": 3.79,
+    "own_ci_block12_pp": [
+     -1.15,
+     10.25
+    ],
+    "full_2016_2025_pp": 4.06,
+    "full_ci_block12_pp": [
+     -3.37,
+     14.4
+    ]
+   },
+   "ev_2019": {
+    "own_window": "2019-01..2021-12",
+    "own_pp": 4.02,
+    "own_ci_block12_pp": [
+     1.89,
+     6.36
+    ],
+    "full_2016_2025_pp": 1.44,
+    "full_ci_block12_pp": [
+     -3.55,
+     6.71
+    ]
+   },
+   "solar_2019": {
+    "own_window": "2019-01..2021-12",
+    "own_pp": 4.46,
+    "own_ci_block12_pp": [
+     1.83,
+     7.05
+    ],
+    "full_2016_2025_pp": 1.68,
+    "full_ci_block12_pp": [
+     -2.07,
+     6.05
+    ]
+   },
+   "semi_shortage_2021": {
+    "own_window": "2021-01..2022-12",
+    "own_pp": -3.23,
+    "own_ci_block12_pp": [
+     -7.32,
+     0.76
+    ],
+    "full_2016_2025_pp": 5.33,
+    "full_ci_block12_pp": [
+     -4.49,
+     17.34
+    ]
+   }
+  },
+  "survivorship_bound": {
+   "worst_all_minus100": {
+    "pooled_pp": -22.28,
+    "ci_block12_pp": [
+     -38.26,
+     -4.71
+    ],
+    "years_positive": 2,
+    "only_2016_2022_pp": -36.74,
+    "only_2016_2022_ci_block12_pp": [
+     -49.22,
+     -25.43
+    ],
+    "ex2025_pp": -28.64
+   },
+   "cause_in_window": {
+    "pooled_pp": 9.43,
+    "ci_block12_pp": [
+     2.54,
+     18.97
+    ],
+    "years_positive": 8,
+    "only_2016_2022_pp": 3.72,
+    "only_2016_2022_ci_block12_pp": [
+     0.0,
+     7.26
+    ],
+    "ex2025_pp": 5.41
+   },
+   "cause_in_window_acq_premium": {
+    "pooled_pp": 10.89,
+    "ci_block12_pp": [
+     4.13,
+     20.31
+    ],
+    "years_positive": 9,
+    "only_2016_2022_pp": 5.55,
+    "only_2016_2022_ci_block12_pp": [
+     1.75,
+     9.07
+    ],
+    "ex2025_pp": 6.97
+   }
+  },
+  "hindsight_vocab_2016_2022": {
+   "full_7": {
+    "pooled_pp": 4.7,
+    "ci_block12_pp": [
+     0.6,
+     8.55
+    ]
+   },
+   "pre2020_strict": {
+    "pooled_pp": 7.74,
+    "ci_block12_pp": [
+     1.9,
+     13.68
+    ]
+   },
+   "pre2020_lenient": {
+    "pooled_pp": 7.13,
+    "ci_block12_pp": [
+     1.86,
+     12.09
+    ]
+   },
+   "hindsight_only": {
+    "pooled_pp": 2.15,
+    "ci_block12_pp": [
+     -2.48,
+     6.39
+    ]
+   }
+  }
+ },
+ "reliance": {
+  "universe_list": "RELY as a mechanical, point-in-time scoping rule (where to look): rebuilt exactly from spells and from quarterly flags. Do NOT rely on its historical excess as an expected return or an edge.",
+  "within_universe_rank": "NO RELIANCE as a validated rank: an ordering for analyst review in SHADOW only.",
+  "judgment_columns": "Information only, item by item with evidence grade and verification status; no reliance for ranking, sizing or timing."
+ },
+ "walk_forward_replication": {
+  "bench_mom": {
+   "pooled_pick_mean_pp": 0.97,
+   "ci_iid300_pp": [
+    -5.54,
+    8.68
+   ],
+   "ci_block12_pp": [
+    -12.66,
+    14.65
+   ],
+   "ex2025_month_ew_pp": 5.59,
+   "n_months": 93,
+   "first": "2018-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 0.97
+  },
+  "bench_vol": {
+   "pooled_pick_mean_pp": 0.79,
+   "ci_iid300_pp": [
+    -7.52,
+    9.09
+   ],
+   "ci_block12_pp": [
+    -19.24,
+    22.79
+   ],
+   "ex2025_month_ew_pp": -0.68,
+   "n_months": 93,
+   "first": "2018-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 0.79
+  },
+  "bench_rand": {
+   "pooled_pick_mean_pp": -3.36,
+   "ci_iid300_pp": [
+    -8.14,
+    1.76
+   ],
+   "ci_block12_pp": [
+    -7.6,
+    1.0
+   ],
+   "ex2025_month_ew_pp": -3.47,
+   "n_months": 93,
+   "first": "2018-01",
+   "last": "2025-09",
+   "ties_expanded_pp": -3.36
+  },
+  "logit_P": {
+   "pooled_pick_mean_pp": 2.82,
+   "ci_iid300_pp": [
+    -6.95,
+    13.36
+   ],
+   "ci_block12_pp": [
+    -17.97,
+    26.93
+   ],
+   "ex2025_month_ew_pp": -5.58,
+   "n_months": 69,
+   "first": "2020-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 2.82
+  },
+  "logit_T": {
+   "pooled_pick_mean_pp": 8.85,
+   "ci_iid300_pp": [
+    -3.17,
+    21.32
+   ],
+   "ci_block12_pp": [
+    -13.16,
+    37.43
+   ],
+   "ex2025_month_ew_pp": -6.88,
+   "n_months": 69,
+   "first": "2020-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 6.85
+  },
+  "logit_PT": {
+   "pooled_pick_mean_pp": 3.78,
+   "ci_iid300_pp": [
+    -6.56,
+    14.14
+   ],
+   "ci_block12_pp": [
+    -20.14,
+    32.57
+   ],
+   "ex2025_month_ew_pp": -8.57,
+   "n_months": 69,
+   "first": "2020-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 3.78
+  },
+  "logit_T_EW": {
+   "pooled_pick_mean_pp": 12.78,
+   "ci_iid300_pp": [
+    2.08,
+    24.62
+   ],
+   "ci_block12_pp": [
+    -7.35,
+    39.35
+   ],
+   "ex2025_month_ew_pp": -1.06,
+   "n_months": 69,
+   "first": "2020-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 10.7
+  },
+  "logit_PT_EW": {
+   "pooled_pick_mean_pp": 17.73,
+   "ci_iid300_pp": [
+    5.2,
+    30.9
+   ],
+   "ci_block12_pp": [
+    -8.9,
+    52.61
+   ],
+   "ex2025_month_ew_pp": 1.4,
+   "n_months": 69,
+   "first": "2020-01",
+   "last": "2025-09",
+   "ties_expanded_pp": 17.73
+  }
+ },
+ "m001_inside_active_universe": {
+  "pooled_pick_mean_pp": 9.49,
+  "ci_block12_pp": [
+   -10.45,
+   32.53
+  ],
+  "by_year_pp": {
+   "2018": -12.5,
+   "2019": 9.2,
+   "2020": 49.1,
+   "2021": -36.7,
+   "2022": -10.8,
+   "2023": 0.6,
+   "2024": 60.3,
+   "2025": 20.4
+  },
+  "n_months": 92,
+  "first": "2018-01",
+  "last": "2025-08",
+  "common_window_2020_2025_08": {
+   "n_months": 68,
+   "pooled_pp": 13.42,
+   "ci_block12_pp": [
+    -12.18,
+    42.16
+   ]
+  }
+ },
+ "leak_decomposition_2019_2025": {
+  "months": 81,
+  "any_floored": [
+   -5.27,
+   [
+    -6.54,
+    -4.15
+   ],
+   [
+    -8.0,
+    -2.93
+   ]
+  ],
+  "r1_symbols": [
+   11.03,
+   [
+    6.49,
+    16.2
+   ],
+   [
+    1.35,
+    24.61
+   ]
+  ],
+  "non_r1": [
+   -19.5,
+   [
+    -23.27,
+    -16.15
+   ],
+   [
+    -29.76,
+    -11.22
+   ]
+  ],
+  "rows_with_old_T": [
+   11.31,
+   [
+    6.81,
+    16.42
+   ],
+   [
+    1.46,
+    25.0
+   ]
+  ],
+  "r1_share_of_rows": 0.477
+ },
+ "not_measurable": [
+  "placebo with 'retail stores'+'e-commerce' or 'oil and gas'+'drilling' (never queried; network needed)",
+  "term-level vocabulary dating (hits carry the query id, not the matched term)",
+  "net size of the market leg's survivorship bias (no allowed prices for delisted names)"
+ ],
+ "code": "validation/v1/{common,t1_universe,t2_wf_replication,t3_survivorship,t4_hindsight,t5_wording,build_report}.py; run_all.sh",
+ "tests": "python3 -m pytest -q tests/test_validation_v1.py"
+}

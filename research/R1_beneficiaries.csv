@@ -1,0 +1,387 @@
+ticker,market,company,segment,role,bottleneck_now,bottleneck_2027_28,evidence_url,evidence_date,claim_status,in_cockpit
+NVDA,US,NVIDIA,compute-gpu,merchant AI GPU + NVLink + Ethernet; Rubin in full production [V1]; share not found,tight,tight,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027,2026-08-26,I,Y
+AMD,US,AMD,compute-gpu,GPU and rack-scale systems; OpenAI 6 GW deal [S9]; share not found,tight,tight,https://presenc.ai/research/ai-compute-commitments-tracker-2026,2026-06,I,Y
+AVGO,US,Broadcom,compute-asic,custom XPU + Ethernet switch silicon; AI semis $16.7B in FQ3-26 [S7]; customer shares not found,tight,tight,https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm,2026-09-02,I,Y
+MRVL,US,Marvell Technology,compute-asic,custom XPU + optical DSP (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm,2026-09-02,I,Y
+2454.TW,Taiwan,MediaTek,compute-asic,ASIC design partner (U); share not found,tight,tight,https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm,2026-09-02,I,Y
+3443.TW,Taiwan,Global Unichip,compute-asic,ASIC design services (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm,2026-09-02,I,Y
+3661.TW,Taiwan,Alchip Technologies,compute-asic,ASIC design services (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm,2026-09-02,I,Y
+ARM,US,Arm Holdings,compute-ip,CPU IP and royalties (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+INTC,US,Intel,foundry-packaging,US foundry + EMIB/Foveros packaging as alternative source (U),tight,tight,https://www.vaneck.com/pe/en/news-and-insights/blogs/thematic-investing/tsmc-q2-earnings-call-what-it-means-for-smh/,2026-07,I,Y
+688256.SS,China,Cambricon Technologies,compute-china,domestic AI accelerators (U),n/a,n/a,,not found,U,Y
+688041.SS,China,Hygon Information Technology,compute-china,domestic CPU/DCU (U),n/a,n/a,,not found,U,Y
+0981.HK,Hong Kong,SMIC,foundry-china,China leading-edge foundry (U),n/a,n/a,,not found,U,Y
+1347.HK,Hong Kong,Hua Hong Semiconductor,foundry-china,China specialty foundry (U),n/a,n/a,,not found,U,Y
+SMCI,US,Super Micro Computer,compute-server,AI server and rack integrator (U),n/a,n/a,,not found,U,Y
+DELL,US,Dell Technologies,compute-server,AI server and rack integrator (U),n/a,n/a,,not found,U,Y
+HPE,US,Hewlett Packard Enterprise,compute-server,AI servers + networking via Juniper (U),n/a,n/a,,not found,U,Y
+2317.TW,Taiwan,Hon Hai Precision,compute-server,largest AI server/rack ODM (U),n/a,n/a,,not found,U,Y
+2382.TW,Taiwan,Quanta Computer,compute-server,AI server ODM (U),n/a,n/a,,not found,U,Y
+3231.TW,Taiwan,Wistron,compute-server,AI server and board ODM (U),n/a,n/a,,not found,U,Y
+6669.TW,Taiwan,Wiwynn,compute-server,hyperscaler rack ODM + liquid-cooling integration (U),n/a,n/a,,not found,U,Y
+2356.TW,Taiwan,Inventec,compute-server,AI server ODM (U),n/a,n/a,,not found,U,Y
+3706.TW,Taiwan,Mitac Holdings,compute-server,server and EMS (U),n/a,n/a,,not found,U,Y
+601138.SS,China,Foxconn Industrial Internet,compute-server,AI server and network ODM (U),n/a,n/a,,not found,U,Y
+CLS,US,Celestica,compute-server,hyperscaler switch and server EMS (U); also TSX line CLS.TO,n/a,n/a,,not found,U,Y
+NETWEB.NS,India,Netweb Technologies,compute-server,Indian AI server maker (U),n/a,n/a,,not found,U,Y
+8210.TW,Taiwan,Chenbro Micom,compute-server,server chassis and rack (U),n/a,n/a,,not found,U,Y
+2059.TW,Taiwan,King Slide Works,compute-server,server rail kits (U),n/a,n/a,,not found,U,Y
+000660.KS,Korea,SK hynix,memory-hbm,HBM leader (U); HBM4 mass shipments began; long-term agreements with ~10 customers [S4],binding,binding,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,S,Y
+005930.KS,Korea,Samsung Electronics,memory-hbm,HBM supplier; HBM share 33% in Q2-26 vs 21% in Q1 [S1]; also DRAM and NAND,binding,binding,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,S,Y
+MU,US,Micron Technology,memory-hbm,HBM3E/HBM4 sold out through CY2027; >75% of 2027 output committed [S2],binding,binding,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,S,Y
+SNDK,US,Sandisk,memory-nand,NAND maker; enterprise SSD contract +23-28% q/q in 4Q26 [V3],tight,balanced,https://www.trendforce.com/research/download/RP260924PL,2026-09-24,V,Y
+285A.T,Japan,Kioxia Holdings,memory-nand,NAND maker (U),tight,balanced,https://www.trendforce.com/research/download/RP260924PL,2026-09-24,V,Y
+8299.TWO,Taiwan,Phison Electronics,memory-nand,NAND controllers + eSSD modules (U),tight,balanced,https://www.trendforce.com/research/download/RP260924PL,2026-09-24,V,Y
+SIMO,US,Silicon Motion,memory-nand,NAND controllers (U),tight,balanced,https://www.trendforce.com/research/download/RP260924PL,2026-09-24,V,Y
+2408.TW,Taiwan,Nanya Technology,memory-dram,commodity DRAM (U),binding,binding,https://www.trendforce.com/research/download/RP260924PL,2026-09-24,V,Y
+2344.TW,Taiwan,Winbond Electronics,memory-dram,specialty DRAM and NOR (U),binding,binding,https://www.trendforce.com/research/download/RP260924PL,2026-09-24,V,Y
+2337.TW,Taiwan,Macronix International,memory-nor,NOR/ROM flash (U),n/a,n/a,,not found,U,Y
+RMBS,US,Rambus,memory-interface,DDR5 RCD and memory interface chips (U),n/a,n/a,,not found,U,Y
+688008.SS,China,Montage Technology,memory-interface,DDR5 interface chips (U),n/a,n/a,,not found,U,Y
+WDC,US,Western Digital,storage-hdd,HDD maker (flash spun off as SNDK) (U),tight,tight,https://secure.businesswire.com/news/home/20260728962365/en/Seagate-Technology-Reports-Fiscal-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results,2026-07-28,I,Y
+042700.KS,Korea,Hanmi Semiconductor,hbm-equipment,TC bonders for HBM (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+BESI.AS,Netherlands,BE Semiconductor Industries,hbm-equipment,hybrid bonding leader (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+0522.HK,Hong Kong,ASMPT,hbm-equipment,TC bonders + advanced packaging tools (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+6146.T,Japan,Disco,hbm-equipment,grinders and dicers for HBM and wafers (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+039030.KS,Korea,EO Technics,hbm-equipment,laser processing equipment (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+095340.KS,Korea,ISC,test-consumable,test sockets (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+058470.KS,Korea,Leeno Industrial,test-consumable,test pins and sockets (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+089030.KS,Korea,Techwing,test-handler,memory test handlers (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+067310.KS,Korea,Hana Micron,packaging-osat,memory OSAT (U),tight,tight,https://247wallst.com/investing/2026/10/01/micron-blew-past-estimates-and-says-it-cant-see-when-the-memory-shortage-ends/,2026-10-01,I,Y
+403870.KS,Korea,HPSP,equip-wfe,high-pressure anneal equipment (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+240810.KS,Korea,Wonik IPS,equip-wfe,deposition and etch tools for memory (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+319660.KS,Korea,PSK,equip-wfe,dry strip tools (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+036930.KS,Korea,Jusung Engineering,equip-wfe,deposition tools (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+084370.KS,Korea,Eugene Technology,equip-wfe,deposition tools (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+357780.KS,Korea,Soulbrain,materials-chemicals,etchants and precursors for memory (U),n/a,n/a,,not found,U,Y
+222800.KS,Korea,Simmtech,substrate-memory,memory package substrates (U),tight,tight,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,I,Y
+011790.KS,Korea,SKC,substrate-glass,Absolics glass-core substrate subsidiary (U),n/a,n/a,,not found,U,Y
+2330.TW,Taiwan,TSMC,foundry-packaging,leading-edge foundry + CoWoS/SoIC; 2026 capex $60-64B [S5]; sole volume source for AI accelerators (U),binding,tight,https://www.vaneck.com/pe/en/news-and-insights/blogs/thematic-investing/tsmc-q2-earnings-call-what-it-means-for-smh/,2026-07,S,Y
+3711.TW,Taiwan,ASE Technology Holding,packaging-osat,OSAT with outsourced CoWoS-type packaging and test (U),tight,tight,https://www.vaneck.com/pe/en/news-and-insights/blogs/thematic-investing/tsmc-q2-earnings-call-what-it-means-for-smh/,2026-07,I,Y
+ASX,US,ASE Technology ADR,packaging-osat,US line of 3711.TW (duplicate listing) (U),tight,tight,https://www.vaneck.com/pe/en/news-and-insights/blogs/thematic-investing/tsmc-q2-earnings-call-what-it-means-for-smh/,2026-07,I,Y
+AMKR,US,Amkor Technology,packaging-osat,OSAT; Arizona advanced packaging (U),tight,tight,https://www.vaneck.com/pe/en/news-and-insights/blogs/thematic-investing/tsmc-q2-earnings-call-what-it-means-for-smh/,2026-07,I,Y
+2449.TW,Taiwan,King Yuan Electronics,test-services,final test services for AI chips (U),tight,tight,https://www.vaneck.com/pe/en/news-and-insights/blogs/thematic-investing/tsmc-q2-earnings-call-what-it-means-for-smh/,2026-07,I,Y
+GFS,US,GlobalFoundries,foundry-specialty,specialty and silicon-photonics foundry (U),n/a,n/a,,not found,U,Y
+3436.T,Japan,Sumco,wafer-materials,300mm silicon wafers (U),n/a,n/a,,not found,U,Y
+4063.T,Japan,Shin-Etsu Chemical,wafer-materials,silicon wafers + photoresist + magnets (U),n/a,n/a,,not found,U,Y
+WAF.DE,Germany,Siltronic,wafer-materials,silicon wafers (U),n/a,n/a,,not found,U,Y
+6488.TWO,Taiwan,GlobalWafers,wafer-materials,silicon wafers (U),n/a,n/a,,not found,U,Y
+SOI.PA,France,Soitec,wafer-materials,engineered substrates incl. silicon-photonics SOI (U),n/a,n/a,,not found,U,Y
+4062.T,Japan,Ibiden,substrate-abf,ABF substrates for AI GPUs (U); capacity index 1.8 (2026) to 2.5 (2028) [S14],tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+3037.TW,Taiwan,Unimicron Technology,substrate-abf,ABF substrates (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+3189.TW,Taiwan,Kinsus Interconnect,substrate-abf,ABF and BT substrates (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+8046.TW,Taiwan,Nan Ya PCB,substrate-abf,ABF substrates (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+011070.KS,Korea,LG Innotek,substrate-abf,FC-BGA substrates (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+009150.KS,Korea,Samsung Electro-Mechanics,substrate-abf,FC-BGA substrates + glass-core development (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+353200.KS,Korea,Daeduck Electronics,substrate-abf,FC-BGA substrates and multilayer boards (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+002916.SZ,China,Shennan Circuits,substrate-abf,PCB and packaging substrates (U),tight,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+3110.T,Japan,Nitto Boseki (Nittobo),substrate-tglass,effectively sole qualified top-tier low-CTE T-glass supplier; new capacity end-2026 shipping 2027 [S14],binding,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,S,Y
+1802.TW,Taiwan,Taiwan Glass Industry,substrate-tglass,glass fibre; possible second source (U),binding,binding,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,I,Y
+2802.T,Japan,Ajinomoto,substrate-materials,ABF build-up film near-monopoly (U),tight,tight,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,I,Y
+4004.T,Japan,Resonac Holdings,substrate-materials,laminates and materials + HDD media (U),tight,tight,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,I,Y
+4182.T,Japan,Mitsubishi Gas Chemical,substrate-materials,BT resin and high-end laminates (U),tight,tight,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,I,Y
+6752.T,Japan,Panasonic Holdings,substrate-materials,low-loss laminates via Panasonic Industry (U),tight,tight,https://counterpointresearch.com/de/reports/From-T-Glass-Crisis-Capacity-Erosion-The-Multi-Year-Substrate-Shortage,not found,I,Y
+2383.TW,Taiwan,Elite Material,pcb-materials,copper-clad laminates for AI servers (U),n/a,n/a,,not found,U,Y
+6274.TWO,Taiwan,Taiwan Union Technology,pcb-materials,laminates for AI servers (U),n/a,n/a,,not found,U,Y
+2368.TW,Taiwan,Gold Circuit Electronics,pcb-server,AI server PCBs (U),n/a,n/a,,not found,U,Y
+3044.TW,Taiwan,Tripod Technology,pcb-server,server PCBs (U),n/a,n/a,,not found,U,Y
+2313.TW,Taiwan,Compeq Manufacturing,pcb-server,PCBs (U),n/a,n/a,,not found,U,Y
+4958.TW,Taiwan,Zhen Ding Technology,pcb-server,PCB and flex (U),n/a,n/a,,not found,U,Y
+300476.SZ,China,Victory Giant Technology,pcb-server,AI server PCBs (U),n/a,n/a,,not found,U,Y
+002463.SZ,China,WUS Printed Circuit,pcb-server,AI server PCBs (U),n/a,n/a,,not found,U,Y
+TTMI,US,TTM Technologies,pcb-server,PCBs (U),n/a,n/a,,not found,U,Y
+GLW,US,Corning,optics-fiber,optical fibre and cable + specialty glass (U),n/a,n/a,,not found,U,Y
+LITE,US,Lumentum,optics-laser,InP EML/CW lasers; with Coherent holds most InP capacity; CEO says supply short >30% [S10]; NVIDIA $2B each to two unnamed suppliers [V6] (likely these two) (U),binding,binding,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,V,Y
+COHR,US,Coherent,optics-laser,InP lasers + transceivers; 6-inch InP expansion in Texas [S10]; NVIDIA $2B each to two unnamed suppliers [V6] (likely these two) (U),binding,binding,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,V,Y
+AXTI,US,AXT Inc,optics-substrate,InP substrates; supply reserved for Lumentum through 2031-12-31 [S10],binding,binding,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,V,Y
+5802.T,Japan,Sumitomo Electric Industries,optics-substrate,InP substrates + lasers + fibre (U),binding,binding,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,V,Y
+5016.T,Japan,JX Advanced Metals,optics-substrate,InP substrates (U),binding,binding,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,V,Y
+2455.TW,Taiwan,Visual Photonics Epitaxy,optics-epi,III-V epitaxial wafers (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+3081.TWO,Taiwan,LandMark Optoelectronics,optics-epi,laser epitaxial wafers (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+5801.T,Japan,Furukawa Electric,optics-laser,lasers + fibre + cable (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+5803.T,Japan,Fujikura,optics-fiber,fibre and data-centre connectivity (U),n/a,n/a,,not found,U,Y
+300308.SZ,China,Zhongji Innolight,optics-module,800G/1.6T transceivers (U); share not found,tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+300502.SZ,China,Eoptolink Technology,optics-module,800G/1.6T transceivers (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+300394.SZ,China,Tianfu Communication,optics-module,transceivers and optical components (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+AAOI,US,Applied Optoelectronics,optics-module,transceivers + lasers (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+FN,US,Fabrinet,optics-module,contract manufacturer for optical modules (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+CIEN,US,Ciena,optics-module,coherent DCI optics (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+NOK,US,Nokia,optics-module,optical networking incl. Infinera InP fab (U); also IP routing,tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+MTSI,US,MACOM,optics-dsp,drivers and TIAs (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+SMTC,US,Semtech,optics-dsp,drivers and CDRs (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+TSEM,US,Tower Semiconductor,optics-sipho,silicon-photonics foundry (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+POET,US,POET Technologies,optics-cpo,optical interposer for CPO (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+LWLG,US,Lightwave Logic,optics-cpo,electro-optic polymer modulators (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+VIAV,US,Viavi Solutions,optics-test,optical test and measurement (U),tight,tight,https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/,2026-08-06,I,Y
+601869.SS,China,YOFC,optics-fiber,optical fibre and cable (U),n/a,n/a,,not found,U,Y
+600487.SS,China,Hengtong Optic-Electric,optics-fiber,fibre and subsea cable (U),n/a,n/a,,not found,U,Y
+600522.SS,China,Zhongtian Technology,optics-fiber,fibre and cable (U),n/a,n/a,,not found,U,Y
+ANET,US,Arista Networks,network-switch,AI Ethernet switching leader (U); share not found,balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+CSCO,US,Cisco Systems,network-switch,Ethernet switching + optics (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+2345.TW,Taiwan,Accton Technology,network-switch,white-box switches (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+000063.SZ,China,ZTE,network-switch,China network equipment (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+301165.SZ,China,Ruijie Networks,network-switch,China data-centre switches (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+CRDO,US,Credo Technology,network-cable,active electrical cables and SerDes (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+ALAB,US,Astera Labs,network-fabric,PCIe/CXL retimers and scale-up fabric (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+APH,US,Amphenol,network-cable,high-speed connectors and cables (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+TEL,US,TE Connectivity,network-cable,connectors (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+3665.TW,Taiwan,BizLink Holding,network-cable,AEC and cable assemblies (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+3533.TW,Taiwan,Lotes,network-cable,connectors (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+002475.SZ,China,Luxshare Precision,network-cable,connectors and cables (U),balanced,balanced,https://www.delloro.com/news/ai-back-end-switch-sales-to-approach-1-trillion-over-the-next-five-years/,not found,I,Y
+STX,US,Seagate Technology,storage-hdd,HDD leader; 218 EB shipped in Jun-26 quarter (+34% y/y) [S13],tight,tight,https://secure.businesswire.com/news/home/20260728962365/en/Seagate-Technology-Reports-Fiscal-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results,2026-07-28,I,Y
+6762.T,Japan,TDK,storage-components,HDD heads (U),tight,tight,https://secure.businesswire.com/news/home/20260728962365/en/Seagate-Technology-Reports-Fiscal-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results,2026-07-28,I,Y
+6594.T,Japan,Nidec,storage-components,HDD spindle motors (U),tight,tight,https://secure.businesswire.com/news/home/20260728962365/en/Seagate-Technology-Reports-Fiscal-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results,2026-07-28,I,Y
+7741.T,Japan,HOYA,storage-components,HDD glass substrates (U),tight,tight,https://secure.businesswire.com/news/home/20260728962365/en/Seagate-Technology-Reports-Fiscal-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results,2026-07-28,I,Y
+NTAP,US,NetApp,storage-systems,enterprise storage systems (U),n/a,n/a,,not found,U,Y
+GEV,US,GE Vernova,power-gasturbine,heavy-duty gas turbines; 116 GW backlog + slots; 24 GW/yr by 2028 [V2]; Prolec GE (transformers; GEV-owned (U)) $300M+ US plants [V5],binding,binding,https://www.gevernova.com/news/articles/ge-vernova-releases-second-quarter-2026-financial-results,2026-07-22,V,Y
+ENR.DE,Germany,Siemens Energy,power-gasturbine,gas turbines; backlog 69 GW; $150M US transformer plant [S15][V5],binding,binding,https://www.gurufocus.com/news/9006525/siemens-energy-ag-smegf-q3-2026-earnings-call-highlights-record-orders-and-margins-signal-strong-momentum,2026-08,S,Y
+7011.T,Japan,Mitsubishi Heavy Industries,power-gasturbine,large-frame gas turbines; 35 GW backlog; doubling capacity [S15],binding,binding,https://www.gurufocus.com/news/9006525/siemens-energy-ag-smegf-q3-2026-earnings-call-highlights-record-orders-and-margins-signal-strong-momentum,2026-08,S,Y
+034020.KS,Korea,Doosan Enerbility,power-gasturbine,turbines + SMR components (U),binding,binding,https://www.gevernova.com/news/articles/ge-vernova-releases-second-quarter-2026-financial-results,2026-07-22,I,Y
+BKR,US,Baker Hughes,power-gasturbine,aeroderivative and mid-size turbines (U),tight,tight,https://www.gevernova.com/news/articles/ge-vernova-releases-second-quarter-2026-financial-results,2026-07-22,I,Y
+7012.T,Japan,Kawasaki Heavy Industries,power-engine-btm,gas engines and turbines (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+CAT,US,Caterpillar,power-engine-btm,gensets and Solar Turbines; Power Generation +72%; backlog $72B [S16],tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,S,Y
+CMI,US,Cummins,power-engine-btm,data-centre gensets (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+GNRC,US,Generac,power-engine-btm,large gensets (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+WRT1V.HE,Finland,Wartsila,power-engine-btm,gas engines (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+BE,US,Bloom Energy,power-fuelcell,solid-oxide fuel cells; Oracle 2.8 GW (Apr-26); AEP up to 1 GW [S16],tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,S,Y
+FCEL,US,FuelCell Energy,power-fuelcell,carbonate fuel cells (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+SEI,US,Solaris Energy Infrastructure,power-btm-services,mobile gas-turbine power fleet (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+LBRT,US,Liberty Energy,power-btm-services,onsite power for data centres (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+PUMP,US,ProPetro Holding,power-btm-services,onsite power (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+AESI,US,Atlas Energy Solutions,power-btm-services,onsite power (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+BW,US,Babcock and Wilcox,power-btm-services,boilers and onsite power (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,Y
+AGX,US,Argan,power-epc,gas power-plant EPC (U),tight,tight,https://www.gevernova.com/news/articles/ge-vernova-releases-second-quarter-2026-financial-results,2026-07-22,I,Y
+CEG,US,Constellation Energy,power-ipp,nuclear IPP; large-load PPAs (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,S,Y
+VST,US,Vistra,power-ipp,IPP; Meta 2.2 GW existing nuclear + 433 MW uprates [S17],binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,S,Y
+TLN,US,Talen Energy,power-ipp,IPP with nuclear and gas in PJM (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,S,Y
+NRG,US,NRG Energy,power-ipp,IPP (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,S,Y
+OKLO,US,Oklo,power-smr,advanced reactors; Meta 1.2 GW Ohio campus [S17]; revenue 2030+,n/a,n/a,,not found,U,Y
+SMR,US,NuScale Power,power-smr,SMR designer (U); revenue 2030+,n/a,n/a,,not found,U,Y
+NNE,US,Nano Nuclear Energy,power-smr,microreactor developer (U); revenue 2030+,n/a,n/a,,not found,U,Y
+BWXT,US,BWX Technologies,power-nuclear-components,nuclear components and fuel (U),n/a,n/a,,not found,U,Y
+CCJ,US,Cameco,power-nuclear-fuel,uranium + Westinghouse stake (U),n/a,n/a,,not found,U,Y
+CCO.TO,Canada,Cameco (TSX line),power-nuclear-fuel,TSX line of CCJ (duplicate listing) (U),n/a,n/a,,not found,U,Y
+LEU,US,Centrus Energy,power-nuclear-fuel,enrichment and HALEU (U),n/a,n/a,,not found,U,Y
+NXE,US,NexGen Energy,power-nuclear-fuel,uranium developer (U),n/a,n/a,,not found,U,Y
+DNN,US,Denison Mines,power-nuclear-fuel,uranium developer (U),n/a,n/a,,not found,U,Y
+UEC,US,Uranium Energy,power-nuclear-fuel,uranium producer (U),n/a,n/a,,not found,U,Y
+EQT,US,EQT,power-gas-supply,Appalachian gas supply (U),n/a,n/a,,not found,U,Y
+EXE,US,Expand Energy,power-gas-supply,gas supply (U),n/a,n/a,,not found,U,Y
+WMB,US,Williams Companies,power-gas-supply,pipelines + onsite power projects (U),n/a,n/a,,not found,U,Y
+KMI,US,Kinder Morgan,power-gas-supply,gas pipelines (U),n/a,n/a,,not found,U,Y
+ET,US,Energy Transfer,power-gas-supply,gas pipelines + power supply deals (U),n/a,n/a,,not found,U,Y
+TSLA,US,Tesla,power-battery,Megapack storage (U); AI capex commitments not found,n/a,n/a,,not found,U,Y
+FLNC,US,Fluence Energy,power-battery,storage integrator (U),n/a,n/a,,not found,U,Y
+373220.KS,Korea,LG Energy Solution,power-battery,cells for storage (U),n/a,n/a,,not found,U,Y
+006400.KS,Korea,Samsung SDI,power-battery,cells for storage (U),n/a,n/a,,not found,U,Y
+300750.SZ,China,CATL,power-battery,cells and storage (U),n/a,n/a,,not found,U,Y
+AEP,US,American Electric Power,power-utility,utility; Bloom up to 1 GW [S16]; PJM load (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,S,Y
+D,US,Dominion Energy,power-utility,Virginia data-centre load in PJM (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,S,Y
+ETR,US,Entergy,power-utility,utility serving data-centre campuses (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,I,Y
+NEE,US,NextEra Energy,power-utility,utility and renewables developer (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,I,Y
+SO,US,Southern Company,power-utility,utility with large-load pipeline (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,I,Y
+SSE.L,UK,SSE,power-utility,UK and Irish utility (U),n/a,n/a,,not found,U,Y
+1072.HK,Hong Kong,Dongfang Electric,power-gasturbine,China turbines and generators (U),n/a,n/a,,not found,U,Y
+2727.HK,Hong Kong,Shanghai Electric,power-gasturbine,China turbines (U),n/a,n/a,,not found,U,Y
+1133.HK,Hong Kong,Harbin Electric,power-gasturbine,China turbines (U),n/a,n/a,,not found,U,Y
+BHEL.NS,India,Bharat Heavy Electricals,power-gasturbine,India power equipment (U),n/a,n/a,,not found,U,Y
+FRMI,US,Fermi America,power-campus,powered-land campus developer (U),binding,binding,https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.pdf,2026-07-14,I,Y
+ETN,US,Eaton,grid-switchgear,switchgear and UPS; $340M South Carolina plant for 2027 [V5]; Boyd thermal (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,V,Y
+HUBB,US,Hubbell,grid-switchgear,utility and electrical products (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,V,Y
+POWL,US,Powell Industries,grid-switchgear,switchgear and e-houses (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,V,Y
+6501.T,Japan,Hitachi,grid-transformer,Hitachi Energy: $1B+ US plants through 2028 [V5],binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,V,Y
+ABBN.SW,Switzerland,ABB,grid-switchgear,electrification products (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+SU.PA,France,Schneider Electric,grid-switchgear,switchgear + Motivair liquid cooling [S20],tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+SIE.DE,Germany,Siemens,grid-switchgear,electrification + EDA (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+LR.PA,France,Legrand,grid-switchgear,busway and PDUs (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+6503.T,Japan,Mitsubishi Electric,grid-switchgear,power systems; EML lasers (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+6504.T,Japan,Fuji Electric,grid-switchgear,power equipment (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+6508.T,Japan,Meidensha,grid-transformer,transformers (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+267260.KS,Korea,HD Hyundai Electric,grid-transformer,US-exporting transformer maker (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+298040.KS,Korea,Hyosung Heavy Industries,grid-transformer,US-exporting transformer maker (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+010120.KS,Korea,LS Electric,grid-switchgear,switchgear and transformers (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+062040.KS,Korea,Sanil Electric,grid-transformer,transformers (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+103590.KS,Korea,Iljin Electric,grid-transformer,transformers and switchgear (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+006260.KS,Korea,LS Corp,grid-cable,parent of LS Cable and LS Electric (U),n/a,n/a,,not found,U,Y
+001440.KS,Korea,Taihan Cable and Solution,grid-cable,HV cable (U),n/a,n/a,,not found,U,Y
+PRY.MI,Italy,Prysmian,grid-cable,HV and DC cable (U),n/a,n/a,,not found,U,Y
+NEX.PA,France,Nexans,grid-cable,power cable (U),n/a,n/a,,not found,U,Y
+NKT.CO,Denmark,NKT,grid-cable,HV cable (U),n/a,n/a,,not found,U,Y
+ATKR,US,Atkore,grid-cable,conduit and cable (U),n/a,n/a,,not found,U,Y
+PLPC,US,Preformed Line Products,grid-hardware,utility line hardware (U),n/a,n/a,,not found,U,Y
+1519.TW,Taiwan,Fortune Electric,grid-transformer,transformers (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+1503.TW,Taiwan,Shihlin Electric,grid-switchgear,switchgear (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+1513.TW,Taiwan,Chung-Hsin Electric and Machinery,grid-switchgear,switchgear and transformers (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+600089.SS,China,TBEA,grid-transformer,transformers (U),n/a,n/a,,not found,U,Y
+601179.SS,China,China XD Electric,grid-switchgear,HV equipment (U),n/a,n/a,,not found,U,Y
+002028.SZ,China,Sieyuan Electric,grid-switchgear,HV equipment (U),n/a,n/a,,not found,U,Y
+POWERINDIA.NS,India,Hitachi Energy India,grid-transformer,transformers and HVDC (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+GVT&D.NS,India,GE Vernova T&D India,grid-transformer,T&D equipment (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+VOLTAMP.NS,India,Voltamp Transformers,grid-transformer,transformers (U),binding,binding,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+TECHNOE.NS,India,Techno Electric and Engineering,grid-epc,transmission EPC + data centres (U),n/a,n/a,,not found,U,Y
+SIEMENS.NS,India,Siemens Ltd India,grid-switchgear,electrification (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+ABB.NS,India,ABB India,grid-switchgear,electrification (U),tight,tight,https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis,2026-01-02,I,Y
+PWR,US,Quanta Services,grid-epc,utility and data-centre contractor (U),tight,tight,https://www.datacenterknowledge.com/ai-data-centers/ai-drives-data-center-uncertainty-in-uptime-s-2026-survey,2026-07,I,Y
+MYRG,US,MYR Group,grid-epc,transmission and distribution contractor (U),tight,tight,https://www.datacenterknowledge.com/ai-data-centers/ai-drives-data-center-uncertainty-in-uptime-s-2026-survey,2026-07,I,Y
+AEIS,US,Advanced Energy Industries,grid-powerconv,power conversion for semis and data centres (U),n/a,n/a,,not found,U,Y
+VICR,US,Vicor,grid-powerconv,48V and 800V power modules (U),n/a,n/a,,not found,U,Y
+MPWR,US,Monolithic Power Systems,grid-powerconv,power ICs for AI boards (U),n/a,n/a,,not found,U,Y
+ON,US,onsemi,grid-powerconv,SiC and GaN power (U),n/a,n/a,,not found,U,Y
+NVTS,US,Navitas Semiconductor,grid-powerconv,GaN for 800V DC (U),n/a,n/a,,not found,U,Y
+WOLF,US,Wolfspeed,grid-powerconv,SiC (U),n/a,n/a,,not found,U,Y
+POWI,US,Power Integrations,grid-powerconv,GaN power ICs (U),n/a,n/a,,not found,U,Y
+IFX.DE,Germany,Infineon,grid-powerconv,power semiconductors for AI racks (U),n/a,n/a,,not found,U,Y
+STMPA.PA,France,STMicroelectronics,grid-powerconv,power semiconductors (U),n/a,n/a,,not found,U,Y
+2308.TW,Taiwan,Delta Electronics,grid-powerconv,AI server power supplies + liquid cooling (U),n/a,n/a,,not found,U,Y
+2301.TW,Taiwan,Lite-On Technology,grid-powerconv,server power supplies (U),n/a,n/a,,not found,U,Y
+6412.TW,Taiwan,Chicony Power,grid-powerconv,power supplies (U),n/a,n/a,,not found,U,Y
+6282.TW,Taiwan,AcBel Polytech,grid-powerconv,power supplies (U),n/a,n/a,,not found,U,Y
+VRT,US,Vertiv,cooling-power,thermal and power systems; backlog >$15B; Q2-26 sales $3274M +24% [S19],tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,S,Y
+NVT,US,nVent Electric,cooling-power,liquid cooling and enclosures (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+MOD,US,Modine Manufacturing,cooling,data-centre chillers and CDUs (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+CARR,US,Carrier Global,cooling,chillers (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+TT,US,Trane Technologies,cooling,chillers (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+JCI,US,Johnson Controls,cooling,chillers and controls (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+SPXC,US,SPX Technologies,cooling,cooling towers (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+AAON,US,AAON,cooling,data-centre HVAC (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+PH,US,Parker-Hannifin,cooling,fluid connectors and couplers (U),tight,tight,https://www.upsite.com/blog/in-the-absence-of-a-liquid-cooling-supply-chain-air-cooling-becomes-all-the-more-vital,not found,S,Y
+3017.TW,Taiwan,Asia Vital Components,cooling,cold plates and CDUs and heat pipes (U),tight,tight,https://www.upsite.com/blog/in-the-absence-of-a-liquid-cooling-supply-chain-air-cooling-becomes-all-the-more-vital,not found,S,Y
+3324.TWO,Taiwan,Auras Technology,cooling,cold plates and CDUs (U),tight,tight,https://www.upsite.com/blog/in-the-absence-of-a-liquid-cooling-supply-chain-air-cooling-becomes-all-the-more-vital,not found,S,Y
+8996.TW,Taiwan,Kaori Heat Treatment,cooling,plate heat exchangers and cold plates (U),tight,tight,https://www.upsite.com/blog/in-the-absence-of-a-liquid-cooling-supply-chain-air-cooling-becomes-all-the-more-vital,not found,S,Y
+2421.TW,Taiwan,Sunonwealth Electric,cooling,fans (U),tight,tight,https://www.upsite.com/blog/in-the-absence-of-a-liquid-cooling-supply-chain-air-cooling-becomes-all-the-more-vital,not found,I,Y
+MTRS.ST,Sweden,Munters,cooling,data-centre cooling (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+ALFA.ST,Sweden,Alfa Laval,cooling,heat exchangers (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+6367.T,Japan,Daikin Industries,cooling,chillers (U),tight,tight,https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm,2026-07-29,I,Y
+XYL,US,Xylem,materials-water,water infrastructure (U),n/a,n/a,,not found,U,Y
+ECL,US,Ecolab,materials-water,cooling-water treatment (U),n/a,n/a,,not found,U,Y
+VIE.PA,France,Veolia,materials-water,water services (U),n/a,n/a,,not found,U,Y
+PNR,US,Pentair,materials-water,water equipment (U),n/a,n/a,,not found,U,Y
+AWK,US,American Water Works,materials-water,water utility (U),n/a,n/a,,not found,U,Y
+EQIX,US,Equinix,dc-reit,colocation REIT (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,V,Y
+DLR,US,Digital Realty,dc-reit,colocation and hyperscale REIT (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,V,Y
+IRM,US,Iron Mountain,dc-reit,data-centre segment of storage REIT (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,V,Y
+AMT,US,American Tower,dc-reit,CoreSite data centres (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,V,Y
+PLD,US,Prologis,dc-reit,data-centre land and shells (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,V,Y
+DBRG,US,DigitalBridge,dc-reit,digital infrastructure asset manager (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,V,Y
+AJBU.SI,Singapore,Keppel DC REIT,dc-reit,Asia colocation REIT (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+DCRU.SI,Singapore,Digital Core REIT,dc-reit,data-centre REIT (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+NXT.AX,Australia,NEXTDC,dc-reit,Australian colocation (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+GMG.AX,Australia,Goodman Group,dc-reit,data-centre developer (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+MAQ.AX,Australia,Macquarie Technology Group,dc-reit,Australian colocation (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+9698.HK,Hong Kong,GDS Holdings,dc-reit,China and SEA data centres (U),binding,binding,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+EME,US,EMCOR,dc-builder,mechanical and electrical contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+FIX,US,Comfort Systems USA,dc-builder,mechanical contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+STRL,US,Sterling Infrastructure,dc-builder,site development for data centres (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+PRIM,US,Primoris Services,dc-builder,power and civil contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+MTZ,US,MasTec,dc-builder,power and fibre contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+DY,US,Dycom Industries,dc-builder,fibre builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+IESC,US,IES Holdings,dc-builder,electrical contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+FLR,US,Fluor,dc-builder,EPC (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+J,US,Jacobs Solutions,dc-builder,engineering (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+ACM,US,AECOM,dc-builder,engineering (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+GVA,US,Granite Construction,dc-builder,civil contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+1801.T,Japan,Taisei,dc-builder,Japanese data-centre builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+1803.T,Japan,Shimizu,dc-builder,Japanese data-centre builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+1812.T,Japan,Kajima,dc-builder,Japanese data-centre builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+1944.T,Japan,Kinden,dc-builder,electrical contractor (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+DG.PA,France,Vinci,dc-builder,European builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+SKA-B.ST,Sweden,Skanska,dc-builder,European builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+LT.NS,India,Larsen and Toubro,dc-builder,India EPC and data-centre builder (U),tight,tight,https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction,2026-09-08,I,Y
+CRWV,US,CoreWeave,neocloud,AI cloud; backlog ~$104B + >$25B new; 3.7 GW contracted [S18],tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,S,Y
+NBIS,US,Nebius Group,neocloud,AI cloud; Microsoft $17.4-19.4B [S18],tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,S,Y
+IREN,US,IREN,miner-pivot,miner to AI cloud; Microsoft 5-year $9.7B [S18],tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,S,Y
+APLD,US,Applied Digital,miner-pivot,AI data-centre builder and lessor (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+CORZ,US,Core Scientific,miner-pivot,hosting; CoreWeave tenant (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+CIFR,US,Cipher Mining,miner-pivot,AI hosting leases (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+WULF,US,TeraWulf,miner-pivot,AI hosting leases (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+HUT,US,Hut 8,miner-pivot,AI hosting (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+GLXY,US,Galaxy Digital,miner-pivot,Helios AI campus (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+CLSK,US,CleanSpark,miner-pivot,miner with AI plans (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+RIOT,US,Riot Platforms,miner-pivot,miner with AI plans (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+MARA,US,MARA Holdings,miner-pivot,miner with AI plans (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+BTDR,US,Bitdeer Technologies,miner-pivot,miner with AI plans (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+SLNH,US,Soluna Holdings,miner-pivot,small data-centre hosting (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+WYFI,US,WhiteFiber,neocloud,AI infrastructure (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+DOCN,US,DigitalOcean,neocloud,small cloud (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,Y
+ORCL,US,Oracle,neocloud,hyperscaler-neocloud hybrid; RPO $664B [S8],tight,tight,https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm,2026-09-10,S,Y
+9984.T,Japan,SoftBank Group,neocloud,Stargate partner (U),tight,tight,https://presenc.ai/research/ai-compute-commitments-tracker-2026,2026-06,I,Y
+ASML,US,ASML Holding (NY line; also ASML.AS),equip-wfe,EUV lithography sole supplier (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+AMAT,US,Applied Materials,equip-wfe,deposition and etch and implant (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+LRCX,US,Lam Research,equip-wfe,etch and deposition (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+KLAC,US,KLA Corporation,equip-metrology,process control leader (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+8035.T,Japan,Tokyo Electron,equip-wfe,coater/developer and etch (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+6920.T,Japan,Lasertec,equip-metrology,EUV mask inspection (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+7735.T,Japan,SCREEN Holdings,equip-wfe,cleaning equipment (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+6525.T,Japan,Kokusai Electric,equip-wfe,batch deposition (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+7729.T,Japan,Tokyo Seimitsu,equip-metrology,probers and metrology (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+6361.T,Japan,Ebara,equip-wfe,CMP and pumps (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+ASM.AS,Netherlands,ASM International,equip-wfe,ALD and epitaxy (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+AIXA.DE,Germany,Aixtron,equip-wfe,MOCVD for lasers and power devices (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+VECO,US,Veeco Instruments,equip-wfe,deposition and MOCVD (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+ACLS,US,Axcelis Technologies,equip-wfe,implant (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+ACMR,US,ACM Research,equip-wfe,wet process (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+UCTT,US,Ultra Clean Holdings,equip-subsystems,gas and fluid subsystems (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+ICHR,US,Ichor Holdings,equip-subsystems,gas and fluid subsystems (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+MKSI,US,MKS Instruments,equip-subsystems,subsystems and lasers (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+ENTG,US,Entegris,materials-chemicals,filtration and materials handling (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+PLAB,US,Photronics,equip-photomasks,photomasks (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+KLIC,US,Kulicke and Soffa,equip-bonding,wire and advanced bonding (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+002371.SZ,China,Naura Technology,equip-wfe,China etch and deposition (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+688012.SS,China,AMEC,equip-wfe,China etch (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+688072.SS,China,Piotech,equip-wfe,China deposition (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+3583.TW,Taiwan,Scientech,equip-wfe,wet process tools for advanced packaging (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+3131.TWO,Taiwan,Grand Process Technology,equip-wfe,wet process tools for advanced packaging (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+6196.TW,Taiwan,Marketech International,equip-wfe,fab facility and gas systems (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+2404.TW,Taiwan,United Integrated Services,equip-wfe,cleanroom engineering (U),tight,tight,https://semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports,2025-12-16,I,Y
+TER,US,Teradyne,equip-test,SoC and memory test; test revenue about doubled in Q2 FY26 [S21],tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,S,Y
+6857.T,Japan,Advantest,equip-test,SoC and memory test leader (U); test-system output 3000 to 5000 units in 2026 [S21],tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,S,Y
+FORM,US,FormFactor,equip-test,probe cards (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+6871.T,Japan,Micronics Japan,equip-test,probe cards (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+TPRO.MI,Italy,Technoprobe,equip-test,probe cards (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+COHU,US,Cohu,equip-test,test handlers (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+AEHR,US,Aehr Test Systems,equip-test,burn-in test (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+2360.TW,Taiwan,Chroma ATE,equip-test,test and measurement (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+CAMT,US,Camtek,equip-inspection,advanced-packaging inspection (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+NVMI,US,Nova Ltd,equip-metrology,metrology (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+ONTO,US,Onto Innovation,equip-inspection,inspection and metrology (U),tight,tight,https://futurumgroup.com/insights/teradyne-q2-fy-2026-doubles-semiconductor-test-revenue-on-ai-compute-and-memory-demand/,2026-07,I,Y
+FCX,US,Freeport-McMoRan,materials-copper,copper miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+SCCO,US,Southern Copper,materials-copper,copper miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+TECK,US,Teck Resources,materials-copper,copper miner; indium and germanium by-product (U),tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+ANTO.L,UK,Antofagasta,materials-copper,copper miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+GLEN.L,UK,Glencore,materials-copper,copper and cobalt miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+RIO.L,UK,Rio Tinto,materials-copper,copper and iron ore miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+IVN.TO,Canada,Ivanhoe Mines,materials-copper,copper miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+LUN.TO,Canada,Lundin Mining,materials-copper,copper miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+FM.TO,Canada,First Quantum Minerals,materials-copper,copper miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+BHP.AX,Australia,BHP Group,materials-copper,copper and iron ore miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+5713.T,Japan,Sumitomo Metal Mining,materials-copper,copper smelting; indium (U),tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+5711.T,Japan,Mitsubishi Materials,materials-copper,copper smelting (U),tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+2899.HK,Hong Kong,Zijin Mining (H),materials-copper,copper and gold miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+0358.HK,Hong Kong,Jiangxi Copper,materials-copper,copper producer,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+601899.SS,China,Zijin Mining (A),materials-copper,copper and gold miner,tight,tight,https://fintech.global/2026/01/23/aluminium-and-copper-rally-faces-2026-supply-crunch/,2026-01-23,S,Y
+MP,US,MP Materials,materials-ree,US rare-earth mining and magnets (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,S,Y
+LYC.AX,Australia,Lynas Rare Earths,materials-ree,rare-earth processing (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,S,Y
+ILU.AX,Australia,Iluka Resources,materials-ree,rare-earth refinery project (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,S,Y
+ARU.AX,Australia,Arafura Rare Earths,materials-ree,rare-earth developer (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,S,Y
+NEO.TO,Canada,Neo Performance Materials,materials-ree,rare-earth magnets and separation (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,S,Y
+600111.SS,China,China Northern Rare Earth,materials-ree,China rare-earth producer (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,I,Y
+300748.SZ,China,JL Mag Rare-Earth (A),materials-ree,magnets (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,I,Y
+6680.HK,Hong Kong,JL Mag Rare-Earth (H),materials-ree,magnets (H line) (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,I,Y
+LIN,US,Linde,materials-gases,industrial gases incl. helium (U),n/a,n/a,,not found,U,Y
+APD,US,Air Products,materials-gases,industrial gases incl. helium (U),n/a,n/a,,not found,U,Y
+AI.PA,France,Air Liquide,materials-gases,industrial gases incl. helium (U),n/a,n/a,,not found,U,Y
+4091.T,Japan,Nippon Sanso Holdings,materials-gases,industrial gases (U),n/a,n/a,,not found,U,Y
+MRK.DE,Germany,Merck KGaA,materials-chemicals,electronics materials (U),n/a,n/a,,not found,U,Y
+4186.T,Japan,Tokyo Ohka Kogyo,materials-chemicals,photoresists (U),n/a,n/a,,not found,U,Y
+SNPS,US,Synopsys,eda-ip,EDA + design IP; design IP +11% y/y [S23],loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+CDNS,US,Cadence Design Systems,eda-ip,EDA and IP (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+KEYS,US,Keysight Technologies,eda-test,EDA and test (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+CEVA,US,CEVA,eda-ip,licensable IP (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+3529.TWO,Taiwan,eMemory Technology,eda-ip,embedded NVM IP (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+3035.TW,Taiwan,Faraday Technology,eda-ip,ASIC and IP services (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+301269.SZ,China,Empyrean Software,eda-ip,China EDA (U),loose,loose,https://futurumgroup.com/insights/synopsys-q3-fy-2026-ai-design-demand-drives-eda-growth/,2026-08,I,Y
+BITF,US,Bitfarms,miner-pivot,miner with AI plans (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,N
+HIVE,US,HIVE Digital Technologies,miner-pivot,miner with AI plans (U),tight,tight,https://pulse2.com/coreweave-revenue-backlog-reaches-104-billion-before-another-25-billion-of-new-commitments/,2026-08,I,N
+PSTG,US,Pure Storage,storage-systems,flash storage systems (U),n/a,n/a,,not found,U,N
+UUUU,US,Energy Fuels,materials-ree,uranium and rare-earth processing (U),tight,tight,https://www.skillings.net/chinas-export-controls-whats/,not found,S,N
+RR.L,UK,Rolls-Royce Holdings,power-engine-btm,mtu gensets + SMR developer (U),tight,tight,https://nacleanenergy.com/energy-storage/morningstar-equity-analyst-bloom-energy-data-center-demand-comes-to-fruition-raising-fair-value-estimate-50,not found,I,N

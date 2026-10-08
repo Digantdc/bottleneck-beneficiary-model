@@ -1,0 +1,64 @@
+{
+ "stage": "classify",
+ "zip_end": "2026-09-03",
+ "plan_rows": 178257,
+ "tiers": [
+  4,
+  7
+ ],
+ "missing_ciks": [],
+ "updated_utc": "2026-10-08T06:30:11+00:00",
+ "done_rows": 1000,
+ "total_rows": 1101,
+ "net": 1101,
+ "cache": 0,
+ "n404": 0,
+ "req_per_s": 3.4,
+ "complete": true,
+ "statuses": {
+  "ok": 1101
+ },
+ "sweep_complete": true,
+ "sweep_hits": 4705,
+ "sweep_years_done": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "sweep_date": "2026-10-08",
+ "sweep_docs_by_tier": {
+  "5": 624,
+  "7": 89
+ },
+ "sweep_requests": 86,
+ "data_end": "2026-10-08",
+ "tail_complete": true,
+ "tail_ciks": 36,
+ "tail_filings": 45,
+ "tail_by_mode": {
+  "i101": 30,
+  "pr": 15
+ },
+ "tail_requests": 36,
+ "classified": 6107,
+ "events": 229,
+ "labels": {
+  "i101|contract": 158,
+  "i101|excluded": 4795,
+  "i101|procurement": 68,
+  "i101|unclassified": 317,
+  "pr|contract": 77,
+  "pr|excluded": 176,
+  "pr|procurement": 4,
+  "pr|unclassified": 512
+ }
+}

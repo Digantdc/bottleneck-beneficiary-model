@@ -1,0 +1,1976 @@
+{
+ "population": "US panel growth-model dataset_deep_v4a (survivor-only, today's listings); floored = exp(log_dv)>=1e7 & price>=5",
+ "window": "formation months 2016-01..2025-09 (12m fwd_ret matured)",
+ "market_floored_names_per_month_median": 1447,
+ "membership_rebuild": {
+  "file_member_months": 20850,
+  "rebuild_from_spells": 20850,
+  "rebuild_from_quarterly_flags": 20850,
+  "file_minus_spells": 0,
+  "spells_minus_file": 0,
+  "file_minus_flags": 0,
+  "flags_minus_file": 0
+ },
+ "claim_replication": {
+  "label": "active core AI universe (floored members) EW minus floored market EW",
+  "n_months": 117,
+  "first": "2016-01",
+  "last": "2025-09",
+  "pooled_pp": 11.0,
+  "ci_iid300_pp": [
+   7.93,
+   14.22
+  ],
+  "ci_iid10k_pp": [
+   7.89,
+   14.62
+  ],
+  "ci_block12_pp": [
+   3.69,
+   20.91
+  ],
+  "nw_t_lag12": 2.37,
+  "by_year_pp": {
+   "2016": 8.8,
+   "2017": -1.2,
+   "2018": 2.3,
+   "2019": 11.1,
+   "2020": 9.4,
+   "2021": -3.4,
+   "2022": 6.0,
+   "2023": 11.8,
+   "2024": 17.8,
+   "2025": 59.8
+  },
+  "years_positive": 8,
+  "n_years": 10,
+  "median_year_pp": 9.1,
+  "members_floored_per_month_median_by_year": {
+   "2016": 35,
+   "2017": 49,
+   "2018": 57,
+   "2019": 57,
+   "2020": 70,
+   "2021": 95,
+   "2022": 105,
+   "2023": 103,
+   "2024": 155,
+   "2025": 196
+  },
+  "annual_nonoverlap": {
+   "per_offset": [
+    {
+     "month": 1,
+     "n_years": 10,
+     "mean_pp": 9.08,
+     "t": 2.22,
+     "share_pos": 0.8
+    },
+    {
+     "month": 2,
+     "n_years": 10,
+     "mean_pp": 8.82,
+     "t": 1.83,
+     "share_pos": 0.7
+    },
+    {
+     "month": 3,
+     "n_years": 10,
+     "mean_pp": 10.34,
+     "t": 1.79,
+     "share_pos": 0.6
+    },
+    {
+     "month": 4,
+     "n_years": 10,
+     "mean_pp": 14.7,
+     "t": 1.58,
+     "share_pos": 0.7
+    },
+    {
+     "month": 5,
+     "n_years": 10,
+     "mean_pp": 15.78,
+     "t": 1.42,
+     "share_pos": 0.8
+    },
+    {
+     "month": 6,
+     "n_years": 10,
+     "mean_pp": 14.01,
+     "t": 1.99,
+     "share_pos": 0.8
+    },
+    {
+     "month": 7,
+     "n_years": 10,
+     "mean_pp": 11.52,
+     "t": 2.57,
+     "share_pos": 0.9
+    },
+    {
+     "month": 8,
+     "n_years": 10,
+     "mean_pp": 10.01,
+     "t": 2.55,
+     "share_pos": 0.8
+    },
+    {
+     "month": 9,
+     "n_years": 10,
+     "mean_pp": 12.0,
+     "t": 2.43,
+     "share_pos": 0.9
+    },
+    {
+     "month": 10,
+     "n_years": 9,
+     "mean_pp": 9.77,
+     "t": 1.87,
+     "share_pos": 0.78
+    },
+    {
+     "month": 11,
+     "n_years": 9,
+     "mean_pp": 7.61,
+     "t": 1.94,
+     "share_pos": 0.78
+    },
+    {
+     "month": 12,
+     "n_years": 9,
+     "mean_pp": 7.62,
+     "t": 1.91,
+     "share_pos": 0.78
+    }
+   ],
+   "t_min": 1.42,
+   "t_median": 1.9249999999999998,
+   "t_max": 2.57,
+   "mean_pp_min": 7.61,
+   "mean_pp_max": 15.78
+  }
+ },
+ "claim_variant_unfloored_members": {
+  "label": "all members (incl. below floor) EW minus floored market EW",
+  "n_months": 117,
+  "first": "2016-01",
+  "last": "2025-09",
+  "pooled_pp": 15.8,
+  "ci_iid300_pp": [
+   12.65,
+   19.3
+  ],
+  "ci_iid10k_pp": [
+   12.37,
+   19.6
+  ],
+  "ci_block12_pp": [
+   7.2,
+   26.44
+  ],
+  "nw_t_lag12": 3.14,
+  "by_year_pp": {
+   "2016": 19.9,
+   "2017": -3.7,
+   "2018": 5.4,
+   "2019": 13.9,
+   "2020": 19.2,
+   "2021": -2.1,
+   "2022": 8.9,
+   "2023": 16.9,
+   "2024": 29.5,
+   "2025": 61.5
+  },
+  "years_positive": 8,
+  "n_years": 10,
+  "median_year_pp": 15.4
+ },
+ "claim_variant_vs_nonmembers": {
+  "label": "floored members EW minus floored NON-members EW",
+  "n_months": 117,
+  "first": "2016-01",
+  "last": "2025-09",
+  "pooled_pp": 11.95,
+  "ci_iid300_pp": [
+   8.53,
+   15.52
+  ],
+  "ci_iid10k_pp": [
+   8.51,
+   15.93
+  ],
+  "ci_block12_pp": [
+   3.92,
+   22.91
+  ],
+  "nw_t_lag12": 2.32,
+  "by_year_pp": {
+   "2016": 9.1,
+   "2017": -1.3,
+   "2018": 2.4,
+   "2019": 11.6,
+   "2020": 9.9,
+   "2021": -3.6,
+   "2022": 6.4,
+   "2023": 12.6,
+   "2024": 19.5,
+   "2025": 66.7
+  },
+  "years_positive": 8,
+  "n_years": 10,
+  "median_year_pp": 9.5
+ },
+ "a_cap_weighted": {
+  "w_trusted": {
+   "label": "CW universe minus CW market, trusted caps (confidence high|medium, not foreign_form)",
+   "n_months": 117,
+   "first": "2016-01",
+   "last": "2025-09",
+   "pooled_pp": 14.31,
+   "ci_iid300_pp": [
+    11.55,
+    17.78
+   ],
+   "ci_iid10k_pp": [
+    11.18,
+    17.63
+   ],
+   "ci_block12_pp": [
+    6.58,
+    23.25
+   ],
+   "nw_t_lag12": 3.27,
+   "by_year_pp": {
+    "2016": 4.5,
+    "2017": 9.8,
+    "2018": 1.8,
+    "2019": 28.7,
+    "2020": 11.2,
+    "2021": -6.3,
+    "2022": 19.5,
+    "2023": 45.5,
+    "2024": 10.1,
+    "2025": 19.5
+   },
+   "years_positive": 9,
+   "n_years": 10,
+   "median_year_pp": 10.7,
+   "cap_coverage_floored_rows": 0.774,
+   "universe_top5_weight_share_median": 0.711,
+   "top_contributors_pp_per_month_avg": {
+    "NVDA": 7.89,
+    "AAPL": 6.88,
+    "AMZN": 4.45,
+    "AVGO": 2.19,
+    "AMD": 0.84,
+    "MU": 0.76
+   },
+   "cw_universe_minus_ew_market_pp": 15.87,
+   "cw_market_minus_ew_market_pp": 1.57,
+   "ex_NVDA_pooled_pp": 8.7,
+   "ex_NVDA_ci_block12_pp": [
+    2.97,
+    14.76
+   ],
+   "ex2025": {
+    "n_months": 108,
+    "pooled_pp": 13.87,
+    "ci_block12_pp": [
+     5.55,
+     24.14
+    ]
+   },
+   "only_2016_2022": {
+    "n_months": 84,
+    "pooled_pp": 9.89,
+    "ci_block12_pp": [
+     2.74,
+     17.17
+    ]
+   }
+  },
+  "w_all": {
+   "label": "CW universe minus CW market, all positive caps",
+   "n_months": 117,
+   "first": "2016-01",
+   "last": "2025-09",
+   "pooled_pp": 17.55,
+   "ci_iid300_pp": [
+    13.48,
+    22.14
+   ],
+   "ci_iid10k_pp": [
+    13.45,
+    22.42
+   ],
+   "ci_block12_pp": [
+    9.53,
+    26.91
+   ],
+   "nw_t_lag12": 3.77,
+   "by_year_pp": {
+    "2016": 4.0,
+    "2017": 8.7,
+    "2018": 5.0,
+    "2019": 32.8,
+    "2020": 54.7,
+    "2021": 1.0,
+    "2022": 7.2,
+    "2023": 29.7,
+    "2024": 12.1,
+    "2025": 21.2
+   },
+   "years_positive": 10,
+   "n_years": 10,
+   "median_year_pp": 10.4,
+   "cap_coverage_floored_rows": 0.929,
+   "universe_top5_weight_share_median": 0.704,
+   "top_contributors_pp_per_month_avg": {
+    "TSM": 7.67,
+    "BNTX": 6.28,
+    "AAPL": 5.31,
+    "NVDA": 3.87,
+    "AMZN": 3.03,
+    "AVGO": 1.15
+   },
+   "cw_universe_minus_ew_market_pp": 19.78,
+   "cw_market_minus_ew_market_pp": 2.23,
+   "ex_NVDA_pooled_pp": 15.22,
+   "ex_NVDA_ci_block12_pp": [
+    7.37,
+    24.67
+   ],
+   "ex2025": {
+    "n_months": 108,
+    "pooled_pp": 17.25,
+    "ci_block12_pp": [
+     8.23,
+     27.09
+    ]
+   },
+   "only_2016_2022": {
+    "n_months": 84,
+    "pooled_pp": 16.21,
+    "ci_block12_pp": [
+     5.15,
+     29.52
+    ]
+   }
+  }
+ },
+ "b_exclusions": {
+  "ex2025": {
+   "n_months": 108,
+   "pooled_pp": 6.94,
+   "ci_block12_pp": [
+    2.54,
+    11.51
+   ]
+  },
+  "ex2020": {
+   "n_months": 105,
+   "pooled_pp": 11.19,
+   "ci_block12_pp": [
+    2.95,
+    22.47
+   ]
+  },
+  "ex2020_2025": {
+   "n_months": 96,
+   "pooled_pp": 6.63,
+   "ci_block12_pp": [
+    1.96,
+    11.92
+   ]
+  },
+  "ex2024_2025": {
+   "n_months": 96,
+   "pooled_pp": 5.58,
+   "ci_block12_pp": [
+    1.58,
+    9.33
+   ]
+  },
+  "only_2016_2022": {
+   "n_months": 84,
+   "pooled_pp": 4.7,
+   "ci_block12_pp": [
+    0.6,
+    8.55
+   ]
+  },
+  "leave_one_year_out_pp": {
+   "2016": 11.26,
+   "2017": 12.4,
+   "2018": 12.0,
+   "2019": 11.0,
+   "2020": 11.19,
+   "2021": 12.65,
+   "2022": 11.58,
+   "2023": 10.91,
+   "2024": 10.23,
+   "2025": 6.94
+  },
+  "median_of_year_means_pp": 9.07,
+  "trimmed_year_mean_drop_best_and_worst_pp": 8.23
+ },
+ "c_placebo": {
+  "not_measurable": "'retail stores'+'e-commerce' and 'oil and gas'+'drilling' were never queried: data/edgar_fts_hits.parquet holds only the 25 queries of docs/THEME_UNIVERSE.md s2 (document ids, no text), so a new keyword set needs new EDGAR full-text requests (network) -> Not measurable offline. Substitutes below reuse the non-AI keyword sets already fetched with the same rule.",
+  "supply_constraints_2021": {
+   "all_months": {
+    "label": "supply_constraints_2021 universe EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 21.48,
+    "ci_iid300_pp": [
+     15.23,
+     28.38
+    ],
+    "ci_iid10k_pp": [
+     15.45,
+     28.27
+    ],
+    "ci_block12_pp": [
+     7.3,
+     41.05
+    ],
+    "nw_t_lag12": 2.43,
+    "by_year_pp": {
+     "2016": 33.7,
+     "2017": 15.6,
+     "2018": 7.9,
+     "2019": 88.7,
+     "2020": 41.9,
+     "2021": -2.3,
+     "2022": 4.1,
+     "2023": 1.8,
+     "2024": 2.3,
+     "2025": 20.9
+    },
+    "years_positive": 9,
+    "n_years": 10,
+    "median_year_pp": 11.7
+   },
+   "months_with_ge20_members": {
+    "label": "supply_constraints_2021, months with >= 20 floored members",
+    "n_months": 61,
+    "first": "2020-09",
+    "last": "2025-09",
+    "pooled_pp": 4.95,
+    "ci_iid300_pp": [
+     2.67,
+     7.5
+    ],
+    "ci_iid10k_pp": [
+     2.83,
+     7.31
+    ],
+    "ci_block12_pp": [
+     0.58,
+     11.09
+    ],
+    "nw_t_lag12": 1.84,
+    "by_year_pp": {
+     "2020": 10.8,
+     "2021": -2.3,
+     "2022": 4.1,
+     "2023": 1.8,
+     "2024": 2.3,
+     "2025": 20.9
+    },
+    "years_positive": 5,
+    "n_years": 6,
+    "median_year_pp": 3.2
+   },
+   "ex_ai_overlap": {
+    "label": "supply_constraints_2021 minus AI-core members, EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 19.1,
+    "ci_iid300_pp": [
+     12.46,
+     26.38
+    ],
+    "ci_iid10k_pp": [
+     12.99,
+     26.0
+    ],
+    "ci_block12_pp": [
+     4.09,
+     39.1
+    ],
+    "nw_t_lag12": 2.06,
+    "by_year_pp": {
+     "2016": 33.7,
+     "2017": 15.6,
+     "2018": 7.9,
+     "2019": 88.7,
+     "2020": 43.3,
+     "2021": -1.3,
+     "2022": 4.3,
+     "2023": 0.5,
+     "2024": -4.8,
+     "2025": -2.3
+    },
+    "years_positive": 7,
+    "n_years": 10,
+    "median_year_pp": 6.1
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "supply_constraints_2021 minus AI-core members, months with >= 20 floored members",
+    "n_months": 58,
+    "first": "2020-12",
+    "last": "2025-09",
+    "pooled_pp": -0.46,
+    "ci_iid300_pp": [
+     -1.54,
+     0.65
+    ],
+    "ci_iid10k_pp": [
+     -1.52,
+     0.58
+    ],
+    "ci_block12_pp": [
+     -2.8,
+     1.95
+    ],
+    "nw_t_lag12": -0.36,
+    "by_year_pp": {
+     "2020": 8.6,
+     "2021": -1.3,
+     "2022": 4.3,
+     "2023": 0.5,
+     "2024": -4.8,
+     "2025": -2.3
+    },
+    "years_positive": 3,
+    "n_years": 6,
+    "median_year_pp": -0.4
+   },
+   "ex2025_all_months_pp": 21.53,
+   "ai_overlap_share_of_member_months": 0.152,
+   "members_floored_median_by_year": {
+    "2016": 2,
+    "2017": 2,
+    "2018": 2,
+    "2019": 4,
+    "2020": 13,
+    "2021": 46,
+    "2022": 257,
+    "2023": 326,
+    "2024": 234,
+    "2025": 174
+   }
+  },
+  "semi_shortage_2021": {
+   "all_months": {
+    "label": "semi_shortage_2021 universe EW minus floored market",
+    "n_months": 55,
+    "first": "2021-03",
+    "last": "2025-09",
+    "pooled_pp": 5.33,
+    "ci_iid300_pp": [
+     0.44,
+     10.7
+    ],
+    "ci_iid10k_pp": [
+     0.36,
+     11.05
+    ],
+    "ci_block12_pp": [
+     -4.49,
+     17.34
+    ],
+    "nw_t_lag12": 0.85,
+    "by_year_pp": {
+     "2021": -8.8,
+     "2022": 1.4,
+     "2023": -9.0,
+     "2024": 25.7,
+     "2025": 18.2
+    },
+    "years_positive": 3,
+    "n_years": 5,
+    "median_year_pp": 1.4
+   },
+   "months_with_ge20_members": {
+    "label": "semi_shortage_2021, months with >= 20 floored members",
+    "n_months": 30,
+    "first": "2021-09",
+    "last": "2024-02",
+    "pooled_pp": -4.05,
+    "ci_iid300_pp": [
+     -6.47,
+     -1.94
+    ],
+    "ci_iid10k_pp": [
+     -6.43,
+     -1.86
+    ],
+    "ci_block12_pp": [
+     -9.08,
+     0.5
+    ],
+    "nw_t_lag12": -1.57,
+    "by_year_pp": {
+     "2021": -5.4,
+     "2022": 1.4,
+     "2023": -9.0,
+     "2024": -4.2
+    },
+    "years_positive": 1,
+    "n_years": 4,
+    "median_year_pp": -4.8
+   },
+   "ex_ai_overlap": {
+    "label": "semi_shortage_2021 minus AI-core members, EW minus floored market",
+    "n_months": 55,
+    "first": "2021-03",
+    "last": "2025-09",
+    "pooled_pp": -1.89,
+    "ci_iid300_pp": [
+     -4.42,
+     1.05
+    ],
+    "ci_iid10k_pp": [
+     -4.43,
+     0.85
+    ],
+    "ci_block12_pp": [
+     -6.49,
+     3.24
+    ],
+    "nw_t_lag12": -0.81,
+    "by_year_pp": {
+     "2021": -8.8,
+     "2022": 1.7,
+     "2023": -7.6,
+     "2024": 9.5,
+     "2025": -6.7
+    },
+    "years_positive": 2,
+    "n_years": 5,
+    "median_year_pp": -6.7
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "semi_shortage_2021 minus AI-core members, months with >= 20 floored members",
+    "n_months": 27,
+    "first": "2021-09",
+    "last": "2023-11",
+    "pooled_pp": -3.19,
+    "ci_iid300_pp": [
+     -5.78,
+     -0.76
+    ],
+    "ci_iid10k_pp": [
+     -5.68,
+     -0.98
+    ],
+    "ci_block12_pp": [
+     -7.74,
+     1.14
+    ],
+    "nw_t_lag12": -1.28,
+    "by_year_pp": {
+     "2021": -5.3,
+     "2022": 1.7,
+     "2023": -7.8
+    },
+    "years_positive": 1,
+    "n_years": 3,
+    "median_year_pp": -5.3
+   },
+   "ex2025_all_months_pp": 2.81,
+   "ai_overlap_share_of_member_months": 0.145,
+   "members_floored_median_by_year": {
+    "2021": 17,
+    "2022": 78,
+    "2023": 45,
+    "2024": 16,
+    "2025": 14
+   }
+  },
+  "5g_2019": {
+   "all_months": {
+    "label": "5g_2019 universe EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 4.06,
+    "ci_iid300_pp": [
+     0.75,
+     7.31
+    ],
+    "ci_iid10k_pp": [
+     0.79,
+     7.75
+    ],
+    "ci_block12_pp": [
+     -3.37,
+     14.4
+    ],
+    "nw_t_lag12": 0.82,
+    "by_year_pp": {
+     "2016": -8.7,
+     "2017": -14.3,
+     "2018": -1.3,
+     "2019": 12.5,
+     "2020": 0.7,
+     "2021": -1.9,
+     "2022": 0.1,
+     "2023": -0.9,
+     "2024": 8.4,
+     "2025": 60.0
+    },
+    "years_positive": 5,
+    "n_years": 10,
+    "median_year_pp": -0.4
+   },
+   "months_with_ge20_members": {
+    "label": "5g_2019, months with >= 20 floored members",
+    "n_months": 103,
+    "first": "2017-03",
+    "last": "2025-09",
+    "pooled_pp": 5.88,
+    "ci_iid300_pp": [
+     2.16,
+     10.04
+    ],
+    "ci_iid10k_pp": [
+     2.25,
+     9.87
+    ],
+    "ci_block12_pp": [
+     -1.42,
+     16.42
+    ],
+    "nw_t_lag12": 1.11,
+    "by_year_pp": {
+     "2017": -14.6,
+     "2018": -1.3,
+     "2019": 12.5,
+     "2020": 0.7,
+     "2021": -1.9,
+     "2022": 0.1,
+     "2023": -0.9,
+     "2024": 8.4,
+     "2025": 60.0
+    },
+    "years_positive": 5,
+    "n_years": 9,
+    "median_year_pp": 0.1
+   },
+   "ex_ai_overlap": {
+    "label": "5g_2019 minus AI-core members, EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": -0.27,
+    "ci_iid300_pp": [
+     -2.27,
+     1.58
+    ],
+    "ci_iid10k_pp": [
+     -2.24,
+     1.81
+    ],
+    "ci_block12_pp": [
+     -5.32,
+     5.54
+    ],
+    "nw_t_lag12": -0.1,
+    "by_year_pp": {
+     "2016": -0.3,
+     "2017": -15.0,
+     "2018": 0.2,
+     "2019": 10.5,
+     "2020": -5.1,
+     "2021": -1.5,
+     "2022": -4.7,
+     "2023": -7.5,
+     "2024": 4.2,
+     "2025": 22.3
+    },
+    "years_positive": 4,
+    "n_years": 10,
+    "median_year_pp": -0.9
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "5g_2019 minus AI-core members, months with >= 20 floored members",
+    "n_months": 100,
+    "first": "2017-06",
+    "last": "2025-09",
+    "pooled_pp": 0.58,
+    "ci_iid300_pp": [
+     -1.68,
+     2.85
+    ],
+    "ci_iid10k_pp": [
+     -1.55,
+     2.82
+    ],
+    "ci_block12_pp": [
+     -4.02,
+     5.72
+    ],
+    "nw_t_lag12": 0.2,
+    "by_year_pp": {
+     "2017": -13.6,
+     "2018": 0.2,
+     "2019": 10.5,
+     "2020": -5.1,
+     "2021": -1.5,
+     "2022": -4.7,
+     "2023": -7.5,
+     "2024": 4.2,
+     "2025": 22.3
+    },
+    "years_positive": 4,
+    "n_years": 9,
+    "median_year_pp": -1.5
+   },
+   "ex2025_all_months_pp": -0.6,
+   "ai_overlap_share_of_member_months": 0.313,
+   "members_floored_median_by_year": {
+    "2016": 10,
+    "2017": 28,
+    "2018": 38,
+    "2019": 56,
+    "2020": 86,
+    "2021": 114,
+    "2022": 134,
+    "2023": 116,
+    "2024": 103,
+    "2025": 90
+   }
+  },
+  "ev_2019": {
+   "all_months": {
+    "label": "ev_2019 universe EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 1.44,
+    "ci_iid300_pp": [
+     -0.68,
+     3.34
+    ],
+    "ci_iid10k_pp": [
+     -0.45,
+     3.39
+    ],
+    "ci_block12_pp": [
+     -3.55,
+     6.71
+    ],
+    "nw_t_lag12": 0.54,
+    "by_year_pp": {
+     "2016": 6.5,
+     "2017": -3.1,
+     "2018": -4.6,
+     "2019": 6.1,
+     "2020": 1.4,
+     "2021": 4.6,
+     "2022": -1.5,
+     "2023": -14.0,
+     "2024": 1.2,
+     "2025": 23.3
+    },
+    "years_positive": 6,
+    "n_years": 10,
+    "median_year_pp": 1.3
+   },
+   "months_with_ge20_members": {
+    "label": "ev_2019, months with >= 20 floored members",
+    "n_months": 116,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 1.46,
+    "ci_iid300_pp": [
+     -0.53,
+     3.76
+    ],
+    "ci_iid10k_pp": [
+     -0.45,
+     3.45
+    ],
+    "ci_block12_pp": [
+     -3.65,
+     6.81
+    ],
+    "nw_t_lag12": 0.55,
+    "by_year_pp": {
+     "2016": 7.2,
+     "2017": -3.1,
+     "2018": -4.6,
+     "2019": 6.1,
+     "2020": 1.4,
+     "2021": 4.6,
+     "2022": -1.5,
+     "2023": -14.0,
+     "2024": 1.2,
+     "2025": 23.3
+    },
+    "years_positive": 6,
+    "n_years": 10,
+    "median_year_pp": 1.3
+   },
+   "ex_ai_overlap": {
+    "label": "ev_2019 minus AI-core members, EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 0.53,
+    "ci_iid300_pp": [
+     -1.19,
+     2.35
+    ],
+    "ci_iid10k_pp": [
+     -1.16,
+     2.21
+    ],
+    "ci_block12_pp": [
+     -4.17,
+     4.85
+    ],
+    "nw_t_lag12": 0.23,
+    "by_year_pp": {
+     "2016": 7.6,
+     "2017": -1.5,
+     "2018": -5.9,
+     "2019": 7.7,
+     "2020": 2.2,
+     "2021": 5.8,
+     "2022": -0.9,
+     "2023": -15.0,
+     "2024": -2.0,
+     "2025": 9.6
+    },
+    "years_positive": 5,
+    "n_years": 10,
+    "median_year_pp": 0.7
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "ev_2019 minus AI-core members, months with >= 20 floored members",
+    "n_months": 112,
+    "first": "2016-06",
+    "last": "2025-09",
+    "pooled_pp": 0.55,
+    "ci_iid300_pp": [
+     -1.16,
+     2.32
+    ],
+    "ci_iid10k_pp": [
+     -1.2,
+     2.3
+    ],
+    "ci_block12_pp": [
+     -4.33,
+     5.11
+    ],
+    "nw_t_lag12": 0.23,
+    "by_year_pp": {
+     "2016": 13.0,
+     "2017": -1.5,
+     "2018": -5.9,
+     "2019": 7.7,
+     "2020": 2.2,
+     "2021": 5.8,
+     "2022": -0.9,
+     "2023": -15.0,
+     "2024": -2.0,
+     "2025": 9.6
+    },
+    "years_positive": 5,
+    "n_years": 10,
+    "median_year_pp": 0.7
+   },
+   "ex2025_all_months_pp": -0.38,
+   "ai_overlap_share_of_member_months": 0.167,
+   "members_floored_median_by_year": {
+    "2016": 21,
+    "2017": 33,
+    "2018": 56,
+    "2019": 60,
+    "2020": 78,
+    "2021": 127,
+    "2022": 163,
+    "2023": 188,
+    "2024": 199,
+    "2025": 199
+   }
+  },
+  "solar_2019": {
+   "all_months": {
+    "label": "solar_2019 universe EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 1.68,
+    "ci_iid300_pp": [
+     0.04,
+     3.23
+    ],
+    "ci_iid10k_pp": [
+     0.18,
+     3.23
+    ],
+    "ci_block12_pp": [
+     -2.07,
+     6.05
+    ],
+    "nw_t_lag12": 0.79,
+    "by_year_pp": {
+     "2016": 0.3,
+     "2017": -6.7,
+     "2018": 1.1,
+     "2019": 3.9,
+     "2020": 1.1,
+     "2021": 8.4,
+     "2022": -5.5,
+     "2023": -5.8,
+     "2024": 5.3,
+     "2025": 19.0
+    },
+    "years_positive": 7,
+    "n_years": 10,
+    "median_year_pp": 1.1
+   },
+   "months_with_ge20_members": {
+    "label": "solar_2019, months with >= 20 floored members",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 1.68,
+    "ci_iid300_pp": [
+     0.04,
+     3.23
+    ],
+    "ci_iid10k_pp": [
+     0.18,
+     3.23
+    ],
+    "ci_block12_pp": [
+     -2.07,
+     6.05
+    ],
+    "nw_t_lag12": 0.79,
+    "by_year_pp": {
+     "2016": 0.3,
+     "2017": -6.7,
+     "2018": 1.1,
+     "2019": 3.9,
+     "2020": 1.1,
+     "2021": 8.4,
+     "2022": -5.5,
+     "2023": -5.8,
+     "2024": 5.3,
+     "2025": 19.0
+    },
+    "years_positive": 7,
+    "n_years": 10,
+    "median_year_pp": 1.1
+   },
+   "ex_ai_overlap": {
+    "label": "solar_2019 minus AI-core members, EW minus floored market",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 0.23,
+    "ci_iid300_pp": [
+     -1.08,
+     1.45
+    ],
+    "ci_iid10k_pp": [
+     -1.01,
+     1.49
+    ],
+    "ci_block12_pp": [
+     -2.8,
+     3.29
+    ],
+    "nw_t_lag12": 0.15,
+    "by_year_pp": {
+     "2016": -0.4,
+     "2017": -7.0,
+     "2018": 0.5,
+     "2019": 3.4,
+     "2020": -0.8,
+     "2021": 10.7,
+     "2022": -5.2,
+     "2023": -5.6,
+     "2024": 0.7,
+     "2025": 7.9
+    },
+    "years_positive": 5,
+    "n_years": 10,
+    "median_year_pp": 0.0
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "solar_2019 minus AI-core members, months with >= 20 floored members",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 0.23,
+    "ci_iid300_pp": [
+     -1.08,
+     1.45
+    ],
+    "ci_iid10k_pp": [
+     -1.01,
+     1.49
+    ],
+    "ci_block12_pp": [
+     -2.8,
+     3.29
+    ],
+    "nw_t_lag12": 0.15,
+    "by_year_pp": {
+     "2016": -0.4,
+     "2017": -7.0,
+     "2018": 0.5,
+     "2019": 3.4,
+     "2020": -0.8,
+     "2021": 10.7,
+     "2022": -5.2,
+     "2023": -5.6,
+     "2024": 0.7,
+     "2025": 7.9
+    },
+    "years_positive": 5,
+    "n_years": 10,
+    "median_year_pp": 0.0
+   },
+   "ex2025_all_months_pp": 0.23,
+   "ai_overlap_share_of_member_months": 0.155,
+   "members_floored_median_by_year": {
+    "2016": 99,
+    "2017": 119,
+    "2018": 129,
+    "2019": 137,
+    "2020": 161,
+    "2021": 198,
+    "2022": 223,
+    "2023": 255,
+    "2024": 257,
+    "2025": 276
+   }
+  },
+  "crypto_mining_2017": {
+   "all_months": {
+    "label": "crypto_mining_2017 universe EW minus floored market",
+    "n_months": 96,
+    "first": "2017-10",
+    "last": "2025-09",
+    "pooled_pp": 39.51,
+    "ci_iid300_pp": [
+     29.67,
+     50.01
+    ],
+    "ci_iid10k_pp": [
+     29.25,
+     50.31
+    ],
+    "ci_block12_pp": [
+     15.31,
+     62.97
+    ],
+    "nw_t_lag12": 3.2,
+    "by_year_pp": {
+     "2017": 24.4,
+     "2018": 25.4,
+     "2019": 98.6,
+     "2020": 33.2,
+     "2021": -31.5,
+     "2022": 26.6,
+     "2023": 85.4,
+     "2024": 55.6,
+     "2025": 22.3
+    },
+    "years_positive": 8,
+    "n_years": 9,
+    "median_year_pp": 26.6
+   },
+   "months_with_ge20_members": {
+    "label": "crypto_mining_2017, months with >= 20 floored members",
+    "n_months": 0,
+    "pooled_pp": null,
+    "note": "fewer than 12 months - not summarised",
+    "ci_block12_pp": [
+     null,
+     null
+    ],
+    "ci_iid300_pp": [
+     null,
+     null
+    ],
+    "by_year_pp": {}
+   },
+   "ex_ai_overlap": {
+    "label": "crypto_mining_2017 minus AI-core members, EW minus floored market",
+    "n_months": 65,
+    "first": "2018-03",
+    "last": "2025-09",
+    "pooled_pp": 35.15,
+    "ci_iid300_pp": [
+     15.26,
+     54.09
+    ],
+    "ci_iid10k_pp": [
+     16.12,
+     56.3
+    ],
+    "ci_block12_pp": [
+     -8.16,
+     82.94
+    ],
+    "nw_t_lag12": 1.51,
+    "by_year_pp": {
+     "2018": -51.3,
+     "2020": 9.6,
+     "2021": -17.8,
+     "2022": 14.3,
+     "2023": 104.3,
+     "2024": 118.3,
+     "2025": -40.1
+    },
+    "years_positive": 4,
+    "n_years": 7,
+    "median_year_pp": 9.6
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "crypto_mining_2017 minus AI-core members, months with >= 20 floored members",
+    "n_months": 0,
+    "pooled_pp": null,
+    "note": "fewer than 12 months - not summarised",
+    "ci_block12_pp": [
+     null,
+     null
+    ],
+    "ci_iid300_pp": [
+     null,
+     null
+    ],
+    "by_year_pp": {}
+   },
+   "ex2025_all_months_pp": 41.29,
+   "ai_overlap_share_of_member_months": 0.706,
+   "members_floored_median_by_year": {
+    "2017": 1,
+    "2018": 3,
+    "2019": 2,
+    "2020": 3,
+    "2021": 7,
+    "2022": 10,
+    "2023": 9,
+    "2024": 12,
+    "2025": 16
+   }
+  },
+  "memory_pricing_2017": {
+   "all_months": {
+    "label": "memory_pricing_2017 universe EW minus floored market",
+    "n_months": 86,
+    "first": "2016-01",
+    "last": "2024-08",
+    "pooled_pp": 7.7,
+    "ci_iid300_pp": [
+     -0.13,
+     16.79
+    ],
+    "ci_iid10k_pp": [
+     -0.13,
+     16.23
+    ],
+    "ci_block12_pp": [
+     -7.64,
+     24.26
+    ],
+    "nw_t_lag12": 0.93,
+    "by_year_pp": {
+     "2016": 123.6,
+     "2017": -24.3,
+     "2018": -20.1,
+     "2019": 25.2,
+     "2020": -15.1,
+     "2021": -16.7,
+     "2022": 6.3,
+     "2023": 29.6,
+     "2024": -5.3
+    },
+    "years_positive": 4,
+    "n_years": 9,
+    "median_year_pp": -5.3
+   },
+   "months_with_ge20_members": {
+    "label": "memory_pricing_2017, months with >= 20 floored members",
+    "n_months": 0,
+    "pooled_pp": null,
+    "note": "fewer than 12 months - not summarised",
+    "ci_block12_pp": [
+     null,
+     null
+    ],
+    "ci_iid300_pp": [
+     null,
+     null
+    ],
+    "by_year_pp": {}
+   },
+   "ex_ai_overlap": {
+    "label": "memory_pricing_2017 minus AI-core members, EW minus floored market",
+    "n_months": 0,
+    "pooled_pp": null,
+    "note": "fewer than 12 months - not summarised",
+    "ci_block12_pp": [
+     null,
+     null
+    ],
+    "ci_iid300_pp": [
+     null,
+     null
+    ],
+    "by_year_pp": {}
+   },
+   "ex_ai_overlap_ge20": {
+    "label": "memory_pricing_2017 minus AI-core members, months with >= 20 floored members",
+    "n_months": 0,
+    "pooled_pp": null,
+    "note": "fewer than 12 months - not summarised",
+    "ci_block12_pp": [
+     null,
+     null
+    ],
+    "ci_iid300_pp": [
+     null,
+     null
+    ],
+    "by_year_pp": {}
+   },
+   "ex2025_all_months_pp": 7.7,
+   "ai_overlap_share_of_member_months": 1.0,
+   "members_floored_median_by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 4,
+    "2019": 2,
+    "2020": 2,
+    "2021": 2,
+    "2022": 1,
+    "2023": 2,
+    "2024": 1
+   }
+  },
+  "sector_matched_null": {
+   "label": "active core AI members minus same-GICS-sector floored EW (sector tilt removed)",
+   "n_months": 117,
+   "first": "2016-01",
+   "last": "2025-09",
+   "pooled_pp": 6.8,
+   "ci_iid300_pp": [
+    4.17,
+    9.57
+   ],
+   "ci_iid10k_pp": [
+    4.05,
+    9.96
+   ],
+   "ci_block12_pp": [
+    0.29,
+    15.7
+   ],
+   "nw_t_lag12": 1.62,
+   "by_year_pp": {
+    "2016": 1.6,
+    "2017": -4.3,
+    "2018": -4.4,
+    "2019": 1.0,
+    "2020": 6.6,
+    "2021": 0.8,
+    "2022": 3.3,
+    "2023": 10.3,
+    "2024": 12.3,
+    "2025": 52.2
+   },
+   "years_positive": 8,
+   "n_years": 10,
+   "median_year_pp": 2.5,
+   "ex2025": {
+    "n_months": 108,
+    "pooled_pp": 3.02,
+    "ci_block12_pp": [
+     -0.54,
+     6.97
+    ]
+   },
+   "only_2016_2022": {
+    "n_months": 84,
+    "pooled_pp": 0.65,
+    "ci_block12_pp": [
+     -2.18,
+     3.62
+    ]
+   },
+   "member_sector_mix_pct": {
+    "Information Technology": 56.9,
+    "Industrials": 11.0,
+    "Utilities": 10.3,
+    "Financials": 5.1,
+    "Consumer Discretionary": 4.3,
+    "Real Estate": 3.3
+   },
+   "market_sector_mix_pct": {
+    "Information Technology": 15.4,
+    "Industrials": 12.7,
+    "Utilities": 3.6,
+    "Financials": 14.9,
+    "Consumer Discretionary": 13.5,
+    "Real Estate": 6.8
+   },
+   "contribution_by_sector_pp": {
+    "Information Technology": 9.65,
+    "Industrials": 1.98,
+    "Financials": 0.24,
+    "Materials": 0.13,
+    "Health Care": 0.01,
+    "Energy": 0.0,
+    "Consumer Staples": -0.0,
+    "Real Estate": -0.03,
+    "Utilities": -0.22,
+    "Consumer Discretionary": -0.29,
+    "Communication Services": -0.47
+   }
+  },
+  "it_members_vs_it_sector": {
+   "label": "IT-sector members minus floored IT EW",
+   "n_months": 117,
+   "first": "2016-01",
+   "last": "2025-09",
+   "pooled_pp": 9.87,
+   "ci_iid300_pp": [
+    5.82,
+    14.2
+   ],
+   "ci_iid10k_pp": [
+    5.62,
+    14.62
+   ],
+   "ci_block12_pp": [
+    -0.3,
+    23.66
+   ],
+   "nw_t_lag12": 1.56,
+   "by_year_pp": {
+    "2016": 8.6,
+    "2017": -4.3,
+    "2018": -11.1,
+    "2019": -2.7,
+    "2020": 3.7,
+    "2021": 7.3,
+    "2022": 6.0,
+    "2023": 15.7,
+    "2024": 11.4,
+    "2025": 82.2
+   },
+   "years_positive": 7,
+   "n_years": 10,
+   "median_year_pp": 6.6
+  }
+ },
+ "d_earlier_cycles": {
+  "5g_2019": {
+   "own_window": "2019-01..2021-12",
+   "own": {
+    "label": "5g_2019 own window",
+    "n_months": 36,
+    "first": "2019-01",
+    "last": "2021-12",
+    "pooled_pp": 3.79,
+    "ci_iid300_pp": [
+     1.36,
+     6.68
+    ],
+    "ci_iid10k_pp": [
+     1.09,
+     6.63
+    ],
+    "ci_block12_pp": [
+     -1.15,
+     10.25
+    ],
+    "nw_t_lag12": 1.14,
+    "by_year_pp": {
+     "2019": 12.5,
+     "2020": 0.7,
+     "2021": -1.9
+    },
+    "years_positive": 2,
+    "n_years": 3,
+    "median_year_pp": 0.7
+   },
+   "own_ex_ai_overlap": {
+    "label": "5g_2019 own window, AI-core members removed",
+    "n_months": 36,
+    "first": "2019-01",
+    "last": "2021-12",
+    "pooled_pp": 1.28,
+    "ci_iid300_pp": [
+     -1.12,
+     4.2
+    ],
+    "ci_iid10k_pp": [
+     -1.45,
+     4.13
+    ],
+    "ci_block12_pp": [
+     -4.96,
+     8.18
+    ],
+    "nw_t_lag12": 0.37,
+    "by_year_pp": {
+     "2019": 10.5,
+     "2020": -5.1,
+     "2021": -1.5
+    },
+    "years_positive": 1,
+    "n_years": 3,
+    "median_year_pp": -1.5
+   },
+   "full_2016_2025": {
+    "label": "5g_2019 2016-01..2025-09",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 4.06,
+    "ci_iid300_pp": [
+     0.75,
+     7.31
+    ],
+    "ci_iid10k_pp": [
+     0.79,
+     7.75
+    ],
+    "ci_block12_pp": [
+     -3.37,
+     14.4
+    ],
+    "nw_t_lag12": 0.82,
+    "by_year_pp": {
+     "2016": -8.7,
+     "2017": -14.3,
+     "2018": -1.3,
+     "2019": 12.5,
+     "2020": 0.7,
+     "2021": -1.9,
+     "2022": 0.1,
+     "2023": -0.9,
+     "2024": 8.4,
+     "2025": 60.0
+    },
+    "years_positive": 5,
+    "n_years": 10,
+    "median_year_pp": -0.4
+   },
+   "members_floored_per_month_median_own": 86,
+   "after_window_pp": 14.02,
+   "before_window_pp": -8.12
+  },
+  "ev_2019": {
+   "own_window": "2019-01..2021-12",
+   "own": {
+    "label": "ev_2019 own window",
+    "n_months": 36,
+    "first": "2019-01",
+    "last": "2021-12",
+    "pooled_pp": 4.02,
+    "ci_iid300_pp": [
+     2.7,
+     5.78
+    ],
+    "ci_iid10k_pp": [
+     2.5,
+     5.59
+    ],
+    "ci_block12_pp": [
+     1.89,
+     6.36
+    ],
+    "nw_t_lag12": 3.65,
+    "by_year_pp": {
+     "2019": 6.1,
+     "2020": 1.4,
+     "2021": 4.6
+    },
+    "years_positive": 3,
+    "n_years": 3,
+    "median_year_pp": 4.6
+   },
+   "own_ex_ai_overlap": {
+    "label": "ev_2019 own window, AI-core members removed",
+    "n_months": 36,
+    "first": "2019-01",
+    "last": "2021-12",
+    "pooled_pp": 5.22,
+    "ci_iid300_pp": [
+     3.77,
+     7.29
+    ],
+    "ci_iid10k_pp": [
+     3.45,
+     7.07
+    ],
+    "ci_block12_pp": [
+     2.64,
+     8.14
+    ],
+    "nw_t_lag12": 3.77,
+    "by_year_pp": {
+     "2019": 7.7,
+     "2020": 2.2,
+     "2021": 5.8
+    },
+    "years_positive": 3,
+    "n_years": 3,
+    "median_year_pp": 5.8
+   },
+   "full_2016_2025": {
+    "label": "ev_2019 2016-01..2025-09",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 1.44,
+    "ci_iid300_pp": [
+     -0.68,
+     3.34
+    ],
+    "ci_iid10k_pp": [
+     -0.45,
+     3.39
+    ],
+    "ci_block12_pp": [
+     -3.55,
+     6.71
+    ],
+    "nw_t_lag12": 0.54,
+    "by_year_pp": {
+     "2016": 6.5,
+     "2017": -3.1,
+     "2018": -4.6,
+     "2019": 6.1,
+     "2020": 1.4,
+     "2021": 4.6,
+     "2022": -1.5,
+     "2023": -14.0,
+     "2024": 1.2,
+     "2025": 23.3
+    },
+    "years_positive": 6,
+    "n_years": 10,
+    "median_year_pp": 1.3
+   },
+   "members_floored_per_month_median_own": 78,
+   "after_window_pp": 0.85,
+   "before_window_pp": -0.41
+  },
+  "solar_2019": {
+   "own_window": "2019-01..2021-12",
+   "own": {
+    "label": "solar_2019 own window",
+    "n_months": 36,
+    "first": "2019-01",
+    "last": "2021-12",
+    "pooled_pp": 4.46,
+    "ci_iid300_pp": [
+     2.99,
+     5.95
+    ],
+    "ci_iid10k_pp": [
+     2.96,
+     6.01
+    ],
+    "ci_block12_pp": [
+     1.83,
+     7.05
+    ],
+    "nw_t_lag12": 3.23,
+    "by_year_pp": {
+     "2019": 3.9,
+     "2020": 1.1,
+     "2021": 8.4
+    },
+    "years_positive": 3,
+    "n_years": 3,
+    "median_year_pp": 3.9
+   },
+   "own_ex_ai_overlap": {
+    "label": "solar_2019 own window, AI-core members removed",
+    "n_months": 36,
+    "first": "2019-01",
+    "last": "2021-12",
+    "pooled_pp": 4.44,
+    "ci_iid300_pp": [
+     2.35,
+     6.56
+    ],
+    "ci_iid10k_pp": [
+     2.46,
+     6.44
+    ],
+    "ci_block12_pp": [
+     0.68,
+     8.5
+    ],
+    "nw_t_lag12": 2.06,
+    "by_year_pp": {
+     "2019": 3.4,
+     "2020": -0.8,
+     "2021": 10.7
+    },
+    "years_positive": 2,
+    "n_years": 3,
+    "median_year_pp": 3.4
+   },
+   "full_2016_2025": {
+    "label": "solar_2019 2016-01..2025-09",
+    "n_months": 117,
+    "first": "2016-01",
+    "last": "2025-09",
+    "pooled_pp": 1.68,
+    "ci_iid300_pp": [
+     0.04,
+     3.23
+    ],
+    "ci_iid10k_pp": [
+     0.18,
+     3.23
+    ],
+    "ci_block12_pp": [
+     -2.07,
+     6.05
+    ],
+    "nw_t_lag12": 0.79,
+    "by_year_pp": {
+     "2016": 0.3,
+     "2017": -6.7,
+     "2018": 1.1,
+     "2019": 3.9,
+     "2020": 1.1,
+     "2021": 8.4,
+     "2022": -5.5,
+     "2023": -5.8,
+     "2024": 5.3,
+     "2025": 19.0
+    },
+    "years_positive": 7,
+    "n_years": 10,
+    "median_year_pp": 1.1
+   },
+   "members_floored_per_month_median_own": 161,
+   "after_window_pp": 2.21,
+   "before_window_pp": -1.77
+  },
+  "semi_shortage_2021": {
+   "own_window": "2021-01..2022-12",
+   "own": {
+    "label": "semi_shortage_2021 own window",
+    "n_months": 22,
+    "first": "2021-03",
+    "last": "2022-12",
+    "pooled_pp": -3.23,
+    "ci_iid300_pp": [
+     -5.44,
+     -0.94
+    ],
+    "ci_iid10k_pp": [
+     -5.72,
+     -0.85
+    ],
+    "ci_block12_pp": [
+     -7.32,
+     0.76
+    ],
+    "nw_t_lag12": -1.17,
+    "by_year_pp": {
+     "2021": -8.8,
+     "2022": 1.4
+    },
+    "years_positive": 1,
+    "n_years": 2,
+    "median_year_pp": -3.7
+   },
+   "own_ex_ai_overlap": {
+    "label": "semi_shortage_2021 own window, AI-core members removed",
+    "n_months": 22,
+    "first": "2021-03",
+    "last": "2022-12",
+    "pooled_pp": -3.06,
+    "ci_iid300_pp": [
+     -5.3,
+     -0.67
+    ],
+    "ci_iid10k_pp": [
+     -5.62,
+     -0.65
+    ],
+    "ci_block12_pp": [
+     -7.01,
+     0.89
+    ],
+    "nw_t_lag12": -1.06,
+    "by_year_pp": {
+     "2021": -8.8,
+     "2022": 1.7
+    },
+    "years_positive": 1,
+    "n_years": 2,
+    "median_year_pp": -3.5
+   },
+   "full_2016_2025": {
+    "label": "semi_shortage_2021 2016-01..2025-09",
+    "n_months": 55,
+    "first": "2021-03",
+    "last": "2025-09",
+    "pooled_pp": 5.33,
+    "ci_iid300_pp": [
+     0.44,
+     10.7
+    ],
+    "ci_iid10k_pp": [
+     0.36,
+     11.05
+    ],
+    "ci_block12_pp": [
+     -4.49,
+     17.34
+    ],
+    "nw_t_lag12": 0.85,
+    "by_year_pp": {
+     "2021": -8.8,
+     "2022": 1.4,
+     "2023": -9.0,
+     "2024": 25.7,
+     "2025": 18.2
+    },
+    "years_positive": 3,
+    "n_years": 5,
+    "median_year_pp": 1.4
+   },
+   "members_floored_per_month_median_own": 66,
+   "after_window_pp": 11.04,
+   "before_window_pp": null
+  },
+  "crypto_mining_2017": {
+   "own_window": "2017-01..2018-12",
+   "own": {
+    "label": "crypto_mining_2017 own window",
+    "n_months": 15,
+    "first": "2017-10",
+    "last": "2018-12",
+    "pooled_pp": 25.24,
+    "ci_iid300_pp": [
+     10.35,
+     40.79
+    ],
+    "ci_iid10k_pp": [
+     11.05,
+     40.88
+    ],
+    "ci_block12_pp": [
+     16.96,
+     33.52
+    ],
+    "nw_t_lag12": 6.51,
+    "by_year_pp": {
+     "2017": 24.4,
+     "2018": 25.4
+    },
+    "years_positive": 2,
+    "n_years": 2,
+    "median_year_pp": 24.9
+   },
+   "own_ex_ai_overlap": {
+    "label": "crypto_mining_2017 own window, AI-core members removed",
+    "n_months": 1,
+    "pooled_pp": -51.26,
+    "note": "fewer than 12 months - not summarised",
+    "ci_block12_pp": [
+     null,
+     null
+    ],
+    "ci_iid300_pp": [
+     null,
+     null
+    ],
+    "by_year_pp": {}
+   },
+   "full_2016_2025": {
+    "label": "crypto_mining_2017 2016-01..2025-09",
+    "n_months": 96,
+    "first": "2017-10",
+    "last": "2025-09",
+    "pooled_pp": 39.51,
+    "ci_iid300_pp": [
+     29.67,
+     50.01
+    ],
+    "ci_iid10k_pp": [
+     29.25,
+     50.31
+    ],
+    "ci_block12_pp": [
+     15.31,
+     62.97
+    ],
+    "nw_t_lag12": 3.2,
+    "by_year_pp": {
+     "2017": 24.4,
+     "2018": 25.4,
+     "2019": 98.6,
+     "2020": 33.2,
+     "2021": -31.5,
+     "2022": 26.6,
+     "2023": 85.4,
+     "2024": 55.6,
+     "2025": 22.3
+    },
+    "years_positive": 8,
+    "n_years": 9,
+    "median_year_pp": 26.6
+   },
+   "members_floored_per_month_median_own": 3,
+   "after_window_pp": 42.16,
+   "before_window_pp": null
+  },
+  "ai_core_active_same_window_2019_2021": {
+   "label": "AI core active, 2019-01..2021-12",
+   "n_months": 36,
+   "first": "2019-01",
+   "last": "2021-12",
+   "pooled_pp": 5.69,
+   "ci_iid300_pp": [
+    3.22,
+    8.22
+   ],
+   "ci_iid10k_pp": [
+    3.06,
+    8.15
+   ],
+   "ci_block12_pp": [
+    -0.09,
+    10.2
+   ],
+   "nw_t_lag12": 1.8,
+   "by_year_pp": {
+    "2019": 11.1,
+    "2020": 9.4,
+    "2021": -3.4
+   },
+   "years_positive": 2,
+   "n_years": 3,
+   "median_year_pp": 9.4
+  }
+ }
+}

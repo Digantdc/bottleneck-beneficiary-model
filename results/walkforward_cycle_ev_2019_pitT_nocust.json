@@ -1,0 +1,226 @@
+{
+ "logit_T": {
+  "config": {
+   "kind": "logit",
+   "feats": 15
+  },
+  "n_feats": 11,
+  "pooled": {
+   "n_months": 57,
+   "top10_excess_pp": 5.11,
+   "top10_excess_ci_pp": [
+    -2.73,
+    12.67
+   ],
+   "q5_precision": 0.2193,
+   "hit50": 0.1719,
+   "median_pick_ret": 0.002,
+   "share_lose_half": 0.0561,
+   "base_q5": 0.1853,
+   "base_hit50": 0.1224
+  },
+  "by_year": {
+   "2021": {
+    "n_months": 12,
+    "top10_excess_pp": -3.05,
+    "top10_excess_ci_pp": [
+     -5.12,
+     -0.79
+    ],
+    "q5_precision": 0.1583,
+    "hit50": 0.025,
+    "median_pick_ret": -0.0785,
+    "share_lose_half": 0.075,
+    "base_q5": 0.2038,
+    "base_hit50": 0.0443
+   },
+   "2022": {
+    "n_months": 12,
+    "top10_excess_pp": -12.24,
+    "top10_excess_ci_pp": [
+     -17.48,
+     -6.69
+    ],
+    "q5_precision": 0.1167,
+    "hit50": 0.0417,
+    "median_pick_ret": -0.0455,
+    "share_lose_half": 0.1,
+    "base_q5": 0.1762,
+    "base_hit50": 0.0608
+   },
+   "2023": {
+    "n_months": 12,
+    "top10_excess_pp": 6.52,
+    "top10_excess_ci_pp": [
+     -3.34,
+     18.83
+    ],
+    "q5_precision": 0.2667,
+    "hit50": 0.175,
+    "median_pick_ret": -0.0537,
+    "share_lose_half": 0.05,
+    "base_q5": 0.1831,
+    "base_hit50": 0.0886
+   },
+   "2024": {
+    "n_months": 12,
+    "top10_excess_pp": 2.91,
+    "top10_excess_ci_pp": [
+     -12.61,
+     19.38
+    ],
+    "q5_precision": 0.15,
+    "hit50": 0.1167,
+    "median_pick_ret": -0.0046,
+    "share_lose_half": 0.0333,
+    "base_q5": 0.1853,
+    "base_hit50": 0.1091
+   },
+   "2025": {
+    "n_months": 9,
+    "top10_excess_pp": 40.17,
+    "top10_excess_ci_pp": [
+     null,
+     null
+    ],
+    "q5_precision": 0.4667,
+    "hit50": 0.6111,
+    "median_pick_ret": 0.7334,
+    "share_lose_half": 0.0111,
+    "base_q5": 0.1825,
+    "base_hit50": 0.3144
+   }
+  },
+  "by_theme": {
+   "ev_2019": {
+    "n_months": 57,
+    "top10_excess_pp": 5.11,
+    "top10_excess_ci_pp": [
+     -2.73,
+     12.67
+    ],
+    "q5_precision": 0.2193,
+    "hit50": 0.1719,
+    "median_pick_ret": 0.002,
+    "share_lose_half": 0.0561,
+    "base_q5": 0.1853,
+    "base_hit50": 0.1224
+   }
+  },
+  "elapsed_s": 0.1,
+  "ts": "2026-10-08 14:00",
+  "quick": false
+ },
+ "logit_PT": {
+  "config": {
+   "kind": "logit",
+   "feats": 35
+  },
+  "n_feats": 31,
+  "pooled": {
+   "n_months": 57,
+   "top10_excess_pp": -3.89,
+   "top10_excess_ci_pp": [
+    -11.45,
+    3.34
+   ],
+   "q5_precision": 0.2211,
+   "hit50": 0.1772,
+   "median_pick_ret": -0.2082,
+   "share_lose_half": 0.214,
+   "base_q5": 0.1853,
+   "base_hit50": 0.1224
+  },
+  "by_year": {
+   "2021": {
+    "n_months": 12,
+    "top10_excess_pp": -15.94,
+    "top10_excess_ci_pp": [
+     -24.52,
+     -5.89
+    ],
+    "q5_precision": 0.15,
+    "hit50": 0.0417,
+    "median_pick_ret": -0.2675,
+    "share_lose_half": 0.2833,
+    "base_q5": 0.2038,
+    "base_hit50": 0.0443
+   },
+   "2022": {
+    "n_months": 12,
+    "top10_excess_pp": -26.4,
+    "top10_excess_ci_pp": [
+     -35.55,
+     -18.46
+    ],
+    "q5_precision": 0.1083,
+    "hit50": 0.0417,
+    "median_pick_ret": -0.3711,
+    "share_lose_half": 0.2917,
+    "base_q5": 0.1762,
+    "base_hit50": 0.0608
+   },
+   "2023": {
+    "n_months": 12,
+    "top10_excess_pp": -10.36,
+    "top10_excess_ci_pp": [
+     -18.86,
+     0.66
+    ],
+    "q5_precision": 0.2083,
+    "hit50": 0.1583,
+    "median_pick_ret": -0.3182,
+    "share_lose_half": 0.2417,
+    "base_q5": 0.1831,
+    "base_hit50": 0.0886
+   },
+   "2024": {
+    "n_months": 12,
+    "top10_excess_pp": 15.87,
+    "top10_excess_ci_pp": [
+     -0.43,
+     30.34
+    ],
+    "q5_precision": 0.3,
+    "hit50": 0.2583,
+    "median_pick_ret": -0.0186,
+    "share_lose_half": 0.15,
+    "base_q5": 0.1853,
+    "base_hit50": 0.1091
+   },
+   "2025": {
+    "n_months": 9,
+    "top10_excess_pp": 24.46,
+    "top10_excess_ci_pp": [
+     null,
+     null
+    ],
+    "q5_precision": 0.3778,
+    "hit50": 0.4556,
+    "median_pick_ret": 0.3264,
+    "share_lose_half": 0.0667,
+    "base_q5": 0.1825,
+    "base_hit50": 0.3144
+   }
+  },
+  "by_theme": {
+   "ev_2019": {
+    "n_months": 57,
+    "top10_excess_pp": -3.89,
+    "top10_excess_ci_pp": [
+     -11.45,
+     3.34
+    ],
+    "q5_precision": 0.2211,
+    "hit50": 0.1772,
+    "median_pick_ret": -0.2082,
+    "share_lose_half": 0.214,
+    "base_q5": 0.1853,
+    "base_hit50": 0.1224
+   }
+  },
+  "elapsed_s": 0.3,
+  "ts": "2026-10-08 14:00",
+  "quick": false
+ }
+}

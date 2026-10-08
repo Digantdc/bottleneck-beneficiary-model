@@ -1,0 +1,9 @@
+{
+ "stage": "fetch",
+ "query": "supply_constraints_2021",
+ "k": 25,
+ "of": 25,
+ "net_requests": 0,
+ "cached_reads": 2294,
+ "elapsed_s": 3
+}

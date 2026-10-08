@@ -1,0 +1,258 @@
+{
+ "scoreboard": {
+  "counts": {
+   "confirmed": 15,
+   "open": 3,
+   "no data": 2
+  },
+  "confirmed_n": 15,
+  "confirmed_stale": 3,
+  "confirmed_forecast_or_guidance": 5,
+  "confirmed_search_grade_S": 9,
+  "confirmed_exactly_at_threshold": [
+   "PJM base residual auction clearing price",
+   "Vertiv backlog"
+  ],
+  "thresholds_set": "2026-10-08 (lane D-T/R1), after every counted print was published (latest publication 2026-09-24)",
+  "detail": [
+   {
+    "indicator": "CBRE NA primary-market data-centre vacancy",
+    "status": "confirmed",
+    "value_kind": "actual",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-09-08",
+    "period": "2026-06-30"
+   },
+   {
+    "indicator": "PJM base residual auction clearing price",
+    "status": "confirmed",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": true,
+    "published": "2026-07-14",
+    "period": "2026-07-14"
+   },
+   {
+    "indicator": "PJM shortfall vs reliability requirement",
+    "status": "confirmed",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-07-14",
+    "period": "2026-07-14"
+   },
+   {
+    "indicator": "DRAM contract price q/q (conventional)",
+    "status": "confirmed",
+    "value_kind": "forecast",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-09-24",
+    "period": "2026-12-31"
+   },
+   {
+    "indicator": "GEV gas backlog + slot reservations",
+    "status": "open",
+    "value_kind": "actual",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-07-22",
+    "period": "2026-06-30"
+   },
+   {
+    "indicator": "GSU transformer lead time",
+    "status": "confirmed (stale)",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-05-11",
+    "period": "2026-03-31"
+   },
+   {
+    "indicator": "Power transformer lead time",
+    "status": "confirmed (stale)",
+    "value_kind": "actual",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-01-02",
+    "period": "2025-06-30"
+   },
+   {
+    "indicator": "InP laser supply statement",
+    "status": "confirmed",
+    "value_kind": "statement",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-08-06",
+    "period": "2026-08-06"
+   },
+   {
+    "indicator": "ABF substrate supply gap 2027",
+    "status": "confirmed",
+    "value_kind": "forecast",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-06-09",
+    "period": "2027-12-31"
+   },
+   {
+    "indicator": "TSMC CoWoS capacity growth 2026",
+    "status": "open",
+    "value_kind": "guidance",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-07-31",
+    "period": "2026-12-31"
+   },
+   {
+    "indicator": "TSMC capex guide FY2026",
+    "status": "confirmed",
+    "value_kind": "guidance",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-07-31",
+    "period": "2026-12-31"
+   },
+   {
+    "indicator": "CBRE preleased share of capacity under construction",
+    "status": "confirmed",
+    "value_kind": "actual",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-09-08",
+    "period": "2026-06-30"
+   },
+   {
+    "indicator": "Vertiv backlog",
+    "status": "confirmed",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": true,
+    "published": "2026-07-29",
+    "period": "2026-06-30"
+   },
+   {
+    "indicator": "Vertiv book-to-bill",
+    "status": "no data",
+    "value_kind": "actual",
+    "grade": "n",
+    "at_threshold": false,
+    "published": "nan",
+    "period": "nan"
+   },
+   {
+    "indicator": "Enterprise SSD contract price q/q",
+    "status": "confirmed",
+    "value_kind": "forecast",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-09-24",
+    "period": "2026-12-31"
+   },
+   {
+    "indicator": "NAND contract price q/q",
+    "status": "confirmed",
+    "value_kind": "forecast",
+    "grade": "V",
+    "at_threshold": false,
+    "published": "2026-09-24",
+    "period": "2026-12-31"
+   },
+   {
+    "indicator": "Seagate exabytes shipped y/y",
+    "status": "confirmed",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-07-28",
+    "period": "2026-06-30"
+   },
+   {
+    "indicator": "Advantest/Teradyne test orders y/y",
+    "status": "no data",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "nan",
+    "period": "nan"
+   },
+   {
+    "indicator": "Copper price",
+    "status": "confirmed (stale)",
+    "value_kind": "actual",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2026-01-23",
+    "period": "2026-01-23"
+   },
+   {
+    "indicator": "MOFCOM Ga/Ge/rare-earth export-control suspension",
+    "status": "open",
+    "value_kind": "event",
+    "grade": "S",
+    "at_threshold": false,
+    "published": "2025-11-10",
+    "period": "2025-11-10"
+   }
+  ]
+ },
+ "deals": {
+  "rows": 119,
+  "by_status": {
+   "VERIFIED-PRIMARY": 57,
+   "UNVERIFIED": 49,
+   "VERIFIED-PRESS": 8,
+   "WRONG": 5
+  },
+  "verified_rows": 65,
+  "verified_read_level": 38,
+  "verified_excerpt_level": 27,
+  "unverified_share": 0.412,
+  "rows_with_point_in_time_mcap": 2
+ },
+ "provenance": {
+  "universe_claim_strings_found_in": [
+   "validation_decision_v1.json",
+   "OUTPUTS_v1.md",
+   "VAL_DECISION_v1.md",
+   "PROJECT_STATE.md"
+  ],
+  "universe_claim_script": [
+   "validation_decision_v1.json",
+   "OUTPUTS_v1.md",
+   "VAL_DECISION_v1.md"
+  ],
+  "note": "the decision cites 'PROJECT_STATE.md (computation 2026-10-08 14:35)'; no code/ or results/ file computes or stores the +11.0 pp claim"
+ },
+ "phrases": [
+  {
+   "phrase": "thematic edge",
+   "line": 23
+  },
+  {
+   "phrase": "validated use",
+   "line": 22
+  },
+  {
+   "phrase": "confirming indicators",
+   "line": 24
+  },
+  {
+   "phrase": "15 confirmed",
+   "line": 24
+  },
+  {
+   "phrase": "verified deals database",
+   "line": 25
+  },
+  {
+   "phrase": "universe-selection excess (theme vs market) | +11.0 pp/yr [7.9, 14.4], 8 of 10 years -> MET",
+   "line": 41
+  },
+  {
+   "phrase": "strongest within-universe rankers",
+   "line": 18
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# LANE D-T - tightness layer T (BRIEF s2 H2, s4 layer T) - 2026-10-08 - DONE (offline, no web, no model fitted)
+Part 1, the quant layer: `code/build_layer_T_us.py` reuses D-B's PIT engine by import: facts known filed+1d, quarter/TTM de-dup, 400-day carry cap.
+- `data/layer_T.parquet`: 16,362 rows keyed (fdate, theme) = 81 themes x 202 grid fdates (2010-01-29..2026-10-06). The themes are 62 R1 US segments, 17 `grp:` families and `cust:hyperscaler` / `cust:compute_buyer` (column `level`). Columns: Sum/Sum on matched members for revenue yoy/accel, gross-margin change, inventory-days change, RPO yoy, capex/revenue, own capex yoy/accel, dispersion, member counts, age_days, top_share, and the customer pulses. `tight_comp` is the mean of the expanding percentiles (>=8 prior months) of rev accel, GM change, inventory-days decline and hyperscaler capex accel.
+- `data/layer_T_symbol.parquet`: 35,350 rows keyed (fdate, symbol) = the 175 R1 US symbols. Every column is `T_`-prefixed, so wf_theme.py merges it cleanly. A symbol in several segments takes the max composite and `T_segment` records which. T_comp coverage: 86% of symbols in 2017, 92-99% from 2019. `data/layer_T_meta.json` lists members and exclusions. `docs/FEATURES_T.md` is generated and covers definitions, lags, a segment x year coverage table and the memory example.
+- Memory, grp:memory tight_comp by year: 2017 0.61, 2018 0.52, 2019 0.16, 2021 0.65, 2023 0.22, 2024 0.76, 2025 0.64, 2026 0.83. Both up-cycles show.
+- Hyperscaler TTM capex yoy (Dec): 2018 +75%, 2019 +13%, 2020 +2%, 2023 +8%, 2024 +46%, 2025 +76%, 2026-09 +95%.
+- Compute buyers are R1 `neocloud` rows plus rows with 'AI cloud' in the role: CRWV DOCN IREN NBIS ORCL WYFI. The CSV has no buyer flag.
+Part 2, the judgment layer: `data/tightness_indicators.csv` has 23 prints = 20 measures for the brief's 13 indicators. Values and dates are copied from R1 with [V#]/[S#] tags; 2 measures are 'to collect'.
+- `code/update_tightness_indicators.py` validates the file (dates, PIT order, threshold grammar vs direction, R1 segments) and prints the scoreboard and monthly grid, PIT on publication_date.
+- Today: 15 confirmed, 0 refuted, 3 open (GEV 116 vs 125 GW; CoWoS guide due 10-15; MOFCOM 11-27), 2 no data. Stale: transformer lead times and copper.
+Run (cd repo): `python3 code/build_layer_T_us.py > state/lane_dt_build.log 2>&1` (~9 s, md5-identical across rebuilds); `python3 code/update_tightness_indicators.py [--asof D --months N --check]`.
+Tests: `python3 -m pytest -q tests/test_layer_T.py` gives 15 passed. These cover synthetic aggregation, percentile and composite rules, symbol map and capex fallback, a real-facts truncation test (facts filed after 2019-06-30 change nothing before it), output checks and validator cases. D-B tests still pass (10).
+OPEN
+1. AMZN capex is absent from [F] after 2017-03 (PaymentsToAcquireProductiveAssets is not extracted), so the pulse excludes AMZN at all dates. 20 members never use the PPE capex tag (BKR CARR DLR GEV HPE ...). Fix: add those tags to the growth-model extract (EDGAR, free; needs a web lane).
+2. Membership is today's R1 list (look-ahead in who is a member): swap in lane D-U PIT entry dates. NBIS (Yandex) and WULF (IKONICS) histories are cut; GLXY is excluded (gross trading revenue).
+3. 20 segments have one US member and 28 have top_share >= 0.9: their series is one company's fundamentals. Revenue includes M&A (MU-Elpida 2013, BKR-GE 2017). foundry-specialty (GFS) has no facts.
+4. Equipment segments' real customers (TSMC, Samsung, SK hynix) are not US XBRL filers, so they use the hyperscaler pulse.
+5. [F] ends 2026-09-03: refresh before live scoring. The judgment CSV is mostly [S]-grade; refresh copper from TradingView only.
+6. H2 (does tightness lead returns by 1-3 quarters?) is untested. Next: lane M adds T_comp and its components to the wf_theme.py configs.
