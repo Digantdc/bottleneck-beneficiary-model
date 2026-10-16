@@ -591,5 +591,11 @@
   "The order inside the universe is the price model's score and is NOT validated in this population (block interval spans zero): SHADOW.",
   "The +11 pp/yr universe figure is the realised outcome of a theme chosen in hindsight: about zero before 2023 once each member's sector is removed; block interval [+3.7, +20.9]; survivor-only panel.",
   "Judgment columns are information: indicator thresholds were set after the prints, 9 of 15 'confirmed' indicators rest on search summaries and 5 are forecasts; 49 of 119 deals are unverified."
- ]
+ ],
+ "monitoring": {
+  "psi_max": null,
+  "status": "baseline",
+  "as_of": "2026-10-06",
+  "source": "web/data/model_monitor.json"
+ }
 }
