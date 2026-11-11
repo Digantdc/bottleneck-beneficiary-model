@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Bottlenecks 2027</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fcfcfb;--card:#ffffff;--line:#e4e3de;--ink:#0b0b0b;--ink2:#52514e;--muted:#7a7972;
+--blue:#2a78d6;--blue-soft:#cde2fb;--crit:#d03b3b;--serious:#ec835a;--good:#0ca30c;--neutral:#9a9993;--chip:#f0efec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121211;--surface:#1a1a19;--card:#1f1f1d;--line:#34332f;--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a998f;
+--blue:#3987e5;--blue-soft:#184f95;--chip:#2a2a27}}
+:root[data-theme="dark"]{--bg:#121211;--surface:#1a1a19;--card:#1f1f1d;--line:#34332f;--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a998f;--blue:#3987e5;--blue-soft:#184f95;--chip:#2a2a27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:17px;margin:22px 0 8px}h3{font-size:15px;margin:0}
+.sub{color:var(--ink2);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 14px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.verdict{border-left:4px solid var(--blue)}
+.verdict p{margin:6px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tile .k{font-size:12px;color:var(--ink2)}.tile .v{font-size:26px;font-weight:650;margin:2px 0}.tile .s{font-size:12px;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--ink2);white-space:nowrap;cursor:default}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--chip);white-space:nowrap;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.binding .dot{background:var(--crit)}.tight .dot{background:var(--serious)}.balanced .dot,.loose .dot{background:var(--neutral)}
+.score{display:inline-flex;gap:2px;vertical-align:middle}.score i{width:9px;height:9px;border-radius:2px;background:var(--line);display:inline-block}.score i.f{background:var(--blue)}
+.bar{display:flex;align-items:center;gap:6px;justify-content:flex-end}.bar span.b{height:8px;border-radius:0 4px 4px 0;background:var(--blue);display:inline-block}
+.why{color:var(--ink2);max-width:420px}
+.sym{font-weight:600;white-space:nowrap}.sym a{color:inherit;text-decoration:none}.sym a:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+ul.ev{margin:6px 0 0 0;padding-left:18px}ul.ev li{margin:3px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details>summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font-weight:700;color:var(--muted);width:12px}
+details[open]>summary::before{content:"\2212"}
+details .body{padding:0 16px 14px 36px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;margin-top:8px;font-size:13px}.kv b{color:var(--ink2);font-weight:600}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:3px 10px;border-radius:999px;cursor:pointer;font:inherit;font-size:12px}
+.filters button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.hbar{display:grid;grid-template-columns:230px 1fr 30px;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.hbar .t{height:10px;border-radius:0 4px 4px 0;background:var(--blue)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.hbar{grid-template-columns:140px 1fr 26px}.kv{grid-template-columns:1fr}}
+.syms{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.syms span{font-size:12px;background:var(--chip);border-radius:6px;padding:1px 6px}
+.note{font-size:12px;color:var(--muted)}
+.tt{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:6px;max-width:340px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>AI bottlenecks 2027</h1>
+<div class="sub" id="asof"></div>
+<nav id="nav"></nav>
+
+<section id="verdict"></section>
+<section id="themes"></section>
+<section id="short"></section>
+<section id="market"></section>
+<section id="countries"></section>
+<section id="lists"></section>
+<section id="method"></section>
+</div>
+<div class="tt" id="tt"></div>
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d=0, sign=true) => v == null ? '<span class="muted">-</span>' : (sign && v > 0 ? '+' : '') + Number(v).toFixed(d);
+const chip = s => s ? `<span class="chip ${esc(s)}"><span class="dot"></span>${esc(s[0].toUpperCase()+s.slice(1))}</span>` : '';
+const score = n => `<span class="score" title="${n ?? '-'} of 5">${[1,2,3,4,5].map(i => `<i class="${n >= i ? 'f' : ''}"></i>`).join('')}</span>`;
+const tvlink = s => `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s)}`;
+const TH = Object.fromEntries(D.themes.map(t => [t.id, t]));
+$('#asof').innerHTML = `As of ${D.asof} · prices from TradingView (live screener, 11 Nov) and the Cockpit (10 Nov close) · research from six lanes reading the Oct-Nov 2026 earnings season · not investment advice`;
+
+const TABS = [['verdict','Verdict'],['themes','Bottlenecks'],['short','Shortlist'],['market','Market now'],['countries','Countries'],['lists','Watchlists'],['method','Sources & method']];
+$('#nav').innerHTML = TABS.map(([id,l]) => `<button data-t="${id}">${l}</button>`).join('');
+function show(id){document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  try{history.replaceState(null,'','#'+id)}catch(e){}}
+$('#nav').onclick = e => { if (e.target.dataset.t) show(e.target.dataset.t); };
+
+// median drawdown of each theme's shortlist names
+const med = a => { a = a.filter(x => x != null).sort((x,y) => x-y); return a.length ? a[Math.floor(a.length/2)] : null; };
+D.themes.forEach(t => { const r = D.short.filter(x => x.theme === t.id); t.hi = med(r.map(x => x.hi)); t.fpe = med(r.map(x => x.fpe)); });
+
+// ---------------- Verdict
+$('#verdict').innerHTML = `
+<div class="card verdict">
+<h2 style="margin-top:0">The 2027 bottleneck is the board-materials stack under every AI chip - with AI power capacitors and server CPUs close behind</h2>
+<p><b>Most memory-like for 2027: glass cloth, ABF substrates and copper foil.</b> One company (Nittobo, ~90% share) makes the low-CTE glass cloth that high-end substrates need; its lines are full, profit is up 71% and new supply only starts in July 2027 and reaches 3.6x by 2029. The substrate gap is expected to widen from ~10% to ~20% in 2027, and server CPUs (+40% units in 2027) add a second wave of substrate demand. The leader's share price is 57% below its high.</p>
+<p><b>Runner-up: high-capacitance MLCCs</b> for AI power supplies and 800V racks - 30% price hikes, stock-outs and an orders-to-backlog ratio above the 2018 shortage. <b>New in 2027: server CPUs</b> (Intel supply-constrained into 2028). <b>Still binding but already priced:</b> memory (3-4x forward earnings = market prices the peak), turbines and transformers (your 2028 list), and optical lasers (binding, but leaders are well known).</p>
+<p class="note">The whole AI hardware complex is in a sharp correction (SMH -16% in a month; the median name in your lists 1, 2 and 5 is ~54% below its high) while 2027 capex guides still point up. See <a href="#market" onclick="show('market');return false">Market now</a>. This is research to build lists from, not personal investment advice; I am not a licensed adviser.</p>
+</div>
+<h2>Ranked 2027 bottlenecks</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>Constraint</th><th>2027 state</th><th class="n">Confidence</th><th>Memory-2026 analogue</th><th class="n">Shortlist: median off high</th><th class="n">Median fwd P/E</th><th>Supply relief</th></tr></thead><tbody>
+${D.themes.map((t,i) => `<tr><td>${i+1}</td><td><a href="#themes" onclick="show('themes');document.getElementById('${t.id}').open=true;return false"><b>${esc(t.short)}</b></a><div class="muted">${esc(t.when)}</div></td><td>${chip(t.state)}</td><td class="n">${t.conf}%</td><td>${score(t.score)} <span class="muted">${t.score}/5</span></td><td class="n">${fmt(t.hi,0)}%</td><td class="n">${t.fpe==null?'-':t.fpe.toFixed(0)+'x'}</td><td class="why">${esc(t.relief)}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="note">Analogue score: 1 point each for a shortage visible in earnings calls now, rising prices, capacity that cannot respond before 2028, few suppliers, and a share price that has not yet priced the peak. Confidence = how sure the state holds through 2027.</p>
+<div class="cols">
+<div class="card"><h3>What changed since the October map</h3><ul class="ev">
+<li>Memory moved from "next" to "late": still sold out, but leaders trade at 3-4x forward earnings and are 40-60% off highs.</li>
+<li>New: MLCCs (missed in October) and server CPUs (six expert sources now name them).</li>
+<li>Glass cloth confirmed as lopsided: three capable makers, not "five-plus" as feared.</li>
+<li>Hard drives upgraded to binding (contracts to 2028-31); 2027 equipment spend now >$200B (Lam), not $135B.</li>
+<li>Power split: turbines and transformers binding; switchgear and cable only tight; Korean transformer orders slowing.</li></ul></div>
+<div class="card"><h3>Who the experts name for 2027</h3><div style="margin-top:8px">${D.tally.map(([k,n]) => `<div class="hbar"><span>${esc(k)}</span><span class="t" style="width:${Math.max(n,0.2)/9*100}%"></span><span class="n">${n}</span></div>`).join('')}</div>
+<p class="note">Distinct credible sources naming each constraint for 2027 (lane L5). Materials and MLCCs are barely discussed - the same position memory was in before 2026.</p></div>
+</div>`;
+
+// ---------------- Themes
+$('#themes').innerHTML = `<h2>The eight binding constraints, ranked</h2>
+${D.themes.map((t,i) => `<details id="${t.id}"><summary><b>${i+1}. ${esc(t.name)}</b> ${chip(t.state)} <span class="muted">${esc(t.when)} · ${t.conf}% · analogue ${t.score}/5</span></summary><div class="body">
+<p>${esc(t.why)}</p>
+<b>Evidence</b><ul class="ev">${t.evidence.map(e => `<li>${esc(e)}</li>`).join('')}</ul>
+<div class="kv"><b>Supply relief</b><span>${esc(t.relief)}</span><b>Risks</b><span>${esc(t.risks)}</span><b>Confirms if</b><span>${esc(t.confirm)}</span><b>Breaks if</b><span>${esc(t.refute)}</span>
+<b>Names</b><span>${D.short.filter(x => x.theme===t.id).map(x => `<span class="sym"><a href="${tvlink(x.sym)}" target="_blank" rel="noopener">${esc(x.sym)}</a></span> ${esc(x.name)}`).join(' · ')}</span></div>
+</div></details>`).join('')}
+<h2>Not a bottleneck in 2027</h2>
+<div class="tw"><table><thead><tr><th>Area</th><th>Why not</th></tr></thead><tbody>${D.not.map(([a,b]) => `<tr><td><b>${esc(a)}</b></td><td class="why" style="max-width:none">${esc(b)}</td></tr>`).join('')}</tbody></table></div>
+<p class="note">[V] = page read at source · [S] = from search summaries (most of this research; treat as reported, not verified) · [U] = inference.</p>`;
+
+// ---------------- Shortlist
+let sortKey = null, sortDir = 1, themeFilter = 'all';
+function shortRows(){
+  let r = D.short.filter(x => themeFilter === 'all' || x.theme === themeFilter);
+  if (sortKey) r = r.slice().sort((a,b) => ((a[sortKey] ?? -1e9) > (b[sortKey] ?? -1e9) ? 1 : -1) * sortDir);
+  return r.map(x => `<tr><td class="sym"><a href="${tvlink(x.sym)}" target="_blank" rel="noopener">${esc(x.sym)}</a></td><td>${esc(x.name)}<div class="muted">${esc(x.country)}</div></td>
+  <td>${esc(TH[x.theme].short)}</td><td>${chip(x.state)}</td><td>${x.score==null?'':score(x.score)}</td>
+  <td class="n">${fmt(x.r1m)}%</td><td class="n">${fmt(x.ytd)}%</td>
+  <td class="n"><span class="bar">${fmt(x.hi)}%<span class="b" style="width:${Math.min(Math.abs(x.hi||0),80)}px"></span></span></td>
+  <td class="n">${x.fpe==null?'-':x.fpe.toFixed(0)+'x'}</td><td class="why" data-tip="${esc(x.print)}">${esc(x.why)}</td></tr>`).join('');
+}
+function drawShort(){
+  $('#short').innerHTML = `<h2>2027 shortlist (the new "2027_Next_Bottleneck" list)</h2>
+  <div class="filters">${[['all','All']].concat(D.themes.map(t => [t.id,t.short])).map(([k,l]) => `<button data-f="${k}" class="${themeFilter===k?'on':''}">${esc(l)}</button>`).join('')}</div>
+  <div class="tw"><table><thead><tr><th>Symbol</th><th>Company</th><th>Bottleneck</th><th>2027</th><th class="s" data-k="score">Analogue</th>
+  <th class="n s" data-k="r1m">1M</th><th class="n s" data-k="ytd">YTD</th><th class="n s" data-k="hi">Off 52w high</th><th class="n s" data-k="fpe">Fwd P/E</th><th>Why now (hover for latest print)</th></tr></thead>
+  <tbody>${shortRows()}</tbody></table></div>
+  <p class="note">Click a column header to sort. Returns: TradingView screener, 11 Nov. Forward P/E: Cockpit (TradingView fundamentals, 10 Nov). "Why now" comes from the research lanes; most items are [S]. Symbols open the TradingView chart.</p>`;
+  $('#short .filters').onclick = e => { if (e.target.dataset.f) { themeFilter = e.target.dataset.f; drawShort(); } };
+  $('#short thead').onclick = e => { const k = e.target.dataset.k; if (!k) return; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; drawShort(); };
+}
+drawShort();
+
+// ---------------- Market
+const M = D.market;
+$('#market').innerHTML = `<h2>The AI market right now: a sharp correction on cycle and financing fears</h2>
+<div class="tiles">${M.tiles.map(t => `<div class="card tile"><div class="k">${esc(t.k)}</div><div class="v">${esc(t.v)}</div><div class="s">${esc(t.sub)}</div></div>`).join('')}</div>
+<h2>Your lists (median name, Cockpit data, 10 Nov close)</h2>
+<div class="tw"><table><thead><tr><th>List</th><th class="n">Names</th><th class="n">1M</th><th class="n">3M</th><th class="n">YTD</th><th class="n">Off 52w high</th><th class="n">30%+ off high</th></tr></thead><tbody>
+${M.lists.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${fmt(r[2],1)}%</td><td class="n">${fmt(r[3],1)}%</td><td class="n">${fmt(r[4],1)}%</td><td class="n"><span class="bar">${fmt(r[5],1)}%<span class="b" style="width:${Math.abs(r[5])}px"></span></span></td><td class="n">${r[6]}%</td></tr>`).join('')}
+</tbody></table></div>
+<div class="cols">
+<div class="card"><h3>Why prices fell</h3><ul class="ev">${M.down.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="card"><h3>Why the physical data still says "short"</h3><ul class="ev">${M.up.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+</div>
+<div class="card verdict"><b>How to read it.</b> ${esc(M.read)}</div>`;
+
+// ---------------- Countries
+$('#countries').innerHTML = `<h2>Beyond the US, Taiwan, Korea and Japan</h2>
+<p class="sub">Real scarcity outside the big four sits in Dutch and German tools, Nordic and Italian cable and engines, Israeli photonics and inspection, and Chinese optics and glass cloth (with access caveats). India, Canada, Brazil and Australia hold grid and data-centre beneficiaries rather than chokepoints.</p>
+<div class="tw"><table><thead><tr><th>Country</th><th>Key listed players</th><th>Role in 2027</th><th>Verdict</th></tr></thead><tbody>
+${D.countries.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="why" style="max-width:none">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="note">Lane L6; all items from search summaries [S]. Not covered this round: STMicro, Soitec, Technoprobe, Comet, Inficon, Singapore, Thailand, Vietnam, most China/India small caps.</p>`;
+
+// ---------------- Watchlists
+const nm = s => `<span title="${esc(D.names[s]||'')}">${esc(s)}</span>`;
+$('#lists').innerHTML = `<h2>Watchlist updates</h2>
+<div class="card"><b>How to load them.</b> In TradingView: open the watchlist menu (list name ▾) → <i>Import list…</i> → pick a .txt file. Each file becomes a new list with the same name, so delete or rename the old one after checking. Nothing was removed from your lists: names that look off-thesis moved into a <b>REVIEW</b> section at the bottom. Value Core / Value Watch and your Cockpit list were not touched.</div>
+<div class="tw"><table><thead><tr><th>List</th><th class="n">Before</th><th class="n">After</th><th>Added</th><th>Moved to REVIEW</th></tr></thead><tbody>
+<tr><td><b>${esc(D.new_list.name)}</b> (new)</td><td class="n">0</td><td class="n">${D.new_list.sections.reduce((a,s) => a + s[1].length, 0)}</td><td colspan="2">Focus list: the 2027 shortlist, grouped by bottleneck</td></tr>
+${Object.entries(D.diffs).map(([k,d]) => `<tr><td><b>${esc(k)}</b></td><td class="n">${d.before}</td><td class="n">${d.after}</td><td><div class="syms">${d.added.map(s => `<span>${nm(s)}</span>`).join('')}</div></td><td><div class="syms">${d.review.map(s => `<span>${nm(s)}</span>`).join('') || '<span class="muted">-</span>'}</div></td></tr>`).join('')}
+</tbody></table></div>
+<h2>New list: ${esc(D.new_list.name)}</h2>
+${D.new_list.sections.map(([n,ss]) => `<div class="card"><b>${esc(n)}</b><div class="syms">${ss.map(s => `<span>${nm(s)} · ${esc(D.names[s]||'')}</span>`).join('')}</div></div>`).join('')}`;
+
+// ---------------- Method
+$('#method').innerHTML = `<h2>Sources & method</h2>
+<div class="card"><ul class="ev">
+<li><b>Six research lanes</b> (11 Nov 2026), each with a 45-call web budget: L1 memory/fabs/equipment/test, L2 packaging & board materials, L3 optics & networking, L4 power/grid/cooling, L5 demand side + expert tally + physical AI, L6 countries beyond US/TW/KR/JP. They updated the October supply-chain map (R1) with the Oct-Nov earnings season.</li>
+<li><b>Evidence quality:</b> most figures are [S] - taken from search-result summaries of earnings releases, transcripts and trade press, not read at source. Treat single-source numbers as reported. Market data only from TradingView (screener via the desktop app, and the Cockpit's TradingView pulls); no Yahoo data.</li>
+<li><b>Universe:</b> 212 companies scored; 277 symbols validated on TradingView. Full table: candidates_final.csv beside this report.</li>
+<li><b>Scoring is judgment, not a back-tested model.</b> The October model work found that tightness signals built from filings lag prices by 6-12 months, so treat this as a thesis list with explicit confirm/break tests.</li></ul></div>
+<h2>Dated catalysts</h2>
+<div class="tw"><table><thead><tr><th>When</th><th>Event</th><th>Tests</th></tr></thead><tbody>${D.catalysts.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+
+// tooltip for "why now" cells
+const tt = $('#tt');
+document.addEventListener('mousemove', e => { const c = e.target.closest('[data-tip]'); if (c && c.dataset.tip) { tt.textContent = c.dataset.tip; tt.style.display='block';
+  tt.style.left = Math.min(e.clientX+12, innerWidth-360)+'px'; tt.style.top = (e.clientY+14)+'px'; } else tt.style.display='none'; });
+show((location.hash||'#verdict').slice(1) in Object.fromEntries(TABS) ? (location.hash||'#verdict').slice(1) : 'verdict');
+</script>
+</body>
+</html>
