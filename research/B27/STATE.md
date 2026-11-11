@@ -20,6 +20,8 @@ build_table.py → build_outputs.py (judgment layer: THEMES, NEW_LIST, LISTS; as
 render_report.py.
 
 ## Open / next
-- Live TradingView lists NOT modified; import files only (owner to import, or approve an API push).
+- 2026-11-12: owner approved the push. push_lists.py wrote lists 1-8 (replace/?unsafe=true) and created
+  2027_Next_Bottleneck (id 354900686); every list read back as an exact match; the other 13 lists unchanged.
+  Pre-push backup of all lists kept outside the repo (it contains the Cockpit positions section).
 - Evidence mostly [S]; verify before sizing: Nittobo/Taiwan Glass capacity, SEMCO/Murata MLCC data, Sinoma–Taishan link.
 - Refresh after: NVIDIA (~11-19), Siemens Energy/Infineon (mid-Nov), Micron (mid-Dec), Taiwan monthly sales (~10th).
