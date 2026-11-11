@@ -23,5 +23,7 @@ render_report.py.
 - 2026-11-12: owner approved the push. push_lists.py wrote lists 1-8 (replace/?unsafe=true) and created
   2027_Next_Bottleneck (id 354900686); every list read back as an exact match; the other 13 lists unchanged.
   Pre-push backup of all lists kept outside the repo (it contains the Cockpit positions section).
+- 2026-11-12: symbol notes added for all 117 AI-list companies that had none (notes_b27.json via push_notes.py,
+  TradingView /textnotes/add/; 559 notes total; idempotent re-run). 104 stocks in other lists (Value, regional) still have none.
 - Evidence mostly [S]; verify before sizing: Nittobo/Taiwan Glass capacity, SEMCO/Murata MLCC data, Sinoma–Taishan link.
 - Refresh after: NVIDIA (~11-19), Siemens Energy/Infineon (mid-Nov), Micron (mid-Dec), Taiwan monthly sales (~10th).
