@@ -1,5 +1,5 @@
 """Add TradingView symbol notes from notes_b27.json for symbols that have NO note yet (idempotent).
-Usage: python3 push_notes.py [SYMBOL ...]   (no args = all). TradingView must run with CDP on :9222."""
+Usage: [NOTES_FILE=path] python3 push_notes.py [SYMBOL ...]   (no args = all). TradingView must run with CDP on :9222."""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -9,7 +9,7 @@ def ev(js):
 def existing():
     return {n['symbol'] for n in json.loads(ev("fetch('/textnotes/getall/',{credentials:'include'}).then(r=>r.text())"))}
 
-notes = json.load(open(os.path.join(HERE, 'notes_b27.json')))
+notes = json.load(open(os.environ.get('NOTES_FILE') or os.path.join(HERE, 'notes_b27.json')))
 want = sys.argv[1:] or list(notes)
 have = existing()
 todo = [[s, notes[s]] for s in want if s not in have]
