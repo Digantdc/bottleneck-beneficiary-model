@@ -26,5 +26,8 @@ render_report.py.
 - 2026-11-12: symbol notes added for all 117 AI-list companies that had none (notes_b27.json via push_notes.py,
   TradingView /textnotes/add/; 559 notes total; idempotent re-run). Same day: the 104 stocks in the other lists (Value, Cockpit, regional) got notes too
   (file kept outside git in Trading View/watchlist/, NOTES_FILE=... push_notes.py); 663 notes; every listed company covered.
+- 2026-11-12: new list AI_Chokepoints_Europe_Israel_China (12 names) in TradingView (id 354956194), in
+  Trading View/watchlist/ and on markets.digantdc.com (pipeline/watchlists.py registry; selective publish of
+  watchlists.json). BESI.AS/SIVE.ST universe region fixed Europe -> Netherlands/Sweden (rows from next close run).
 - Evidence mostly [S]; verify before sizing: Nittobo/Taiwan Glass capacity, SEMCO/Murata MLCC data, Sinoma–Taishan link.
 - Refresh after: NVIDIA (~11-19), Siemens Energy/Infineon (mid-Nov), Micron (mid-Dec), Taiwan monthly sales (~10th).
