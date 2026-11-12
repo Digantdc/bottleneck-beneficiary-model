@@ -98,7 +98,7 @@
 "NYSE:BW": "Babcock & Wilcox — boilers, steam generation, plant services; gas-power project for Applied Digital's AI campus. AI bottleneck: partial — behind-the-meter power; small, leveraged.",
 "NASDAQ:HUT": "Hut 8 — bitcoin mining plus AI/HPC data-centre development, large power pipeline. AI bottleneck: partial — powered land; leases re-rate the stock.",
 "NASDAQ:WULF": "TeraWulf — miner turned AI host (Lake Mariner, NY); Fluidstack leases backed by Google. AI bottleneck: partial — owns scarce energised capacity.",
-"LSX:A2PMY9": "Bitfarms German line (primary NASDAQ:BITF / TSX:BITF) — miner pivoting to HPC/AI in Pennsylvania. AI bottleneck: partial — powered land, earlier stage than IREN/CIFR.",
+"LSX:A2PMY9": "Bitfarms, renamed Apr-2026 and now listed as KEEL (this is its German LS Exchange line) — former bitcoin miner pivoting to HPC/AI hosting in Pennsylvania. AI bottleneck: partial — powered land, earlier stage than IREN/CIFR.",
 "ASX:NXT": "NextDC — Australian data-centre operator. AI bottleneck: partial — ~95% of capacity contracted, 740MW pro forma; A$3.4bn capex means funding risk.",
 "NYSE:DOCN": "DigitalOcean — developer/SMB cloud adding GPU inference cloud. AI bottleneck: no — buyer of GPUs; inference-demand beneficiary.",
 "NASDAQ:ASST": "Strive (ex-Asset Entities) — bitcoin treasury company. AI bottleneck: no — off-thesis for this list; candidate to remove.",
