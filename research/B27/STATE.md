@@ -27,8 +27,8 @@ watchlists and ship TradingView import files.
   CPUs 61% (flips if Intel's shortage lasts to mid-2028). Longer in the 2028 case: power gear 75%, fab tools 70%, lasers 61%.
   No clear lean: memory, hard drives. If chip demand drops instead, 2028 has more oversupply (96%, never less).
 - Source checks on 11-30 that correct this folder's notes: the MLCC capacity slip names no company (ETNews via TrendForce).
-  Large transformers take "as long as four years"; ">160 weeks" is not on the cited page. GE Vernova's 122 GW (orders plus
-  reservations) is confirmed, but the 64 GW firm figure is not in its Q3 release or Utility Dive. The page cited for AMD's
+  Large transformers take "as long as four years"; ">160 weeks" is not on the cited page. GE Vernova's 122 GW (64 GW of
+  backlog plus 58 GW of slot reservations) is confirmed in its SEC-filed Q3 release, which gives no output in GW a year. The page cited for AMD's
   "secured 2027 supply" was blocked (403), so it's unverified. Confirmed: Nittobo July 2027 and 3.6x by FY2029 (to
   Mar 2030), Taiwan Glass to end-2027, Intel into fiscal 2028, ASML 2027-28, Seagate through 2028, Samsung's 2027 HBM sold out.
 - Next: Anthropic's next figure for the Claude-led share of its R&D (26% in August); refresh after Micron (mid-Dec).
