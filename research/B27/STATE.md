@@ -14,6 +14,25 @@ watchlists and ship TradingView import files.
   new `2027_Next_Bottleneck`, 42 names) + zip. June WL_0x files moved to watchlist/archive_2026-06/.
   277 symbols validated on the TradingView screener (qa_scan.json).
 
+## AI takeoff (recursive self-improvement) scenario, 2027 vs 2028 (added 2026-11-30)
+- Page: AI_TAKEOFF_2027_vs_2028.html (one offline file). Live: markets.digantdc.com, Competitor Analysis > All companies >
+  AI takeoff (#company=MU&sec=market&board=takeoff). It's never called "RSI" on the site, where RSI is the chart indicator.
+- Numbers: ai_takeoff_model.py prints them all. After editing the site's web/ai_takeoff.js: run `ai_takeoff_model.py
+  --check <that file>`, rebuild this page with build_ai_takeoff_page.py, --check it too, and bump ?v= in index.html.
+- Baseline = a half-year reading of this folder's relief dates, with one change since 11-11: memory stays short to
+  mid-2028. Micron's CEO said on 30 Sep that supply could tighten further in fiscal 2027 and 2028, and the next big
+  wave of plants comes from 2028 (TrendForce, 6 Oct). That turned "memory squeezed longer in 2027" into a toss-up.
+- Result (base case; % = share of 20,000 tests): layers short at takeoff go 6 -> 8 of 8 (2027) and 2 -> 6 (2028). The total
+  extra shortage is similar (84 vs 90 layer-months), but it moves. Longer in the 2027 case: glass cloth 84%, MLCCs 72%,
+  CPUs 61% (flips if Intel's shortage lasts to mid-2028). Longer in the 2028 case: power gear 75%, fab tools 70%, lasers 61%.
+  No clear lean: memory, hard drives. If chip demand drops instead, 2028 has more oversupply (96%, never less).
+- Source checks on 11-30 that correct this folder's notes: the MLCC capacity slip names no company (ETNews via TrendForce).
+  Large transformers take "as long as four years"; ">160 weeks" is not on the cited page. GE Vernova's 122 GW (orders plus
+  reservations) is confirmed, but the 64 GW firm figure is not in its Q3 release or Utility Dive. The page cited for AMD's
+  "secured 2027 supply" was blocked (403), so it's unverified. Confirmed: Nittobo July 2027 and 3.6x by FY2029 (to
+  Mar 2030), Taiwan Glass to end-2027, Intel into fiscal 2028, ASML 2027-28, Seagate through 2028, Samsung's 2027 HBM sold out.
+- Next: Anthropic's next figure for the Claude-led share of its R&D (26% in August); refresh after Micron (mid-Dec).
+
 ## Pipeline (rerun order)
 lanes → enrich.py (merge + Cockpit fundamentals) → tv_eval.cjs scan (needs TradingView with CDP :9222) →
 build_table.py → build_outputs.py (judgment layer: THEMES, NEW_LIST, LISTS; asserts no live symbol dropped) →
