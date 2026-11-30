@@ -196,7 +196,7 @@ h1{font-size:22px;margin:0 0 2px}
    drive every view; a second pair (savings buy more compute / chip demand drops) drives Supply layers and Markets.
    Always labelled "AI takeoff": on this site RSI is the chart indicator.
    Placement: a board in window.CV_BOARDS (contract: state/briefs/cv-revamp.md), order 62, right after AI compute economics.
-   Link: #company=NVDA&sec=market&board=takeoff. Supplier names open that company; the open company's layer is marked. Memory
+   Link: #company=NVDA&sec=market&board=takeoff. Supplier names open that company's Overview; the open company's layer is marked. Memory
    share prices and forward P/E are the site's own rows (cvIndex), never typed in.
    Model: levels per half-year, 1H27 to 2H31: 3 short · 2 tight · 1 easing · 0 balanced · -1 oversupply. Takeoff on 1 July adds
    `pull` levels until plants ordered then open (`lead` half-years), or takes them off for 4 half-years once signed orders end
@@ -575,7 +575,16 @@ h1{font-size:22px;margin:0 0 2px}
     });
     if (st.v === 'bas') genDraw();
   }
+  function openCo(e, sym) {                                         // a supplier opens on its Overview, not back on this board
+    if (typeof CV !== 'object' || !CV || typeof cvGo !== 'function') return;
+    e.preventDefault(); e.stopPropagation();
+    if (CV.S && CV.S.symbol === sym && typeof cvSetSec === 'function') { cvSetSec('overview'); return; }
+    CV.sec = 'overview';                                            // cvGo writes the new hash from CV.sec
+    cvGo(sym);
+  }
   function onClick(e) {
+    const co = e.target.closest && e.target.closest('[data-cvgo]');
+    if (co) { openCo(e, co.dataset.cvgo); return; }
     const b = e.target.closest && e.target.closest('[data-tk-y],[data-tk-v],[data-tk-c],[data-tk-g]');
     if (!b) return;
     const d = b.dataset;
