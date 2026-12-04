@@ -1,16 +1,16 @@
 {
- "as_of": "2026-10-06",
- "built_utc": "2026-10-08T06:37:41+00:00",
+ "as_of": "2026-11-30",
+ "built_utc": "2026-12-01T03:36:17+00:00",
  "model": "M-024 Bottleneck Beneficiaries (AI build-out)",
  "decision": "results/MODEL_DECISION_v1.md s2 (two layers kept apart)",
  "universe": {
   "rule": "US filers active in >= 1 core AI theme in the month (merged PIT spells, data/theme_universe_core_union_active.parquet)",
-  "month": "2026-10",
+  "month": "2026-11",
   "last_evaluated_quarter_end": "2026-09",
   "members": 447,
-  "scored_by_m001": 376,
-  "unscored": 71,
-  "floored": 329,
+  "scored_by_m001": 373,
+  "unscored": 74,
+  "floored": 316,
   "liquidity_floor": {
    "dvol_usd_m_per_day": 10.0,
    "price_usd": 5.0
@@ -24,7 +24,12 @@
    "capacity": 145,
    "pivot": 31
   },
-  "theme_spell_mismatch": []
+  "theme_spell_mismatch": [
+   "CHPT",
+   "GSIT",
+   "UUUU",
+   "XLAB"
+  ]
  },
  "ranking": {
   "column": "score",
@@ -52,9 +57,9 @@
   "rpo_accel_flag": 20,
   "contract_event_recent_365d": 23,
   "mcap_src": {
-   "pit": 271,
-   "tv": 112,
-   "none": 64
+   "pit": 266,
+   "tv": 108,
+   "none": 73
   }
  },
  "constraints": {
@@ -201,9 +206,9 @@
   }
  },
  "rpo": {
-  "fdate": "2026-10-06",
-  "decile_pool": 387,
-  "top_decile_threshold": 0.1878
+  "fdate": "2026-11-30",
+  "decile_pool": 388,
+  "top_decile_threshold": 0.1789
  },
  "sources": [
   {
@@ -215,13 +220,13 @@
   {
    "name": "PIT theme spells (lane D-U, EDGAR full text)",
    "path": "data/theme_universe_pit.parquet",
-   "file_date": "2026-10-08"
+   "file_date": "2026-12-01"
   },
   {
    "name": "M-001 scores (US rows)",
    "path": "../growth-model/results/scores_today_v5.csv",
-   "data_date": "2026-10-06",
-   "file_date": "2026-10-07"
+   "data_date": "2026-11-30",
+   "file_date": "2026-12-01"
   },
   {
    "name": "R1 beneficiaries",
@@ -239,7 +244,7 @@
    "name": "Tightness indicators",
    "path": "data/tightness_indicators.csv",
    "latest_publication": "2026-09-24",
-   "evaluated_as_of": "2026-10-06",
+   "evaluated_as_of": "2026-11-30",
    "file_date": "2026-10-08"
   },
   {
@@ -253,14 +258,14 @@
   {
    "name": "PIT market cap",
    "path": "data/mcap_pit_us.parquet",
-   "data_date": "2026-10-06",
-   "file_date": "2026-10-08"
+   "data_date": "2026-11-30",
+   "file_date": "2026-12-01"
   },
   {
    "name": "Booked demand (XBRL RPO)",
    "path": "data/booked_demand_us.parquet",
-   "data_date": "2026-10-06",
-   "file_date": "2026-10-08"
+   "data_date": "2026-11-30",
+   "file_date": "2026-12-01"
   },
   {
    "name": "8-K contract events (lane D-N layer N)",
@@ -274,7 +279,7 @@
   {
    "name": "Cockpit universe (name/sector fallback)",
    "path": "../sp500-dashboard/data/universe.csv",
-   "file_date": "2026-10-08"
+   "file_date": "2026-12-01"
   }
  ],
  "layers": {

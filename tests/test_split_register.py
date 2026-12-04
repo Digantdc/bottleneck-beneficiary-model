@@ -11,7 +11,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-ROOT = "~/Trading View/bottleneck-beneficiary-model"
+ROOT = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
 sys.path.insert(0, os.path.join(ROOT, "code"))
 import build_split_register_us as B  # noqa: E402
 

@@ -11,8 +11,8 @@ Conventions (stated once, used everywhere):
 import json, os
 import numpy as np, pandas as pd
 
-ROOT = "~/Trading View/bottleneck-beneficiary-model"
-GM = "~/Trading View/growth-model"
+ROOT = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
+GM = os.path.expanduser("~/Trading View/growth-model")
 PX = os.path.join(GM, "data", "dataset_deep_v4a.parquet")
 OUT = os.path.join(ROOT, "validation", "v1", "out")
 os.makedirs(OUT, exist_ok=True)

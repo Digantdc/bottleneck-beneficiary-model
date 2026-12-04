@@ -32,8 +32,8 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = "~/Trading View/bottleneck-beneficiary-model"
-GM = "~/Trading View/growth-model"
+ROOT = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
+GM = os.path.expanduser("~/Trading View/growth-model")
 SRC = {"F": f"{GM}/data/sec_facts_wide.parquet", "G": f"{GM}/data/dataset_deep_v4a.parquet",
        "R1": f"{ROOT}/research/R1_beneficiaries.csv", "BD": f"{ROOT}/code/build_booked_demand_us.py"}
 OUT_T = f"{ROOT}/data/layer_T.parquet"

@@ -24,7 +24,7 @@ import sys
 
 import pandas as pd
 
-ROOT = "~/Trading View/bottleneck-beneficiary-model"
+ROOT = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
 CSV = f"{ROOT}/data/tightness_indicators.csv"
 R1 = f"{ROOT}/research/R1_beneficiaries.csv"
 SPEC_COLS = ["indicator", "segment", "source_url", "cadence", "latest_value", "latest_date", "publication_date",

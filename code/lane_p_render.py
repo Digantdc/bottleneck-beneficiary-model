@@ -2,7 +2,7 @@
 """Lane P renderer: results/problem_statement_v0.json -> results/problem_statement_v0.md (<= 220 lines) and adds the verdict and
 recommendation text to the JSON. Run after code/lane_p_problem_statement.py. Narrative numbers are read from the JSON."""
 import json, os
-BB = "~/Trading View/bottleneck-beneficiary-model"
+BB = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
 JP = os.path.join(BB, "results", "problem_statement_v0.json"); MP = os.path.join(BB, "results", "problem_statement_v0.md")
 R = json.load(open(JP)); M = R["meta"]; U = R["universes"]; T = R["theme"]; O = R["owner_names"]; PT = R["profit_table"]
 def P(x, d=1): return "n/a" if x is None else f"{100 * x:.{d}f}%"

@@ -8,3 +8,4 @@ validation/*/out/*.parquet
 __pycache__/
 *.pyc
 .pytest_cache/
+.DS_Store

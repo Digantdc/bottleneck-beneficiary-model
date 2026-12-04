@@ -43,11 +43,11 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = "~/Trading View/bottleneck-beneficiary-model"
-GM = "~/Trading View/growth-model"
+ROOT = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
+GM = os.path.expanduser("~/Trading View/growth-model")
 SRC = {"F": f"{GM}/data/sec_facts_wide.parquet", "P": f"{GM}/data/ohlcv_deep.parquet",
        "G": f"{GM}/data/dataset_deep_v4a.parquet",
-       "T": "~/Trading View/sp500-dashboard/web/data/fundamentals.json"}
+       "T": os.path.expanduser("~/Trading View/sp500-dashboard/web/data/fundamentals.json")}
 OUT_REG = f"{ROOT}/data/split_register_us.parquet"
 OUT_CAND = f"{ROOT}/data/split_candidates_us.parquet"
 OUT_MCAP = f"{ROOT}/data/mcap_pit_us.parquet"
@@ -1044,7 +1044,7 @@ def write_doc(reg_all, val, mc):
     w("")
     w("## Reproduce")
     w("```")
-    w('cd "~/Trading View/bottleneck-beneficiary-model"')
+    w('cd ~/"Trading View/bottleneck-beneficiary-model"')
     w("nohup python3 code/build_split_register_us.py > state/lane_dm_build.log 2>&1 &   # ~1-2 min, writes "
       "state/lane_dm_build.done")
     w("python3 -m pytest -q tests/test_split_register.py")

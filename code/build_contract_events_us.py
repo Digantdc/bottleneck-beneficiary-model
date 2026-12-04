@@ -42,8 +42,8 @@ import pyarrow.parquet as pq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from edgar_cache_n import BudgetExceeded, CacheMiss, Fetcher, NotFound, Throttled  # noqa: E402
 
-ROOT = Path("~/Trading View/bottleneck-beneficiary-model")
-GM = Path("~/Trading View/growth-model")
+ROOT = Path("~/Trading View/bottleneck-beneficiary-model").expanduser()
+GM = Path("~/Trading View/growth-model").expanduser()
 SRC = {"G": GM / "data/dataset_deep_v4a.parquet", "E": GM / "data/edgar_8k_events.parquet",
        "Z": GM / "data/edgar/submissions.zip", "F": GM / "data/sec_facts_wide.parquet",
        "CU": ROOT / "data/theme_universe_core_union.parquet", "TP": ROOT / "data/theme_universe_pit.parquet",

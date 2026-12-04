@@ -15,7 +15,7 @@ POINT-IN-TIME theme universe: for every listed name, the month it became a membe
   curated          : research/R1_beneficiaries.csv via merge_curated(); NOT point-in-time (pit = False).
 
 Run (detached-friendly; every FTS response is cached under data/edgar_fts/, so reruns are free):
-  cd "~/Trading View/bottleneck-beneficiary-model"
+  cd ~/"Trading View/bottleneck-beneficiary-model"
   source ../sp500-dashboard/pipeline/env.sh            # SEC_CONTACT -> SEC User-Agent (fair-access rule)
   nohup python3 code/build_theme_universe.py > state/du_build.log 2>&1 &
   cat state/du_build.done                               # written last, JSON summary

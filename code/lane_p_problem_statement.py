@@ -20,7 +20,7 @@ import numpy as np, pandas as pd
 T0 = time.time()
 def log(m): print(f"[{time.time()-T0:6.1f}s] {m}", flush=True)
 
-TV = "~/Trading View"
+TV = os.path.expanduser("~/Trading View")
 GM = os.path.join(TV, "growth-model"); BB = os.path.join(TV, "bottleneck-beneficiary-model")
 SRC = {"P": os.path.join(GM, "data", "dataset_global_v5.parquet"),
        "U": os.path.join(TV, "sp500-dashboard", "data", "universe.csv"),

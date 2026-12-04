@@ -16,10 +16,10 @@ import time
 import numpy as np
 import pandas as pd
 
-ROOT = "~/Trading View/bottleneck-beneficiary-model"
+ROOT = os.path.expanduser("~/Trading View/bottleneck-beneficiary-model")
 SRC = {"B": f"{ROOT}/data/booked_demand_us.parquet",
-       "G": "~/Trading View/growth-model/data/dataset_deep_v4a.parquet",
-       "U": "~/Trading View/sp500-dashboard/data/universe.csv"}
+       "G": os.path.expanduser("~/Trading View/growth-model/data/dataset_deep_v4a.parquet"),
+       "U": os.path.expanduser("~/Trading View/sp500-dashboard/data/universe.csv")}
 OUT_J = f"{ROOT}/results/h1_booked_demand_v0.json"
 OUT_M = f"{ROOT}/results/h1_booked_demand_v0.md"
 DONE = f"{ROOT}/state/lane_db_eval.done"
