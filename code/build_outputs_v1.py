@@ -4,7 +4,9 @@
 The product is the one decided in results/MODEL_DECISION_v1.md s2, two layers kept apart:
   QUANTITATIVE (validated use) - the point-in-time core AI universe: US filers whose own filings use a core theme's language
       (data/theme_universe_core_union_active.parquet, open spells; themes from data/theme_universe_pit.parquet), ranked INSIDE
-      the universe by the validated price model M-001 (s150_raw of the US rows of growth-model/results/scores_today_v5.csv).
+      the universe by the v4/v5 score of the price model M-001 (s150_raw of the US rows of growth-model/results/scores_today_v5.csv).
+      M-001 itself moved to v6.1 on 2026-12-11. Registered test of both orders in this universe, 2016-2025: NO PROVEN ORDER (IC difference
+      +0.079 [-0.079, +0.297], results/m001_order_2026_12.json), so the order stays until the owner decides. M024_ORDER=serving follows M-001.
   JUDGMENT (information, never a rank) - R1 segment -> section-R constraint and its indicator status (data/tightness_indicators.csv
       through code/update_tightness_indicators.py), verified deals (research/R2_deals.csv) and their value / market cap
       (data/mcap_pit_us.parquet), RPO acceleration (data/booked_demand_us.parquet), 8-K contract recency (data/layer_N_us.parquet
@@ -362,10 +364,31 @@ def thesis_for(r, n_ranked):
     return "; ".join(parts)
 
 
+def serving_scores(src=SRC):
+    """US rows of the M-001 scores that order this universe, with the ranking column as `order_score`. Default: the v4/v5 file;
+    M024_ORDER=serving: the version M-001 serves (growth-model/MODEL_CARD.json outputs.source). -> (frame, path, version, column)"""
+    path, ver, col = src["m001"], "v4/v5", "s150_raw"
+    gm = os.path.dirname(os.path.dirname(str(src["m001"])))
+    try:
+        if os.environ.get("M024_ORDER", "v5") != "serving": raise LookupError("order kept on v4/v5")
+        card = json.load(open(os.path.join(gm, "MODEL_CARD.json")))
+        feed = os.path.join(gm, card["outputs"]["source"])
+        if os.path.exists(feed) and os.path.basename(feed) != os.path.basename(str(src["m001"])):
+            path, ver, col = feed, str(card.get("version")), "score"
+    except LookupError: pass
+    except Exception as e:                                   # no card: the old file still gives an order, and the meta says so
+        print(f"WARN M-001 serving pointer not read ({type(e).__name__}); using {os.path.basename(str(path))}")
+    d = pd.read_csv(path)
+    us = d[d.market == "US"].drop_duplicates("symbol").set_index("symbol").copy()
+    us["order_score"] = pd.to_numeric(us[col], errors="coerce")
+    for c in ("serving_model", "validation"):
+        if c not in us: us[c] = f"M-001 {ver}" if c == "serving_model" else ""
+    return us, path, ver, col
+
+
 # ------------------------------------------------------------------ build
 def build(src=SRC):
-    m001_all = pd.read_csv(src["m001"])
-    us = m001_all[m001_all.market == "US"].drop_duplicates("symbol").set_index("symbol")
+    us, m001_path, m001_ver, m001_col = serving_scores(src)
     as_of = str(pd.to_datetime(us.fdate).max().date())
     month = as_of[:7]
 
@@ -389,7 +412,7 @@ def build(src=SRC):
     df["sector"] = [sectors.get(s) or "" for s in syms]
 
     # quantitative layer: M-001 score inside the universe
-    df["score"] = pd.to_numeric(us.s150_raw.reindex(syms), errors="coerce").values
+    df["score"] = us.order_score.reindex(syms).values
     df["rank_in_universe"] = rank_within(df["score"])
     df["rank_m001_us"] = us.rank_mkt.reindex(syms).astype("Int64").values
     df["dvol_m"] = pd.to_numeric(us.dvol_m.reindex(syms), errors="coerce").values
@@ -453,11 +476,12 @@ def build(src=SRC):
         df[c] = pd.to_numeric(df[c], errors="coerce").round(nd)
     out = df[COLUMNS].copy()
 
-    meta = make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked)
+    meta = make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked, m001=(m001_path, m001_ver, m001_col))
     return out, meta
 
 
-def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked):
+def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked, m001):
+    m001_path, m001_ver, m001_col = m001
     active = pd.read_parquet(src["universe"])
     last_eval = max(str(active.entry_month.max()), str(active.exit_month.dropna().max()))
     r2 = pd.read_csv(src["deals"])
@@ -485,7 +509,7 @@ def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate
             "themes": {t: int(themes_now.get(t, 0)) for t in CORE},
             "theme_spell_mismatch": mismatch,
         },
-        "ranking": {"column": "score", "source": "M-001 s150_raw (US rows)", "serving_model": sorted(us.serving_model.dropna().unique().tolist()),
+        "ranking": {"column": "score", "source": f"M-001 {m001_ver} {m001_col} (US rows)", "m001_version": m001_ver, "serving_model": sorted(us.serving_model.dropna().unique().tolist()),
                     "m001_validation": sorted(us.validation.dropna().unique().tolist()), "rank_column": "rank_in_universe",
                     "screen_column": "in_universe_floored", "note": "rank_in_universe and score are the only rank columns; "
                     "every other column is information (JUDGMENT) or context"},
@@ -508,7 +532,7 @@ def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate
         "sources": [
             {"name": "PIT core AI universe (merged spells)", "path": _rel(src["universe"]), "data_through": last_eval, "file_date": _mtime(src["universe"])},
             {"name": "PIT theme spells (lane D-U, EDGAR full text)", "path": _rel(src["spells"]), "file_date": _mtime(src["spells"])},
-            {"name": "M-001 scores (US rows)", "path": _rel(src["m001"]), "data_date": as_of, "file_date": _mtime(src["m001"])},
+            {"name": f"M-001 {m001_ver} scores (US rows)", "path": _rel(m001_path), "data_date": as_of, "file_date": _mtime(m001_path)},
             {"name": "R1 beneficiaries", "path": _rel(src["r1"]), "latest_evidence_date": str(r1_dates.max().date()) if r1_dates.notna().any() else None,
              "file_date": _mtime(src["r1"])},
             {"name": "R1 supply-chain map, section R", "path": _rel(src["r1_map"]), "as_of": map_asof, "file_date": _mtime(src["r1_map"])},
