@@ -266,7 +266,7 @@
      "unit": "%",
      "ci": null,
      "vs": "bar 37% (2x base)",
-     "window": "Q5-12m · top-10 per month · strictly active PIT universe 2019-25 · best configuration tested",
+     "window": "Q5-12m · top-10 per month · strictly active PIT universe 2019-25 · best configuration tested · measured on the Moonshot order; the list is ordered by company size since D-023 (2026-12-17), so its top 10 are not this configuration",
      "source": "results/MODEL_DECISION_v1.md §3",
      "measurable": true,
      "reason": null
@@ -280,7 +280,7 @@
      "window": null,
      "source": "results/MODEL_DECISION_v1.md §1",
      "measurable": false,
-     "reason": "not recorded for M-001's order inside the universe; price sorts there earn +1 to +3 pp"
+     "reason": "no rank claim: the list is ordered by company size since D-023 (2026-12-17); M-001's order inside the universe was never recorded (price sorts there earn +1 to +3 pp)"
     }
    ]
   },
