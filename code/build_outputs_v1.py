@@ -3,19 +3,28 @@
 
 The product is the one decided in results/MODEL_DECISION_v1.md s2, two layers kept apart:
   QUANTITATIVE (validated use) - the point-in-time core AI universe: US filers whose own filings use a core theme's language
-      (data/theme_universe_core_union_active.parquet, open spells; themes from data/theme_universe_pit.parquet), ranked INSIDE
-      the universe by the v4/v5 score of the price model M-001 (s150_raw of the US rows of growth-model/results/scores_today_v5.csv).
-      M-001 itself moved to v6.1 on 2026-12-11. Registered test of both orders in this universe, 2016-2025: NO PROVEN ORDER (IC difference
-      +0.079 [-0.079, +0.297], results/m001_order_2026_12.json), so the order stays until the owner decides. M024_ORDER=serving follows M-001.
+      (data/theme_universe_core_union_active.parquet, open spells; themes from data/theme_universe_pit.parquet), listed in ORDER OF
+      COMPANY SIZE: market cap in USD billions (mcap_b), largest first, exact ties by symbol (owner decision D-023, 2026-12-17).
+      Until then the order was the older v4/v5 score of the price model M-001 (s150_raw). M-001 moved to v6.1 on 2026-12-11 and the
+      two versions order this universe almost oppositely; the registered test of both inside it found NO PROVEN ORDER (IC 0.108 live
+      vs 0.029 older over 116 monthly cohorts 2016-2025, difference +0.079 [-0.079, +0.297]; the older order won 2019, 2020, 2024 and
+      2025: results/m001_order_2026_12.json). Neither score decides what is read first, so both ranks inside the universe are CONTEXT
+      columns: rank_moonshot_v5 (older v4/v5 score) and rank_moonshot_live (the version M-001 serves; growth-model MODEL_CARD.json
+      outputs.source), with their raw scores score_moonshot_v5 / score_moonshot_live.
+      mcap_b = the Cockpit's market cap carried in M-001's v5 score file (fundamentals feed, one source dated as_of; mcap_src tv);
+      SEC point-in-time shares x price (data/mcap_pit_us.parquet, lane D-N trust rule; mcap_src pit) only where that is blank.
   JUDGMENT (information, never a rank) - R1 segment -> section-R constraint and its indicator status (data/tightness_indicators.csv
-      through code/update_tightness_indicators.py), verified deals (research/R2_deals.csv) and their value / market cap
-      (data/mcap_pit_us.parquet), RPO acceleration (data/booked_demand_us.parquet), 8-K contract recency (data/layer_N_us.parquet
-      when lane D-N has built it) and a thesis string per name.
-No judgment column changes the order: rank_in_universe and score are the only rank columns.
+      through code/update_tightness_indicators.py), verified deals (research/R2_deals.csv) and their value / market cap,
+      RPO acceleration (data/booked_demand_us.parquet), 8-K contract recency (data/layer_N_us.parquet when lane D-N has built it)
+      and a thesis string per name.
+No judgment or context column changes the order: rank_in_universe (by mcap_b) is the only order column.
 
 Writes results/outputs_today_v1.csv (one row per current member) and results/outputs_meta_v1.json, atomically.
+Research orders: M024_ORDER=v5 (older Moonshot score) or M024_ORDER=serving (live Moonshot score), or --order, rebuild the same table
+in that order and write results/outputs_today_v1_order_<v5|serving>.csv + ..._meta.json beside it, never the published list.
+M024_ORDER=size (or unset) is the published default.
 Offline: local files only, no network. Paths resolve relative to this repo and its sibling repos (growth-model, sp500-dashboard).
-Run:  python3 code/build_outputs_v1.py [--top 15]
+Run:  python3 code/build_outputs_v1.py [--top 15] [--order size|v5|serving]
 """
 import argparse
 import importlib.util
@@ -34,7 +43,9 @@ PROJ = ROOT.parent
 SRC = {
     "universe": ROOT / "data/theme_universe_core_union_active.parquet",   # merged core spells, strictly active months
     "spells": ROOT / "data/theme_universe_pit.parquet",                    # per-theme PIT spells (lane D-U)
-    "m001": PROJ / "growth-model/results/scores_today_v5.csv",             # M-001 scores (US rows = v4 serving model)
+    "m001": PROJ / "growth-model/results/scores_today_v5.csv",             # M-001 older scores (US rows = v4 model) + market data
+    "m001_card": PROJ / "growth-model/MODEL_CARD.json",                    # outputs.source = the scores M-001 serves (live)
+    "order_test": ROOT / "results/m001_order_2026_12.json",                # registered test of both Moonshot orders (D-023)
     "r1": ROOT / "research/R1_beneficiaries.csv",
     "r1_map": ROOT / "research/R1_supply_chain_map.md",
     "tightness": ROOT / "data/tightness_indicators.csv",
@@ -58,6 +69,16 @@ MCAP_TRUST = ("high", "medium")            # lane D-N's trust rule: high/medium 
 MCAP_MAX_AGE_DAYS = 45
 RECENT_CONTRACT_DAYS = 365                 # the thesis mentions an 8-K contract only when it is this recent
 RPO_DECILE_MIN_NAMES = 20
+MCAP_DP = 6                                # mcap_b written to $1K: the Hub re-sorts on it, so near-ties must not round together
+
+# The list's order (M024_ORDER / --order). size = the published default (owner decision D-023, 2026-12-17); v5 and serving are
+# research orders by a Moonshot score and write side files (out_paths), never the published list.
+DEFAULT_ORDER = "size"
+ORDERS = {"size": ("mcap_b", "company size (market cap, largest first)", "size rank", "no market cap"),
+          "v5": ("score_moonshot_v5", "older Moonshot score (M-001 v4/v5 s150_raw)", "older-Moonshot rank", "not scored by M-001 v4/v5"),
+          "serving": ("score_moonshot_live", "live Moonshot score (the version M-001 serves)", "live-Moonshot rank",
+                      "not scored by the live M-001")}          # order -> (order column, label, thesis rank text, why unranked)
+CONTEXT_TIP = "context — neither Moonshot score is proven inside this group (D-023)"
 
 # Short labels for research/R1_supply_chain_map.md section R (rows 1-15); test_outputs_v1 checks they stay aligned.
 CONSTRAINT_SHORT = {
@@ -102,13 +123,14 @@ SEG2CON = {
     "eda-ip": 15, "eda-test": 15,
 }
 
-QUANT_COLS = ["symbol", "name", "market", "sector", "in_universe", "member_since", "themes", "score", "rank_in_universe",
-              "rank_m001_us", "floored", "in_universe_floored"]
+QUANT_COLS = ["symbol", "name", "market", "sector", "in_universe", "member_since", "themes", "rank_in_universe", "mcap_b",
+              "mcap_src", "floored", "in_universe_floored"]
+CONTEXT_RANK_COLS = ["rank_moonshot_v5", "rank_moonshot_live"]   # D-023: both Moonshot ranks inside the universe, context only
 JUDGMENT_COLS = ["segment_r1", "constraint", "constraint_id", "constraint_ids_all", "constraint_basis", "constraint_status",
                  "constraint_detail", "deals_verified_n", "deals_value_usd_m", "deals_value_to_mcap", "deals_last", "deals_kinds",
                  "rpo_accel", "rpo_accel_flag", "contract_event_recent", "thesis"]
-CONTEXT_COLS = ["dvol_m", "mcap_b", "mcap_src"]
-COLUMNS = QUANT_COLS + JUDGMENT_COLS + CONTEXT_COLS
+CONTEXT_COLS = ["dvol_m", "score_moonshot_v5", "score_moonshot_live"]
+COLUMNS = QUANT_COLS + CONTEXT_RANK_COLS + JUDGMENT_COLS + CONTEXT_COLS
 
 
 # ------------------------------------------------------------------ helpers
@@ -269,8 +291,11 @@ def deals_summary(r2, as_of):
 
 
 def mcap_table(mc, tv_mcap_b, symbols, as_of):
-    """Latest data/mcap_pit_us.parquet value at or before as_of when trusted (lane D-N rule, <= 45 days old); else TradingView's
-    market cap from the M-001 file (ADR ratios and dual classes break SEC share counts); else blank."""
+    """Market cap, USD billions. First the Cockpit's market cap carried in the M-001 file (mcap_src 'tv': one source, dated as_of,
+    and ADR ratios and dual share classes are already handled there, where SEC share counts break); else the latest
+    data/mcap_pit_us.parquet value at or before as_of when trusted (lane D-N rule: high/medium confidence, not a 20-F/40-F/6-K filer,
+    no turnover flag, <= 45 days old; mcap_src 'pit'); else blank. The SEC value led until D-023 (2026-12-17); now that size orders
+    the list, the single dated source leads (the SEC value was up to 45 days older and missed share classes, e.g. BX)."""
     as_of = pd.Timestamp(as_of)
     m = mc[(mc.fdate <= as_of) & mc.mcap_pit_usd.notna() & mc.symbol.isin(symbols)]
     m = m.sort_values("fdate").groupby("symbol").tail(1).set_index("symbol")
@@ -278,10 +303,11 @@ def mcap_table(mc, tv_mcap_b, symbols, as_of):
           & ((as_of - m.fdate).dt.days <= MCAP_MAX_AGE_DAYS))
     rows = []
     for s in symbols:
-        if s in m.index and bool(ok.get(s, False)):
+        tv = _num(tv_mcap_b.get(s))
+        if tv is not None and tv > 0:
+            rows.append((s, tv, "tv"))
+        elif s in m.index and bool(ok.get(s, False)):
             rows.append((s, float(m.at[s, "mcap_pit_usd"]) / 1e9, "pit"))
-        elif _num(tv_mcap_b.get(s)) is not None:
-            rows.append((s, float(tv_mcap_b[s]), "tv"))
         else:
             rows.append((s, np.nan, ""))
     return pd.DataFrame(rows, columns=["symbol", "mcap_b", "mcap_src"]).set_index("symbol")
@@ -319,7 +345,11 @@ def _fmt_ratio(x):
     return "<0.01x" if x < 0.005 else f"{x:.2f}x"
 
 
-def thesis_for(r, n_ranked):
+def _fmt_cap(b):
+    return f"${b / 1000:.2f}T" if b >= 1000 else f"${b:.0f}B" if b >= 10 else f"${b:.1f}B" if b >= 0.1 else f"${b * 1000:.0f}M"
+
+
+def thesis_for(r, n_ranked, order=DEFAULT_ORDER):
     themes = [t for t in str(r.get("themes") or "").split("|") if t]
     parts = [(" + ".join(THEME_LABEL.get(t, t) for t in themes) or "themes n/a") + f" (member since {r.get('member_since')})"]
     cid = r.get("constraint_id")
@@ -353,43 +383,94 @@ def thesis_for(r, n_ranked):
     days = _num(r.get("contract_event_recent"))
     if days is not None and days <= RECENT_CONTRACT_DAYS:
         parts.append(f"contract 8-K {int(days)}d ago")
+    _, _, rank_txt, why_na = ORDERS[order]
     rk = r.get("rank_in_universe")
     if pd.notna(rk):
-        q = f"quant rank {int(rk)} of {n_ranked} by the validated price model (M-001)"
+        q = f"{rank_txt} {int(rk)} of {n_ranked}"
+        cap = _num(r.get("mcap_b"))
+        if order == "size" and cap is not None:
+            q += f" (mcap {_fmt_cap(cap)})"
         if not bool(r.get("floored")):
             q += ", below the liquidity floor"
     else:
-        q = "quant rank n/a (not scored by M-001)"
+        q = f"{rank_txt} n/a ({why_na})"
     parts.append(q)
+    ctx = [(lab, r.get(k)) for lab, k in (("older", "rank_moonshot_v5"), ("live", "rank_moonshot_live"))]
+    parts.append("Moonshot ranks (context, unproven in this group): "
+                 + ", ".join(f"{lab} {int(v) if pd.notna(v) else 'n/a'}" for lab, v in ctx))
     return "; ".join(parts)
 
 
-def serving_scores(src=SRC):
-    """US rows of the M-001 scores that order this universe, with the ranking column as `order_score`. Default: the v4/v5 file;
-    M024_ORDER=serving: the version M-001 serves (growth-model/MODEL_CARD.json outputs.source). -> (frame, path, version, column)"""
-    path, ver, col = src["m001"], "v4/v5", "s150_raw"
-    gm = os.path.dirname(os.path.dirname(str(src["m001"])))
-    try:
-        if os.environ.get("M024_ORDER", "v5") != "serving": raise LookupError("order kept on v4/v5")
-        card = json.load(open(os.path.join(gm, "MODEL_CARD.json")))
-        feed = os.path.join(gm, card["outputs"]["source"])
-        if os.path.exists(feed) and os.path.basename(feed) != os.path.basename(str(src["m001"])):
-            path, ver, col = feed, str(card.get("version")), "score"
-    except LookupError: pass
-    except Exception as e:                                   # no card: the old file still gives an order, and the meta says so
-        print(f"WARN M-001 serving pointer not read ({type(e).__name__}); using {os.path.basename(str(path))}")
+def _us_rows(path):
     d = pd.read_csv(path)
     us = d[d.market == "US"].drop_duplicates("symbol").set_index("symbol").copy()
-    us["order_score"] = pd.to_numeric(us[col], errors="coerce")
     for c in ("serving_model", "validation"):
-        if c not in us: us[c] = f"M-001 {ver}" if c == "serving_model" else ""
-    return us, path, ver, col
+        if c not in us: us[c] = ""
+    return us
+
+
+def _labels(us, col):
+    return sorted(str(v) for v in us[col].dropna().unique() if str(v))
+
+
+def m001_scores(src=SRC):
+    """Both M-001 score files, US rows indexed by symbol -> (base, live, info).
+    base = the older v4/v5 file (growth-model/results/scores_today_v5.csv): names, sectors, $ volume, price, the Cockpit's market
+           cap and the score date (as_of) for the whole list, plus the older score s150_raw;
+    live = the scores M-001 serves (growth-model/MODEL_CARD.json outputs.source, column `score`); None when the card or the file
+           cannot be read, or it points at the base file. A live file dated other than as_of is not used (its rank stays blank)."""
+    base = _us_rows(src["m001"])
+    as_of = str(pd.to_datetime(base.fdate).max().date())
+    info = {"v5": {"path": src["m001"], "version": "v4/v5", "column": "s150_raw", "as_of": as_of,
+                   "serving_model": _labels(base, "serving_model"), "validation": _labels(base, "validation"), "status": "ok"},
+            "live": {"path": None, "version": None, "column": "score", "as_of": None, "serving_model": [], "validation": [],
+                     "status": "not read"}}
+    live = None
+    try:
+        card = json.load(open(src["m001_card"]))
+        feed = Path(src["m001_card"]).parent / card["outputs"]["source"]
+        if not feed.exists() or feed.name == Path(src["m001"]).name:
+            raise FileNotFoundError(f"live feed {feed.name} missing or the same file as the v4/v5 scores")
+        live = _us_rows(feed)
+        l_asof = str(pd.to_datetime(live.fdate).max().date()) if "fdate" in live else None
+        info["live"].update(path=feed, version=str(card.get("version")), as_of=l_asof,
+                            serving_model=_labels(live, "serving_model"), validation=_labels(live, "validation"), status="ok")
+        if l_asof != as_of:
+            info["live"]["status"] = f"not used: live scores dated {l_asof}, the list's market data {as_of}"
+            live = None
+    except Exception as e:                                   # the list still builds; the live context rank stays blank and the meta says why
+        info["live"]["status"] = f"not read ({type(e).__name__}: {str(e)[:120]})"
+    if info["live"]["status"] != "ok":
+        print(f"WARN live M-001 scores {info['live']['status']}; rank_moonshot_live left blank")
+    return base, live, info
+
+
+def order_evidence(path):
+    """The registered test of both Moonshot orders inside this universe (results/m001_order_2026_12.json), for the meta."""
+    try:
+        d = json.load(open(path))
+    except Exception:
+        return None
+    keep = ("cohorts", "first", "last", "ic_new", "ic_old", "d_ic", "verdict")
+    yrs = d.get("by_year") or {}
+    return {**{k: d.get(k) for k in keep}, "older_order_won": sorted(y for y, v in yrs.items() if v.get("ic_old", 0) > v.get("ic_new", 0)),
+            "path": _rel(path)}
+
+
+def out_paths(order):
+    """The published list for the default order; side files for a research order (never the published list)."""
+    if order == DEFAULT_ORDER:
+        return OUT_CSV, OUT_META
+    return ROOT / f"results/outputs_today_v1_order_{order}.csv", ROOT / f"results/outputs_today_v1_order_{order}_meta.json"
 
 
 # ------------------------------------------------------------------ build
-def build(src=SRC):
-    us, m001_path, m001_ver, m001_col = serving_scores(src)
-    as_of = str(pd.to_datetime(us.fdate).max().date())
+def build(src=SRC, order=None):
+    order = order or os.environ.get("M024_ORDER") or DEFAULT_ORDER
+    if order not in ORDERS:
+        raise SystemExit(f"M024_ORDER/--order {order!r}: use one of {', '.join(ORDERS)}")
+    us, live, m001 = m001_scores(src)
+    as_of = m001["v5"]["as_of"]
     month = as_of[:7]
 
     active = pd.read_parquet(src["universe"])
@@ -411,13 +492,26 @@ def build(src=SRC):
     df["name"] = [names.get(s) or sec_names.get(s) or "" for s in syms]
     df["sector"] = [sectors.get(s) or "" for s in syms]
 
-    # quantitative layer: M-001 score inside the universe
-    df["score"] = us.order_score.reindex(syms).values
-    df["rank_in_universe"] = rank_within(df["score"])
-    df["rank_m001_us"] = us.rank_mkt.reindex(syms).astype("Int64").values
+    # market cap: the order (D-023). Rounded before ranking, so sorting the file by mcap_b (desc) then symbol gives rank_in_universe.
+    mc = pd.read_parquet(src["mcap"], columns=["fdate", "symbol", "mcap_pit_usd", "confidence", "foreign_form", "mcap_flag"])
+    mct = mcap_table(mc, pd.to_numeric(us.mcap_b, errors="coerce").to_dict(), syms, as_of)
+    df["mcap_b"] = mct.mcap_b.reindex(syms).round(MCAP_DP).values
+    df["mcap_src"] = mct.mcap_src.reindex(syms).values
+
+    # context: both Moonshot scores and their ranks inside the universe (1 = highest; ties by symbol). Never the order (D-023).
+    df["score_moonshot_v5"] = pd.to_numeric(us.s150_raw.reindex(syms), errors="coerce").values
+    df["score_moonshot_live"] = (pd.to_numeric(live["score"].reindex(syms), errors="coerce").values if live is not None
+                                 else np.full(len(syms), np.nan))
+    df["rank_moonshot_v5"] = rank_within(df["score_moonshot_v5"])
+    df["rank_moonshot_live"] = rank_within(df["score_moonshot_live"])
+
+    # quantitative layer: the order (company size by default) and the liquidity floor behind the Hub screen
+    order_col = ORDERS[order][0]
+    df["rank_in_universe"] = rank_within(df[order_col])
     df["dvol_m"] = pd.to_numeric(us.dvol_m.reindex(syms), errors="coerce").values
     price = pd.to_numeric(us.price_usd.reindex(syms), errors="coerce").values
-    df["floored"] = (df.dvol_m.fillna(0).values >= FLOOR_DVOL_M) & (np.nan_to_num(price) >= FLOOR_PRICE) & df.score.notna().values
+    df["floored"] = ((df.dvol_m.fillna(0).values >= FLOOR_DVOL_M) & (np.nan_to_num(price) >= FLOOR_PRICE)
+                     & df[order_col].notna().values)              # a screened name always has an order value
     df["in_universe_floored"] = df.in_universe & df.floored
     n_ranked = int(df.rank_in_universe.notna().sum())
 
@@ -441,16 +535,12 @@ def build(src=SRC):
                            if p and cst[p][2] and cst[p][0] != "no data" else ""
                            for p, _, _ in rows]
 
-    # deals and market cap
+    # deals against market cap
     dl = deals_summary(pd.read_csv(src["deals"]), as_of).reindex(syms)
     df["deals_verified_n"] = dl.deals_verified_n.fillna(0).astype(int).values
     df["deals_value_usd_m"] = dl.deals_value_usd_m.values
     df["deals_last"] = dl.deals_last.fillna("").values
     df["deals_kinds"] = dl.deals_kinds.fillna("").values
-    mc = pd.read_parquet(src["mcap"], columns=["fdate", "symbol", "mcap_pit_usd", "confidence", "foreign_form", "mcap_flag"])
-    mct = mcap_table(mc, pd.to_numeric(us.mcap_b, errors="coerce").to_dict(), syms, as_of)
-    df["mcap_b"] = mct.mcap_b.reindex(syms).values
-    df["mcap_src"] = mct.mcap_src.reindex(syms).values
     df["deals_value_to_mcap"] = np.where((df.deals_verified_n > 0) & df.deals_value_usd_m.notna() & (df.mcap_b > 0),
                                          df.deals_value_usd_m / (df.mcap_b * 1000.0), np.nan)
 
@@ -469,19 +559,45 @@ def build(src=SRC):
 
     # thesis, order, rounding
     df = df.reset_index()
-    df["thesis"] = [thesis_for(r, n_ranked) for r in df.to_dict("records")]
+    df["thesis"] = [thesis_for(r, n_ranked, order) for r in df.to_dict("records")]
     df = df.sort_values(["rank_in_universe", "symbol"], na_position="last").reset_index(drop=True)
-    # score is written exactly as M-001 gives it: rounding creates near-ties that flip the order against rank_in_universe
-    for c, nd in (("dvol_m", 2), ("mcap_b", 3), ("deals_value_usd_m", 1), ("deals_value_to_mcap", 3), ("rpo_accel", 4)):
+    # mcap_b is already rounded (MCAP_DP) and the Moonshot scores are written exactly as M-001 gives them: rounding an order
+    # column creates near-ties that flip the order against rank_in_universe
+    for c, nd in (("dvol_m", 2), ("deals_value_usd_m", 1), ("deals_value_to_mcap", 3), ("rpo_accel", 4)):
         df[c] = pd.to_numeric(df[c], errors="coerce").round(nd)
     out = df[COLUMNS].copy()
 
-    meta = make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked, m001=(m001_path, m001_ver, m001_col))
+    meta = make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked, m001, order)
     return out, meta
 
 
-def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked, m001):
-    m001_path, m001_ver, m001_col = m001
+def ranking_block(src, out, as_of, n_ranked, m001, order):
+    """meta.ranking: what orders the list, the market-cap field and date behind it, and the two context ranks (D-023)."""
+    col, label, _, why_na = ORDERS[order]
+    ctx = {}
+    for key, ver in (("rank_moonshot_v5", "v5"), ("rank_moonshot_live", "live")):
+        i = m001[ver]
+        ctx[key] = {"score_column": key.replace("rank_", "score_"), "source": f"M-001 {i['version'] or ver} {i['column']} (US rows)",
+                    "path": _rel(i["path"]) if i["path"] else None, "as_of": i["as_of"], "serving_model": i["serving_model"],
+                    "validation": i["validation"], "ranked_in_universe": int(out[key].notna().sum()), "status": i["status"]}
+    blk = {"order": order, "order_label": label, "column": col, "direction": "descending", "tiebreak": "symbol A-Z",
+           "rank_column": "rank_in_universe", "ranked": n_ranked, "unranked_reason": why_na, "screen_column": "in_universe_floored",
+           "decision": "D-023 (owner, 2026-12-17): the list is ordered by company size; both Moonshot ranks are shown as context",
+           "context_ranks": ctx, "context_note": CONTEXT_TIP, "order_test": order_evidence(src["order_test"]),
+           "research_orders": "M024_ORDER=v5|serving (or --order) writes results/outputs_today_v1_order_<order>.csv + _meta.json, "
+                              "never the published list",
+           "note": "rank_in_universe is the only order column; the Moonshot ranks and scores are context and every other column is "
+                   "information (JUDGMENT) or context"}
+    if order == "size":
+        blk["cap_field"] = ("mcap_b = market cap, USD billions: the Cockpit's market cap carried in M-001's v5 score file "
+                            "(mcap_src tv, dated as_of); SEC point-in-time shares x price where that is blank (mcap_src pit; "
+                            "data/mcap_pit_us.parquet, <= 45 days old, high/medium confidence, not a foreign filer)")
+        blk["cap_date"] = as_of
+        blk["cap_sources"] = out.mcap_src.replace("", "none").value_counts().to_dict()
+    return blk
+
+
+def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate, sec_r, n_ranked, m001, order=DEFAULT_ORDER):
     active = pd.read_parquet(src["universe"])
     last_eval = max(str(active.entry_month.max()), str(active.exit_month.dropna().max()))
     r2 = pd.read_csv(src["deals"])
@@ -504,15 +620,13 @@ def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate
         "universe": {
             "rule": "US filers active in >= 1 core AI theme in the month (merged PIT spells, data/theme_universe_core_union_active.parquet)",
             "month": month, "last_evaluated_quarter_end": last_eval, "members": int(len(out)),
-            "scored_by_m001": n_ranked, "unscored": int(len(out) - n_ranked),
+            "ranked": n_ranked, "unranked": int(len(out) - n_ranked),
+            "scored_by_m001_v5": int(out.score_moonshot_v5.notna().sum()), "scored_by_m001_live": int(out.score_moonshot_live.notna().sum()),
             "floored": int(out.floored.sum()), "liquidity_floor": {"dvol_usd_m_per_day": FLOOR_DVOL_M, "price_usd": FLOOR_PRICE},
             "themes": {t: int(themes_now.get(t, 0)) for t in CORE},
             "theme_spell_mismatch": mismatch,
         },
-        "ranking": {"column": "score", "source": f"M-001 {m001_ver} {m001_col} (US rows)", "m001_version": m001_ver, "serving_model": sorted(us.serving_model.dropna().unique().tolist()),
-                    "m001_validation": sorted(us.validation.dropna().unique().tolist()), "rank_column": "rank_in_universe",
-                    "screen_column": "in_universe_floored", "note": "rank_in_universe and score are the only rank columns; "
-                    "every other column is information (JUDGMENT) or context"},
+        "ranking": ranking_block(src, out, as_of, n_ranked, m001, order),
         "counts": {
             "r1_segment": int((out.segment_r1 != "").sum()),
             "constraint_mapped": int(out.constraint_id.notna().sum()),
@@ -532,7 +646,12 @@ def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate
         "sources": [
             {"name": "PIT core AI universe (merged spells)", "path": _rel(src["universe"]), "data_through": last_eval, "file_date": _mtime(src["universe"])},
             {"name": "PIT theme spells (lane D-U, EDGAR full text)", "path": _rel(src["spells"]), "file_date": _mtime(src["spells"])},
-            {"name": f"M-001 {m001_ver} scores (US rows)", "path": _rel(m001_path), "data_date": as_of, "file_date": _mtime(m001_path)},
+            {"name": "M-001 v4/v5 scores (US rows: market data, market cap, older Moonshot score)", "path": _rel(m001["v5"]["path"]),
+             "data_date": as_of, "file_date": _mtime(m001["v5"]["path"])},
+            {"name": f"M-001 live scores (US rows: live Moonshot score, {m001['live']['version'] or 'n/a'})",
+             "path": _rel(m001["live"]["path"]) if m001["live"]["path"] else _rel(src["m001_card"]),
+             "data_date": m001["live"]["as_of"], "status": m001["live"]["status"],
+             "file_date": _mtime(m001["live"]["path"] or src["m001_card"])},
             {"name": "R1 beneficiaries", "path": _rel(src["r1"]), "latest_evidence_date": str(r1_dates.max().date()) if r1_dates.notna().any() else None,
              "file_date": _mtime(src["r1"])},
             {"name": "R1 supply-chain map, section R", "path": _rel(src["r1_map"]), "as_of": map_asof, "file_date": _mtime(src["r1_map"])},
@@ -547,7 +666,7 @@ def make_meta(src, out, as_of, month, us, mismatch, cst, ind, rpo_info, ln_fdate
              "status": "built" if ln_fdate else "not built - contract_event_recent blank", "file_date": _mtime(src["layer_n"])},
             {"name": "Cockpit universe (name/sector fallback)", "path": _rel(src["cockpit_universe"]), "file_date": _mtime(src["cockpit_universe"])},
         ],
-        "layers": {"quantitative": QUANT_COLS, "judgment": JUDGMENT_COLS, "context": CONTEXT_COLS},
+        "layers": {"quantitative": QUANT_COLS, "context_ranks": CONTEXT_RANK_COLS, "judgment": JUDGMENT_COLS, "context": CONTEXT_COLS},
     }
 
 
@@ -559,23 +678,31 @@ def write(out, meta, csv_path=OUT_CSV, meta_path=OUT_META):
 
 
 def print_top(out, k):
-    w = 78
-    print(f"{'#':>3} {'symbol':<6} {'themes':<34} {'status':<10} {'deals':>5}  thesis")
+    rk = lambda v: f"{int(v)}" if pd.notna(v) else "-"
+    print(f"{'#':>3} {'symbol':<6} {'mcap $B':>9} {'src':<3} {'old':>4} {'live':>4} {'screen':<6} {'themes':<30} status")
     for r in out.head(k).itertuples():
         th = "|".join(THEME_LABEL.get(t, t).replace(" ", "") for t in r.themes.split("|"))
-        print(f"{int(r.rank_in_universe):>3} {r.symbol:<6} {th[:34]:<34} {r.constraint_status:<10} {r.deals_verified_n:>5}  "
-              f"{r.thesis[:w]}{'...' if len(r.thesis) > w else ''}")
+        cap = f"{r.mcap_b:,.1f}" if pd.notna(r.mcap_b) else "-"
+        print(f"{rk(r.rank_in_universe):>3} {r.symbol:<6} {cap:>9} {r.mcap_src or '-':<3} {rk(r.rank_moonshot_v5):>4} "
+              f"{rk(r.rank_moonshot_live):>4} {'yes' if r.in_universe_floored else 'no':<6} {th[:30]:<30} {r.constraint_status}")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--top", type=int, default=0, help="print the first N rows")
+    ap.add_argument("--order", choices=list(ORDERS), default=None,
+                    help="research order (default: M024_ORDER, else size); v5/serving write side files, never the published list")
     a = ap.parse_args(argv)
-    out, meta = build()
-    write(out, meta)
+    order = a.order or os.environ.get("M024_ORDER") or DEFAULT_ORDER
+    out, meta = build(order=order)
+    csv_path, meta_path = out_paths(order)
+    write(out, meta, csv_path, meta_path)
     u, c = meta["universe"], meta["counts"]
-    print(f"wrote {_rel(OUT_CSV)} ({len(out)} rows) + {_rel(OUT_META)}; as_of {meta['as_of']}; universe {u['members']} members, "
-          f"{u['scored_by_m001']} ranked by M-001, {u['floored']} floored (screen)")
+    print(f"wrote {_rel(csv_path)} ({len(out)} rows) + {_rel(meta_path)}; as_of {meta['as_of']}; universe {u['members']} members, "
+          f"{u['ranked']} ranked by {ORDERS[order][1]}, {u['floored']} floored (screen)")
+    lv = meta["ranking"]["context_ranks"]["rank_moonshot_live"]
+    print(f"context: Moonshot ranks older v4/v5 {u['scored_by_m001_v5']} names, live {u['scored_by_m001_live']} names "
+          f"({lv['status']}); order test {(meta['ranking']['order_test'] or {}).get('verdict', 'n/a')}")
     print(f"judgment: R1 segment {c['r1_segment']}, constraint mapped {c['constraint_mapped']} {c['constraint_status']}; "
           f"deals {c['deals_verified_names']} names; RPO flag {c['rpo_accel_flag']}; 8-K contract <=365d {c['contract_event_recent_365d']}")
     if u["theme_spell_mismatch"]:

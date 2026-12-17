@@ -1,6 +1,6 @@
 {
  "as_of": "2026-11-30",
- "built_utc": "2026-12-01T03:36:17+00:00",
+ "built_utc": "2026-12-17T14:13:37+00:00",
  "model": "M-024 Bottleneck Beneficiaries (AI build-out)",
  "decision": "results/MODEL_DECISION_v1.md s2 (two layers kept apart)",
  "universe": {
@@ -8,8 +8,10 @@
   "month": "2026-11",
   "last_evaluated_quarter_end": "2026-09",
   "members": 447,
-  "scored_by_m001": 373,
-  "unscored": 74,
+  "ranked": 374,
+  "unranked": 73,
+  "scored_by_m001_v5": 373,
+  "scored_by_m001_live": 373,
   "floored": 316,
   "liquidity_floor": {
    "dvol_usd_m_per_day": 10.0,
@@ -32,17 +34,84 @@
   ]
  },
  "ranking": {
-  "column": "score",
-  "source": "M-001 s150_raw (US rows)",
-  "serving_model": [
-   "v4"
-  ],
-  "m001_validation": [
-   "FIT FOR LIMITED USE \u2014 RELIABLE WITH CONDITIONS (v4, 2026-09-06)"
-  ],
+  "order": "size",
+  "order_label": "company size (market cap, largest first)",
+  "column": "mcap_b",
+  "direction": "descending",
+  "tiebreak": "symbol A-Z",
   "rank_column": "rank_in_universe",
+  "ranked": 374,
+  "unranked_reason": "no market cap",
   "screen_column": "in_universe_floored",
-  "note": "rank_in_universe and score are the only rank columns; every other column is information (JUDGMENT) or context"
+  "decision": "D-023 (owner, 2026-12-17): the list is ordered by company size; both Moonshot ranks are shown as context",
+  "context_ranks": {
+   "rank_moonshot_v5": {
+    "score_column": "score_moonshot_v5",
+    "source": "M-001 v4/v5 s150_raw (US rows)",
+    "path": "../growth-model/results/scores_today_v5.csv",
+    "as_of": "2026-11-30",
+    "serving_model": [
+     "v4"
+    ],
+    "validation": [
+     "FIT FOR LIMITED USE \u2014 RELIABLE WITH CONDITIONS (v4, 2026-09-06)"
+    ],
+    "ranked_in_universe": 373,
+    "status": "ok"
+   },
+   "rank_moonshot_live": {
+    "score_column": "score_moonshot_live",
+    "source": "M-001 v6 score (US rows)",
+    "path": "../growth-model/results/scores_today_v6_elog_hub.csv",
+    "as_of": "2026-11-30",
+    "serving_model": [
+     "v6 multi_price_2004_v61:elog"
+    ],
+    "validation": [
+     "G5 2026-12-11: FIT WITH CONDITIONS (rank-only); v6.1 refit 2026-12-11"
+    ],
+    "ranked_in_universe": 373,
+    "status": "ok"
+   }
+  },
+  "context_note": "context \u2014 neither Moonshot score is proven inside this group (D-023)",
+  "order_test": {
+   "cohorts": 116,
+   "first": "2016-01",
+   "last": "2025-08",
+   "ic_new": [
+    0.1082,
+    0.0181,
+    0.2011
+   ],
+   "ic_old": [
+    0.029,
+    -0.0984,
+    0.1132
+   ],
+   "d_ic": [
+    0.0793,
+    -0.0788,
+    0.2968
+   ],
+   "verdict": "NO PROVEN ORDER",
+   "older_order_won": [
+    "2019",
+    "2020",
+    "2024",
+    "2025"
+   ],
+   "path": "results/m001_order_2026_12.json"
+  },
+  "research_orders": "M024_ORDER=v5|serving (or --order) writes results/outputs_today_v1_order_<order>.csv + _meta.json, never the published list",
+  "note": "rank_in_universe is the only order column; the Moonshot ranks and scores are context and every other column is information (JUDGMENT) or context",
+  "cap_field": "mcap_b = market cap, USD billions: the Cockpit's market cap carried in M-001's v5 score file (mcap_src tv, dated as_of); SEC point-in-time shares x price where that is blank (mcap_src pit; data/mcap_pit_us.parquet, <= 45 days old, high/medium confidence, not a foreign filer)",
+  "cap_date": "2026-11-30",
+  "cap_sources": {
+   "tv": 366,
+   "none": 73,
+   "pit": 8
+  }
  },
  "counts": {
   "r1_segment": 127,
@@ -57,9 +126,9 @@
   "rpo_accel_flag": 20,
   "contract_event_recent_365d": 23,
   "mcap_src": {
-   "pit": 266,
-   "tv": 108,
-   "none": 73
+   "tv": 366,
+   "none": 73,
+   "pit": 8
   }
  },
  "constraints": {
@@ -223,10 +292,17 @@
    "file_date": "2026-12-01"
   },
   {
-   "name": "M-001 scores (US rows)",
+   "name": "M-001 v4/v5 scores (US rows: market data, market cap, older Moonshot score)",
    "path": "../growth-model/results/scores_today_v5.csv",
    "data_date": "2026-11-30",
    "file_date": "2026-12-01"
+  },
+  {
+   "name": "M-001 live scores (US rows: live Moonshot score, v6)",
+   "path": "../growth-model/results/scores_today_v6_elog_hub.csv",
+   "data_date": "2026-11-30",
+   "status": "ok",
+   "file_date": "2026-12-16"
   },
   {
    "name": "R1 beneficiaries",
@@ -279,7 +355,7 @@
   {
    "name": "Cockpit universe (name/sector fallback)",
    "path": "../sp500-dashboard/data/universe.csv",
-   "file_date": "2026-12-01"
+   "file_date": "2026-12-17"
   }
  ],
  "layers": {
@@ -291,11 +367,15 @@
    "in_universe",
    "member_since",
    "themes",
-   "score",
    "rank_in_universe",
-   "rank_m001_us",
+   "mcap_b",
+   "mcap_src",
    "floored",
    "in_universe_floored"
+  ],
+  "context_ranks": [
+   "rank_moonshot_v5",
+   "rank_moonshot_live"
   ],
   "judgment": [
    "segment_r1",
@@ -317,8 +397,8 @@
   ],
   "context": [
    "dvol_m",
-   "mcap_b",
-   "mcap_src"
+   "score_moonshot_v5",
+   "score_moonshot_live"
   ]
  }
 }

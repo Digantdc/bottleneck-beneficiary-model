@@ -97,11 +97,46 @@ class TestRules(unittest.TestCase):
                            "confidence": ["high", "low", "high", "low"], "foreign_form": [False, True, False, False],
                            "mcap_flag": ["", "", "", ""]})
         t = B.mcap_table(mc, {"ADR": 9.0, "OLD": 2.5}, ["OK", "ADR", "OLD", "NONE", "MISSING"], "2026-10-06")
-        self.assertEqual((t.at["OK", "mcap_b"], t.at["OK", "mcap_src"]), (5.0, "pit"))
+        self.assertEqual((t.at["OK", "mcap_b"], t.at["OK", "mcap_src"]), (5.0, "pit"))     # no Cockpit figure: trusted SEC value
         self.assertEqual((t.at["ADR", "mcap_b"], t.at["ADR", "mcap_src"]), (9.0, "tv"))     # low confidence / 6-K filer
         self.assertEqual(t.at["OLD", "mcap_src"], "tv")                                       # > 45 days old
         self.assertTrue(np.isnan(t.at["NONE", "mcap_b"]) and t.at["NONE", "mcap_src"] == "")
         self.assertEqual(t.at["MISSING", "mcap_src"], "")
+        # D-023: size orders the list, so the single dated source (the Cockpit's figure) leads even when a trusted SEC value exists
+        t = B.mcap_table(mc, {"OK": 6.0, "NONE": 0.0}, ["OK", "NONE"], "2026-10-06")
+        self.assertEqual((t.at["OK", "mcap_b"], t.at["OK", "mcap_src"]), (6.0, "tv"))
+        self.assertEqual(t.at["NONE", "mcap_src"], "")                                        # a zero figure is not a size
+
+    def test_orders_and_research_side_files(self):
+        self.assertEqual(B.DEFAULT_ORDER, "size")
+        self.assertEqual(B.ORDERS["size"][0], "mcap_b")
+        self.assertEqual(B.out_paths("size"), (B.OUT_CSV, B.OUT_META))
+        for o in ("v5", "serving"):                                        # research orders never replace the published list
+            csv, meta = B.out_paths(o)
+            self.assertNotIn(csv, (B.OUT_CSV, B.OUT_META))
+            self.assertNotIn(meta, (B.OUT_CSV, B.OUT_META))
+            self.assertIn(o, csv.name)
+        with self.assertRaises(SystemExit):
+            B.build(order="bogus")
+
+    def test_live_scores_dated_differently_are_not_used(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            pd.DataFrame({"symbol": ["A", "B"], "market": "US", "fdate": "2026-11-30", "s150_raw": [0.1, 0.2]}).to_csv(td / "v5.csv", index=False)
+            pd.DataFrame({"symbol": ["A", "B"], "market": "US", "fdate": "2026-10-31", "score": [0.9, 0.1]}).to_csv(td / "live.csv", index=False)
+            (td / "card.json").write_text(json.dumps({"version": "v9", "outputs": {"source": "live.csv"}}))
+            base, live, info = B.m001_scores({"m001": td / "v5.csv", "m001_card": td / "card.json"})
+            self.assertIsNone(live)
+            self.assertTrue(info["live"]["status"].startswith("not used"))
+            self.assertEqual(info["v5"]["as_of"], "2026-11-30")
+            pd.DataFrame({"symbol": ["A", "B"], "market": "US", "fdate": "2026-11-30", "score": [0.9, 0.1]}).to_csv(td / "live.csv", index=False)
+            base, live, info = B.m001_scores({"m001": td / "v5.csv", "m001_card": td / "card.json"})
+            self.assertEqual((info["live"]["status"], info["live"]["version"]), ("ok", "v9"))
+            self.assertEqual(list(live.index), ["A", "B"])
+            base, live, info = B.m001_scores({"m001": td / "v5.csv", "m001_card": td / "missing.json"})
+            self.assertIsNone(live)
+            self.assertTrue(info["live"]["status"].startswith("not read"))
 
     def test_rpo_flag_is_top_decile_of_floored(self):
         syms = [f"S{i:02d}" for i in range(30)]
@@ -116,19 +151,22 @@ class TestRules(unittest.TestCase):
         row = {"themes": "ai_buildout_core|power", "member_since": "2024-03", "constraint_id": 7, "constraint": "#7 powered DC shells",
                "constraint_status": "confirmed", "_status_short": "1/1", "segment_r1": "miner-pivot", "rpo_tag": False, "rpo_accel": np.nan,
                "rpo_accel_flag": pd.NA, "deals_verified_n": 2, "deals_value_to_mcap": 1.6521, "deals_value_usd_m": 12200.0,
-               "contract_event_recent": 166, "rank_in_universe": 48, "floored": True}
+               "contract_event_recent": 166, "rank_in_universe": 48, "floored": True, "mcap_b": 12.34,
+               "rank_moonshot_v5": 12, "rank_moonshot_live": 300}
         t = B.thesis_for(row, 376)
         self.assertEqual(t, "AI core + DC power (member since 2024-03); constraint #7 powered DC shells: confirmed 1/1; "
                             "booked demand: no backlog tag; deals: 2 verified, 1.65x mcap; contract 8-K 166d ago; "
-                            "quant rank 48 of 376 by the validated price model (M-001)")
+                            "size rank 48 of 376 (mcap $12B); Moonshot ranks (context, unproven in this group): older 12, live 300")
+        self.assertIn("older-Moonshot rank 48 of 376; Moonshot ranks", B.thesis_for(row, 376, "v5"))   # research order: no size text
         row.update(constraint_id=pd.NA, segment_r1="", deals_verified_n=0, rpo_tag=True, rpo_accel=-3.27, contract_event_recent=900,
-                   rank_in_universe=pd.NA, floored=False)
+                   rank_in_universe=pd.NA, floored=False, mcap_b=np.nan, rank_moonshot_v5=pd.NA, rank_moonshot_live=pd.NA)
         t = B.thesis_for(row, 376)
         self.assertIn("constraint none (not in R1 map): no data", t)
         self.assertIn("RPO accel <-100 pp", t)
         self.assertIn("deals: none verified", t)
         self.assertNotIn("contract 8-K", t)                              # older than 365 days
-        self.assertTrue(t.endswith("quant rank n/a (not scored by M-001)"))
+        self.assertTrue(t.endswith("size rank n/a (no market cap); Moonshot ranks (context, unproven in this group): older n/a, live n/a"))
+        self.assertEqual([B._fmt_cap(x) for x in (5144.39, 884.4, 9.87, 0.42, 0.05)], ["$5.14T", "$884B", "$9.9B", "$0.4B", "$50M"])
 
 
 @unittest.skipUnless(CSV.exists() and META.exists(), "run code/build_outputs_v1.py first")
@@ -149,17 +187,41 @@ class TestOutputsOnDisk(unittest.TestCase):
         self.assertEqual(self.meta["universe"]["members"], len(self.df))
         self.assertEqual(self.meta["universe"]["theme_spell_mismatch"], [])
 
-    def test_rank_is_score_order(self):
-        # M-001 has exact ties among its quantized low scores; the builder breaks them by symbol
-        s = self.df[self.df.score.notna()].sort_values(["score", "symbol"], ascending=[False, True])
+    def test_rank_is_size_order(self):
+        # D-023: company size, largest first; the file's own mcap_b (rounded before ranking) reproduces the order, ties by symbol
+        r = self.meta["ranking"]
+        self.assertEqual((r["order"], r["column"], r["rank_column"]), ("size", "mcap_b", "rank_in_universe"))
+        s = self.df[self.df.mcap_b.notna()].sort_values(["mcap_b", "symbol"], ascending=[False, True])
         self.assertEqual(list(s.rank_in_universe.astype(int)), list(range(1, len(s) + 1)))
-        self.assertTrue(self.df.loc[self.df.score.isna(), "rank_in_universe"].isna().all())
-        self.assertEqual(self.meta["universe"]["scored_by_m001"], len(s))
+        self.assertTrue(self.df.loc[self.df.mcap_b.isna(), "rank_in_universe"].isna().all())
+        self.assertEqual(list(self.df.symbol[: len(s)]), list(s.symbol))              # the file itself is in that order
+        self.assertEqual(self.meta["universe"]["ranked"], len(s))
+        self.assertEqual(r["cap_date"], self.meta["as_of"])
+        self.assertEqual(sum(r["cap_sources"].values()), len(self.df))
+        self.assertTrue(set(self.df.mcap_src.fillna("")) <= {"tv", "pit", ""})
+
+    def test_context_ranks_are_not_the_order(self):
+        r = self.meta["ranking"]["context_ranks"]
+        for rk, sc in (("rank_moonshot_v5", "score_moonshot_v5"), ("rank_moonshot_live", "score_moonshot_live")):
+            exp = B.rank_within(self.df.set_index("symbol")[sc])
+            got = self.df.set_index("symbol")[rk].astype("Int64")
+            self.assertTrue(exp.reindex(got.index).equals(got), rk)                 # 1 = highest score, ties by symbol
+            self.assertEqual(r[rk]["ranked_in_universe"], int(got.notna().sum()))
+            self.assertEqual(r[rk]["score_column"], sc)
+        self.assertEqual(r["rank_moonshot_v5"]["status"], "ok")
+        if r["rank_moonshot_live"]["status"] == "ok":
+            self.assertEqual(r["rank_moonshot_live"]["as_of"], self.meta["as_of"])
+        else:
+            self.assertTrue(self.df.rank_moonshot_live.isna().all())
+        self.assertEqual(self.meta["ranking"]["context_note"], B.CONTEXT_TIP)
+        ev = self.meta["ranking"]["order_test"]
+        if ev:
+            self.assertEqual((ev["cohorts"], ev["verdict"]), (116, "NO PROVEN ORDER"))
 
     def test_screen_and_floor(self):
         self.assertTrue((self.df.in_universe_floored == (self.df.in_universe & self.df.floored)).all())
         self.assertTrue((self.df.loc[self.df.floored, "dvol_m"] >= B.FLOOR_DVOL_M).all())
-        self.assertTrue(self.df.loc[self.df.floored, "score"].notna().all())
+        self.assertTrue(self.df.loc[self.df.floored, "mcap_b"].notna().all())          # every screened name has its order value
 
     def test_judgment_columns(self):
         self.assertTrue(set(self.df.constraint_status) <= STATUSES)
@@ -180,8 +242,10 @@ class TestOutputsOnDisk(unittest.TestCase):
         self.assertTrue(th.str.contains("booked demand: ").all() and th.str.contains("; deals: ").all())
         ranked = self.df.rank_in_universe.notna()
         n = int(ranked.sum())
-        exp = self.df.loc[ranked].apply(lambda r: f"quant rank {int(r.rank_in_universe)} of {n} by the validated price model (M-001)", axis=1)
+        exp = self.df.loc[ranked].apply(lambda r: f"size rank {int(r.rank_in_universe)} of {n} (mcap ", axis=1)
         self.assertTrue(all(e in t for e, t in zip(exp, th[ranked])))
+        self.assertTrue(th[~ranked].str.contains("size rank n/a (no market cap)", regex=False).all())
+        self.assertTrue(th.str.contains("; Moonshot ranks (context, unproven in this group): older ", regex=False).all())
 
     def test_meta_sources_dated_and_relative(self):
         self.assertRegex(self.meta["as_of"], r"^\d{4}-\d{2}-\d{2}$")
@@ -213,12 +277,30 @@ class TestCard(unittest.TestCase):
         self.assertEqual((c["classification"]["class"], c["classification"]["subtype"]), ("model", "rule"))
         self.assertIn("shadow", c["status"].lower())
         self.assertIn("pending", c["validation"]["rating"].lower())
-        self.assertEqual((o["source"], o["ranking_column"], o["thesis_column"]), ("results/outputs_today_v1.csv", "score", "thesis"))
+        self.assertEqual((o["source"], o["ranking_column"], o["thesis_column"]), ("results/outputs_today_v1.csv", "mcap_b", "thesis"))
         self.assertEqual(o["stamp"], {"files": ["results/outputs_meta_v1.json"], "key": "as_of"})
         if CSV.exists():
             cols = set(pd.read_csv(CSV, nrows=1).columns)
             self.assertTrue({o["ranking_column"], o["screen_column"], o["thesis_column"]} <= cols)
             self.assertTrue({c["key"] for c in o["columns"] if c["key"] != "rank"} <= cols)
+
+    def test_order_and_context_columns(self):
+        # D-023: the Hub column that orders the list says so; both Moonshot ranks are grey context columns with the tooltip
+        o = self.card["outputs"]
+        self.assertEqual(o["ranking_column"], "mcap_b")                               # the Hub sorts on it, descending
+        order = [c for c in o["columns"] if c.get("order")]
+        self.assertEqual([(c["key"], c["order"]) for c in order], [("mcap_b", "company size")])
+        ctx = [c["key"] for c in o["columns"] if c.get("context")]
+        self.assertEqual(ctx, B.CONTEXT_RANK_COLS)
+        for block in ("columns", "full_columns"):
+            for c in o[block]:
+                if c.get("context"):
+                    self.assertEqual(c.get("tip"), B.CONTEXT_TIP, f"{block}:{c['key']}")
+                    self.assertIn("(context)", c["label"])
+        self.assertNotIn("score", {c["key"] for c in o["columns"]})                  # no Moonshot score shown as the order
+        self.assertEqual(self.card["monitoring"]["context"], ["score_moonshot_v5", "score_moonshot_live"])
+        self.assertIn("mcap_b", self.card["monitoring"]["inputs"])
+        self.assertTrue(any(v["v"] == self.card["version"] and "D-023" in v["summary"] for v in self.card["versions"]))
 
     def test_judgment_labels_and_no_other_rank(self):
         o = self.card["outputs"]
@@ -226,6 +308,8 @@ class TestCard(unittest.TestCase):
             for col in o[block]:
                 if col["key"] in B.JUDGMENT_COLS:
                     self.assertIn("JUDGMENT", col["label"], f"{block}:{col['key']}")
+                elif col["key"] in B.CONTEXT_RANK_COLS:                                 # D-023: ranks allowed only as context
+                    self.assertIn("context", col["label"].lower(), f"{block}:{col['key']}")
                 elif col["key"] not in ("rank", "rank_in_universe"):
                     self.assertNotIn("rank", col["label"].lower(), f"{block}:{col['key']} reads as a rank")
         self.assertEqual({c["key"] for c in o["full_columns"]}, set(B.COLUMNS))

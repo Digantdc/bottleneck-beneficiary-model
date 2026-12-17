@@ -50,3 +50,14 @@ Replications exact. Corrections applied above: F1 within-universe order unvalida
 F3/F4/F5 the universe figure is context (hindsight theme, no bar criterion; script validation/v1/); F6 judgment-layer wording must never read as
 validation — scoreboard thresholds were set after the prints, 9 of 15 "confirmed" indicators rest on search summaries, 5 are forecasts, 49 of 119
 deals unverified. Conditions C1-C4 due 2026-10-15, C5 2026-11-30 (see the review).
+
+## 6. Addendum 2026-12-17: owner decision D-023, the order inside the universe
+Section 2 kept the within-universe order on M-001's price score. M-001 moved from the v4/v5 score to v6.1 on 2026-12-11, and the two
+versions order this universe almost oppositely (utilities first against bitcoin miners first). The registered test of both inside the
+universe (docs/PREREG_M-024_ORDER_2026-12-16.md -> results/m001_order_2026_12.json; 116 monthly cohorts 2016-01 to 2025-08, stored
+out-of-sample scores) found NO PROVEN ORDER: rank IC 0.108 for v6.1 against 0.029 for v4/v5, difference +0.079 with block interval
+[-0.079, +0.297], and the older order won 2019, 2020, 2024 and 2025. Neither score is proven inside this group, so neither decides what is
+read first. Owner decision D-023 (2026-12-17, option 1): the list is ordered by company size (market cap, largest first, exact ties by
+symbol; code/build_outputs_v1.py, card v1.1) and both Moonshot ranks inside the universe are shown as grey context columns
+(rank_moonshot_v5, rank_moonshot_live). The universe, the screen and the judgment layer are unchanged; size is a reading order with no
+claim. Research orders stay available (M024_ORDER=v5|serving) and write side files, never the published list.

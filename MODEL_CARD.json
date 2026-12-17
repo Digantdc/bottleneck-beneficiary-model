@@ -2,7 +2,7 @@
  "id": "M-024",
  "name": "Bottleneck Beneficiaries (AI build-out)",
  "slug": "bottleneck-beneficiaries",
- "category": "Equity · rule-based theme universe (filings, point-in-time) ranked by M-001 · 12m · US",
+ "category": "Equity · rule-based theme universe (filings, point-in-time) listed by company size · 12m · US",
  "asset_class": "US equities (SHADOW)",
  "summary": {
   "region": [
@@ -10,16 +10,16 @@
   ],
   "scope": "single-country",
   "problem": "Which US companies are positioned to be paid by the AI build-out's bottlenecks over the next 6-12 months?",
-  "method": "Rule: dated filings-text theme universe (SEC full text, point-in-time), ranked inside by M-001's validated price score; JUDGMENT columns shown apart, never ranked",
-  "method_name": "Filings-rule universe + M-001",
-  "inputs": "SEC full-text theme spells; M-001 score; JUDGMENT: R1 map, deals, RPO",
-  "inputs_short": "Filings theme spells + M-001 score",
-  "output": "Monthly universe list in M-001 order + thesis per name; JUDGMENT apart",
-  "output_short": "Ranked AI-theme universe (SHADOW)",
+  "method": "Rule: dated filings-text theme universe (SEC full text, point-in-time), listed by company size; both Moonshot ranks shown as context; JUDGMENT columns shown apart, never ranked",
+  "method_name": "Filings-rule universe, by size",
+  "inputs": "SEC full-text theme spells; market cap (the order); Moonshot ranks (context); JUDGMENT: R1 map, deals, RPO",
+  "inputs_short": "Filings theme spells + market cap",
+  "output": "Monthly universe list by company size + thesis per name; Moonshot ranks as context; JUDGMENT apart",
+  "output_short": "AI-theme universe by size (SHADOW)",
   "features": [
    "Filings: data centre + AI/GPU language",
    "Filings: power, memory, optics, cooling",
-   "M-001 price score inside the universe",
+   "Size order; Moonshot ranks as context",
    "Constraint status (JUDGMENT)",
    "Verified deals ÷ mcap (JUDGMENT)"
   ],
@@ -55,7 +55,7 @@
  "status": "shadow",
  "owner": "Digant",
  "created": "2026-10-08",
- "version": "v1",
+ "version": "v1.1",
  "versions": [
   {
    "v": "v1",
@@ -72,6 +72,30 @@
     "q5_precision_bar": 0.37,
     "precision_bar": "NOT MET"
    }
+  },
+  {
+   "v": "v1.1",
+   "date": "2026-12-17",
+   "summary": "D-023 (owner, 2026-12-17): the list is ordered by company size (market cap, largest first; exact ties by symbol) instead of M-001's older v4/v5 score. Neither Moonshot score is proven inside this universe, so both ranks are context columns (rank_moonshot_v5, rank_moonshot_live). Market cap now takes the Cockpit's figure first (one source, dated as_of) and the SEC point-in-time value only where that is blank. Research orders: M024_ORDER=v5|serving write side files.",
+   "metrics": {
+    "order_test_cohorts": 116,
+    "order_test_window": "2016-01 to 2025-08",
+    "ic_live": 0.108,
+    "ic_older": 0.029,
+    "ic_difference": 0.079,
+    "ic_difference_ci": [
+     -0.079,
+     0.297
+    ],
+    "older_order_won_years": [
+     2019,
+     2020,
+     2024,
+     2025
+    ],
+    "verdict": "NO PROVEN ORDER",
+    "source": "results/m001_order_2026_12.json"
+   }
   }
  ],
  "classification": {
@@ -84,7 +108,7 @@
    "decision_use": true,
    "fitted_to_data": false
   },
-  "rationale": "Rule model: a dated filings-keyword universe whose claim (beats the market) is a backtested screen (policy rule b). The rank inside it is M-001's score, not refitted here; JUDGMENT columns are information, not inputs.",
+  "rationale": "Rule model: a dated filings-keyword universe whose claim (beats the market) is a backtested screen (policy rule b). The list inside it is ordered by company size (D-023); Moonshot ranks and JUDGMENT columns are information.",
   "feeds": [],
   "review_as_model": false,
   "override": null
@@ -93,9 +117,9 @@
   "scoring": "monthly",
   "scoring_note": "Manual until a job is scheduled: python3 code/build_outputs_v1.py after M-001's nightly scores; the universe follows the filings at each quarter end (lane D-U), the judgment files as their lanes update them.",
   "data_refresh": "monthly",
-  "retrain": "n/a (no fitted parameters of its own; the ranking is M-001's and retrains under M-001's card)",
+  "retrain": "n/a (no fitted parameters of its own; the order is company size since D-023; the context Moonshot ranks retrain under M-001's card)",
   "revalidation": "12m",
-  "monitoring": "Hub forward_h at 252 sessions per monthly vintage: screen (liquid universe) vs SPY and the EW US universe, top-10 basket vs the screen; tightness scoreboard monthly (code/update_tightness_indicators.py)."
+  "monitoring": "Hub forward_h at 252 sessions per monthly vintage: screen (liquid universe) vs SPY and the EW US universe, top-10 basket vs the screen; tightness scoreboard monthly (code/update_tightness_indicators.py); input drift (monitor_psi.py) on market cap, $ volume, theme count and RPO acceleration, with the Moonshot scores as context only (D-023)."
  },
  "materiality": {
   "rating": "Medium",
@@ -113,7 +137,7 @@
   "last_validation": null,
   "next_validation": null,
   "overdue": false,
-  "note": "No retrain of its own (the order is M-001's). First validation: lane V1, docs/VAL_DECISION_v1.md (in progress)."
+  "note": "No retrain of its own (the order is company size since D-023; the Moonshot ranks are context). First validation: lane V1, docs/VAL_DECISION_v1.md (in progress)."
  },
  "links": {
   "code": "code/build_outputs_v1.py",
@@ -134,7 +158,7 @@
  },
  "components": [
   "Universe rule: data/theme_universe_core_union_active.parquet (lane D-U, SEC full-text search, point-in-time spells)",
-  "Ranking: M-001 s150_raw, growth-model/results/scores_today_v5.csv US rows (consumed, not refitted)",
+  "Order: market cap (mcap_b; the Cockpit's figure in growth-model/results/scores_today_v5.csv, SEC point-in-time where blank); context: M-001 s150_raw (v4/v5) and the live M-001 score (consumed, not refitted)",
   "Judgment layer: research/R1_*, data/tightness_indicators.csv, research/R2_deals.csv, data/booked_demand_us.parquet, data/layer_N_us.parquet"
  ],
  "data_sources": [
@@ -145,7 +169,7 @@
   },
   {
    "name": "M-001 Moonshot Odds score (TradingView price panel)",
-   "use": "order inside the universe (quantitative layer)",
+   "use": "context only since D-023: both versions' ranks inside the universe; the file also carries the market cap that orders the list",
    "pit": true
   },
   {
@@ -180,15 +204,15 @@
   }
  ],
  "development": {
-  "purpose": "Each month, list the US companies whose own filings place them in the AI build-out (AI core, power, memory, packaging/optics, cooling, capacity, mining-to-HPC pivots), order them by the validated price model, and show what the bottleneck evidence says about each, kept apart from the order.",
-  "use": "SHADOW candidate list for the momentum/speculative sleeve: the universe is the thematic edge, the order is M-001's, and the JUDGMENT columns inform a written thesis without changing the order. Sizing stays human.",
+  "purpose": "Each month, list the US companies whose own filings place them in the AI build-out (AI core, power, memory, packaging/optics, cooling, capacity, mining-to-HPC pivots), list them by company size (neither Moonshot score is proven inside this group, D-023), and show what the bottleneck evidence says about each, kept apart from the order.",
+  "use": "SHADOW candidate list for the momentum/speculative sleeve: the universe is the thematic edge, the order is company size (a reading order, not a signal), and the JUDGMENT columns inform a written thesis without changing the order. Sizing stays human.",
   "business_need": "The owner asked for a model that is not a volatility forecaster (shortages, contracts, backlog, pivots). Every fundamental feature was tested on point-in-time data first; none beat the price sorts out of sample, so the release is two layers (results/MODEL_DECISION_v1.md §1-§2).",
-  "data_inputs": "Universe: data/theme_universe_core_union_active.parquet (merged spells of seven core themes from SEC full-text search; a name is a member while at least 2 filings in the trailing 4 quarters use the theme language; strictly active months). Order: M-001 s150_raw for US rows of growth-model/results/scores_today_v5.csv. Screen: members passing the walk-forward liquidity floor (USD 10M/day and USD 5). Judgment: research/R1_beneficiaries.csv + research/R1_supply_chain_map.md section R, data/tightness_indicators.csv, research/R2_deals.csv (verified rows), data/mcap_pit_us.parquet, data/booked_demand_us.parquet, data/layer_N_us.parquet.",
-  "methodology": "Rule-based universe plus an imported ranking. Membership is decided by each filer's own dated filings; inside the universe names are ordered by M-001's score with no refit. The judgment layer maps the name's R1 segment to a section-R constraint and reports its indicator status, verified deals and their value ÷ market cap, RPO acceleration and the days since the last customer-contract 8-K, then writes a thesis string. No JUDGMENT column changes the order (results/MODEL_DECISION_v1.md §2.2).",
+  "data_inputs": "Universe: data/theme_universe_core_union_active.parquet (merged spells of seven core themes from SEC full-text search; a name is a member while at least 2 filings in the trailing 4 quarters use the theme language; strictly active months). Order (D-023): market cap in USD bn (the Cockpit's figure in growth-model/results/scores_today_v5.csv, SEC point-in-time where blank). Context: M-001 s150_raw (v4/v5) and the live M-001 score, ranked inside the universe. Screen: members passing the walk-forward liquidity floor (USD 10M/day and USD 5). Judgment: research/R1_beneficiaries.csv + research/R1_supply_chain_map.md section R, data/tightness_indicators.csv, research/R2_deals.csv (verified rows), data/mcap_pit_us.parquet, data/booked_demand_us.parquet, data/layer_N_us.parquet.",
+  "methodology": "Rule-based universe listed by company size. Membership is decided by each filer's own dated filings; inside the universe names are ordered by market cap, largest first (D-023, 2026-12-17), and M-001's older and live Moonshot ranks are shown as context, never the order. The judgment layer maps the name's R1 segment to a section-R constraint and reports its indicator status, verified deals and their value ÷ market cap, RPO acceleration and the days since the last customer-contract 8-K, then writes a thesis string. No JUDGMENT column changes the order (results/MODEL_DECISION_v1.md §2.2).",
   "how_built": "code/build_outputs_v1.py → results/outputs_today_v1.csv + results/outputs_meta_v1.json (offline, local files); universe from code/build_theme_universe.py and code/t_pit_rebuild_eval.py prep; constraint status from code/update_tightness_indicators.py; column dictionary docs/OUTPUTS_v1.md; tests tests/test_outputs_v1.py.",
   "assumptions": [
    "A company whose own filings repeatedly use the theme language is exposed to the theme from that filing date on.",
-   "M-001's US score keeps its validated meaning inside a sub-universe (its order, not its probability level, is used).",
+   "No order inside the universe is assumed to carry signal: company size is a reading order and the Moonshot ranks are context (D-023; neither Moonshot version is proven inside this group).",
    "The universe-selection effect measured on 2016-25 cohorts is not specific to one boom; the 2025 cohort dominates it."
   ],
   "limitations": [
@@ -199,7 +223,7 @@
    "Precision bar NOT met (best Q5 precision 0.30 vs 0.37); no fundamental or news feature ranks.",
    "Judgment inputs are thin: the R1 map and the deals database were assembled in 2026 (not point-in-time), and 54 contract events are too few for a ranking signal."
   ],
-  "testing": "Walk-forward on the strictly active PIT universe, top-10 per month, 2019-25 (results/T_PIT_REBUILD.md); universe selection vs all liquid US names, 12-month cohorts 2016-25 (PROJECT_STATE.md, 2026-10-08); deal announcement event study (results/h3_event_study_v0.md); tests/test_outputs_v1.py checks this build (one row per member, rank order, JUDGMENT labels, numbers traceable to the decision document).",
+  "testing": "Walk-forward on the strictly active PIT universe, top-10 per month, 2019-25 (results/T_PIT_REBUILD.md); universe selection vs all liquid US names, 12-month cohorts 2016-25 (PROJECT_STATE.md, 2026-10-08); deal announcement event study (results/h3_event_study_v0.md); tests/test_outputs_v1.py checks this build (one row per member, size order and context ranks, JUDGMENT labels, numbers traceable to the decision document).",
   "period": {
    "train": "not stated",
    "test": "2016→2025",
@@ -261,7 +285,7 @@
    ]
   },
   "summary": {
-   "verdict": "Universe selection is the measured edge (+11.0 pp/yr [7.9, 14.4] vs all liquid US names, 8 of 10 years); the order inside it is M-001's price score; constraint, deals and backlog are JUDGMENT, never ranked.",
+   "verdict": "Universe selection is the measured edge (+11.0 pp/yr [7.9, 14.4] vs all liquid US names, 8 of 10 years); the list inside it is ordered by company size, Moonshot ranks as context; constraint, deals and backlog are JUDGMENT, never ranked.",
    "evidence": [
     {
      "label": "Universe vs all liquid US names, 12m EW, 2016-25",
@@ -270,7 +294,7 @@
      "note": "8 of 10 years > 0; 2025 +60 pp; survivor-only, hindsight keywords"
     },
     {
-     "label": "M-001 top-10, broad US (the borrowed order)",
+     "label": "M-001 top-10, broad US (the former order)",
      "value": "+26.5 pp [13.1, 45.5]",
      "vs": "US floored EW",
      "note": "results/problem_statement_v0.md"
@@ -303,7 +327,7 @@
  "validation": {
   "rating": "SOUND WITH CONDITIONS (decision review; outputs NOT VALIDATED as a rank — SHADOW)",
   "validator": "Lane V1: independent review of results/MODEL_DECISION_v1.md and the universe-selection claim (in progress)",
-  "reliance": "Universe list: context only (hindsight-chosen theme, survivor-only). Within-universe order: unvalidated (M-001 top-10 inside the universe +9.5 pp, block interval [−10.4, +32.5]). Judgment columns: information, thresholds set after the prints, 9 of 15 indicators from search summaries, 49 of 119 deals unverified.",
+  "reliance": "Universe list: context only (hindsight-chosen theme, survivor-only). Within-universe order: company size since D-023 (2026-12-17), information only; neither Moonshot order is proven here (M-001 top-10 inside the universe +9.5 pp, block interval [−10.4, +32.5]; live vs older IC difference +0.079 [−0.079, +0.297]). Judgment columns: information, thresholds set after the prints, 9 of 15 indicators from search summaries, 49 of 119 deals unverified.",
   "conditions": [
    "C1-C4 due 2026-10-15: labelling of the order as unvalidated, block intervals in every table, the universe figure as context, judgment wording",
    "C5 due 2026-11-30: re-measure on 2026 cohorts; no feature enters the rank before it beats price sorts out of sample with block intervals"
@@ -314,7 +338,7 @@
    "verdict": "Pending the independent review (docs/VAL_DECISION_v1.md); until it reports the list is SHADOW and nothing is sized from it.",
    "may_use": [
     "Read the universe and the thesis strings as research input",
-    "Shadow-track the liquid universe and the top-10 by M-001 score on the Hub"
+    "Shadow-track the liquid universe on the Hub, listed by company size (D-023; the Moonshot ranks are context)"
    ],
    "must_not": [
     "Size or trade from the list before the validation reports",
@@ -347,7 +371,7 @@
  "psi_alerts": [],
  "outputs": {
   "source": "results/outputs_today_v1.csv",
-  "ranking_column": "score",
+  "ranking_column": "mcap_b",
   "screen_column": "in_universe_floored",
   "thesis_column": "thesis",
   "top_n": 10,
@@ -363,14 +387,24 @@
     "label": "Symbol"
    },
    {
-    "key": "score",
-    "label": "M-001 score (order) (unvalidated, shadow)",
-    "fmt": "0.000"
+    "key": "mcap_b",
+    "label": "Mcap $B (order: company size)",
+    "fmt": "0.0",
+    "order": "company size"
    },
    {
-    "key": "rank_in_universe",
-    "label": "Rank in universe (unvalidated, shadow)",
-    "fmt": "0"
+    "key": "rank_moonshot_v5",
+    "label": "Moonshot rank, older v4/v5 (context)",
+    "fmt": "0",
+    "context": true,
+    "tip": "context — neither Moonshot score is proven inside this group (D-023)"
+   },
+   {
+    "key": "rank_moonshot_live",
+    "label": "Moonshot rank, live (context)",
+    "fmt": "0",
+    "context": true,
+    "tip": "context — neither Moonshot score is proven inside this group (D-023)"
    },
    {
     "key": "market",
@@ -413,13 +447,8 @@
     "fmt": "0.0"
    },
    {
-    "key": "mcap_b",
-    "label": "Mcap ($B)",
-    "fmt": "0.0"
-   },
-   {
     "key": "thesis",
-    "label": "Thesis (JUDGMENT; order = M-001)"
+    "label": "Thesis (JUDGMENT; order = company size)"
    }
   ],
   "full_columns": [
@@ -459,19 +488,19 @@
     "fmt": null
    },
    {
-    "key": "score",
-    "label": "M-001 score (order)",
-    "fmt": "0.000"
-   },
-   {
     "key": "rank_in_universe",
-    "label": "Rank in universe",
+    "label": "Size rank in universe (the order)",
     "fmt": "0"
    },
    {
-    "key": "rank_m001_us",
-    "label": "M-001 position, all US (context)",
-    "fmt": "0"
+    "key": "mcap_b",
+    "label": "Mcap $B (order: company size)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "mcap_src",
+    "label": "Mcap source (tv = Cockpit figure, pit = SEC shares x price)",
+    "fmt": null
    },
    {
     "key": "floored",
@@ -482,6 +511,20 @@
     "key": "in_universe_floored",
     "label": "Screen: universe + floor",
     "fmt": null
+   },
+   {
+    "key": "rank_moonshot_v5",
+    "label": "Moonshot rank, older v4/v5 (context)",
+    "fmt": "0",
+    "context": true,
+    "tip": "context — neither Moonshot score is proven inside this group (D-023)"
+   },
+   {
+    "key": "rank_moonshot_live",
+    "label": "Moonshot rank, live (context)",
+    "fmt": "0",
+    "context": true,
+    "tip": "context — neither Moonshot score is proven inside this group (D-023)"
    },
    {
     "key": "segment_r1",
@@ -560,7 +603,7 @@
    },
    {
     "key": "thesis",
-    "label": "Thesis (JUDGMENT; order = M-001)",
+    "label": "Thesis (JUDGMENT; order = company size)",
     "fmt": null
    },
    {
@@ -569,14 +612,18 @@
     "fmt": "0.0"
    },
    {
-    "key": "mcap_b",
-    "label": "Mcap ($B)",
-    "fmt": "0.0"
+    "key": "score_moonshot_v5",
+    "label": "Moonshot score, older v4/v5 s150_raw (context)",
+    "fmt": "0.000",
+    "context": true,
+    "tip": "context — neither Moonshot score is proven inside this group (D-023)"
    },
    {
-    "key": "mcap_src",
-    "label": "Mcap source",
-    "fmt": null
+    "key": "score_moonshot_live",
+    "label": "Moonshot score, live (context)",
+    "fmt": "0.000",
+    "context": true,
+    "tip": "context — neither Moonshot score is proven inside this group (D-023)"
    }
   ],
   "stamp": {
@@ -586,16 +633,26 @@
    "key": "as_of"
   }
  },
- "outputs_note": "SHADOW. Screen = members of the point-in-time core AI universe that pass the walk-forward liquidity floor (USD 10M/day, USD 5); the universe is the measured object (+11.0 pp/yr vs all liquid US names, cohorts 2016-25; survivor-only, hindsight keyword design). Order = M-001's score inside the universe; the first 10 are the sleeve's candidate list, not a validated basket (precision bar NOT met). Columns marked JUDGMENT are information, never a rank. Every member, including names M-001 does not score: results/outputs_today_v1.csv.",
+ "outputs_note": "SHADOW list, ordered by company size: market cap, largest first (D-023, owner 2026-12-17). Neither Moonshot score is proven inside this group (registered test, 116 monthly cohorts 2016-25: IC 0.108 live vs 0.029 older; difference +0.079, interval -0.079 to +0.297; the older order won 2019, 2020, 2024 and 2025), so both Moonshot ranks are grey context columns, never the order. Screen = members of the point-in-time core AI universe that pass the walk-forward liquidity floor (USD 10M/day, USD 5); the universe is the measured object (+11.0 pp/yr vs all liquid US names, cohorts 2016-25; survivor-only, hindsight keyword design). The first 10 are the largest members, not a validated basket (precision bar NOT met). Columns marked JUDGMENT are information, never a rank. Every member, including names without a market cap: results/outputs_today_v1.csv.",
  "limitations": [
-  "The order inside the universe is the price model's score and is NOT validated in this population (block interval spans zero): SHADOW.",
+  "The order is company size, a reading order with no claim: neither Moonshot score is proven inside this population (D-023; IC difference +0.079 [-0.079, +0.297] over 116 cohorts), so the first names are the largest, not the best placed: SHADOW.",
   "The +11 pp/yr universe figure is the realised outcome of a theme chosen in hindsight: about zero before 2023 once each member's sector is removed; block interval [+3.7, +20.9]; survivor-only panel.",
   "Judgment columns are information: indicator thresholds were set after the prints, 9 of 15 'confirmed' indicators rest on search summaries and 5 are forecasts; 49 of 119 deals are unverified."
  ],
  "monitoring": {
-  "psi_max": null,
-  "status": "baseline",
-  "as_of": "2026-10-06",
-  "source": "web/data/model_monitor.json"
+  "psi_max": 0.0355,
+  "status": "ok",
+  "as_of": "2026-11-30",
+  "source": "web/data/model_monitor.json",
+  "inputs": [
+   "mcap_b",
+   "dvol_m",
+   "themes_n",
+   "rpo_accel"
+  ],
+  "context": [
+   "score_moonshot_v5",
+   "score_moonshot_live"
+  ]
  }
 }
