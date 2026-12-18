@@ -95,6 +95,12 @@
     ],
     "verdict": "NO PROVEN ORDER",
     "source": "results/m001_order_2026_12.json"
+   },
+   "materiality": {
+    "ruling": "not material",
+    "reason": "Removes the unvalidated rank claim (the 2026-10-08 review rated the outputs NOT VALIDATED as a rank): the list is ordered by company size per owner decision D-023. The point-in-time universe, its inputs and the validated universe-level result are unchanged, so nothing re-validated depends on the order.",
+    "by": "REVAL-2 validation session",
+    "date": "2026-12-18"
    }
   }
  ],
